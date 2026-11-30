@@ -184,23 +184,23 @@
   (function () {
     const svg = $("#fig-types"), sl = $("#types-a"), O = [310, 330];
     let a = 40;
-    function type(a) { return a < 90 ? "aigu" : a === 90 ? "droit" : a < 180 ? "obtus" : "plat"; }
+    function type(a) { return a === 0 ? "nul" : a < 90 ? "aigu" : a === 90 ? "droit" : a < 180 ? "obtus" : "plat"; }
     function render() {
       svg.innerHTML = "";
-      if (a === 90) droit(svg, O, 0, 26); else secteur(svg, O, 0, a, 55, C.bleu);
+      if (a === 90) droit(svg, O, 0, 26); else if (a > 0) secteur(svg, O, 0, a, 55, C.bleu);
       demi(svg, O, 0, 280); demi(svg, O, a, 270, { style: `stroke:${C.bleu};stroke-width:3.5` });
       const h = P(O, a, 270); S("circle", { cx: h[0], cy: h[1], r: 13, fill: C.bleu, style: "cursor:grab" }, svg);
       S("circle", { cx: O[0], cy: O[1], r: 5, fill: C.texte }, svg);
       T(svg, O[0] + 2, O[1] + 26, "O", { class: "lab gras", style: "font-size:22px;font-style:italic" });
-      lettre(svg, O, 0, 296, "x"); const q = P(O, a, 300); T(svg, q[0], q[1], "y", { class: "lab gras", style: "font-size:22px;font-style:italic" });
-      if (a !== 90) { const m = P(O, a / 2, 85); T(svg, m[0], m[1], a + "°", { class: "lab gras", fill: C.bleu, style: "font-size:22px" }); }
+      lettre(svg, O, 0, 296, "x", a === 0 ? { dy: 22 } : {}); const q = P(O, a, 300); T(svg, q[0], q[1] - (a === 0 ? 22 : 0), "y", { class: "lab gras", style: "font-size:22px;font-style:italic" });
+      if (a !== 90) { const m = P(O, a / 2, 85); T(svg, m[0], m[1] - (a === 0 ? 24 : 0), a + "°", { class: "lab gras", fill: C.bleu, style: "font-size:22px" }); }
       const t = type(a);
       document.querySelectorAll("#types > div").forEach(d => d.classList.toggle("actif", d.dataset.t === t));
       $("#types-lec").innerHTML = `<span class="ang">xOy</span> = ${a}° : angle <span class="c-bleu">${t}</span>`;
       sl.value = a;
     }
     sl.addEventListener("input", () => { a = +sl.value; render(); });
-    glisser(svg, q => { let d = Math.atan2(O[1] - q.y, q.x - O[0]) * 180 / Math.PI; if (d < -90) d = 180; a = Math.max(1, Math.min(180, Math.round(d))); render(); });
+    glisser(svg, q => { let d = Math.atan2(O[1] - q.y, q.x - O[0]) * 180 / Math.PI; if (d < -90) d = 180; a = Math.max(0, Math.min(180, Math.round(d))); render(); });
     render();
   })();
 

@@ -5,9 +5,11 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Les angles — Cours interactif</title>
 <link rel="icon" type="image/svg+xml" href="../../../favicon.svg">
-<link rel="stylesheet" href="../../cours.css?v=2026-11-26e">
+<link rel="stylesheet" href="../../cours.css?v=2026-11-30">
 <style>
-  .types2 { grid-template-columns: 1fr 1fr; }
+  .types2 { grid-template-columns: repeat(6, 1fr); }
+  .types2 > div { grid-column: span 2; }
+  .types2 > div:nth-child(n+4) { grid-column: span 3; }
   .ang-trou::before { top: -.34em; left: 12%; right: 12%; }
   .tri-choix { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
   .tri-choix .btn { font-size: 20px; padding: 16px 10px; }
@@ -121,13 +123,14 @@
 </section>
 
 <!-- ============ 5. MESURE ET TYPES ============ -->
-<section class="slide" id="s-types" data-titre="Aigu, droit, obtus, plat">
+<section class="slide" id="s-types" data-titre="Nul, aigu, droit, obtus, plat">
   <header><span class="chip vert">II · Mesurer et tracer</span><h2>La mesure d’un angle</h2></header>
   <div class="cols">
     <div class="col">
       <div class="box def"><span class="onglet">Définition</span>
         <p>On mesure un angle en <b>degrés</b> (symbole °), avec un <b>rapporteur</b>. On écrit par exemple : <span class="ang">xOy</span> = 40°.</p></div>
       <div class="type-angle types2" id="types">
+        <div data-t="nul"><b>angle nul</b>égal à 0°</div>
         <div data-t="aigu"><b>angle aigu</b>entre 0° et 90°</div>
         <div data-t="droit"><b>angle droit</b>égal à 90°</div>
         <div data-t="obtus"><b>angle obtus</b>entre 90° et 180°</div>
@@ -137,7 +140,7 @@
     </div>
     <div class="col">
       <div class="fig" style="height:420px"><svg id="fig-types" viewBox="0 0 620 420" style="touch-action:none"></svg></div>
-      <div class="ctrl">Mesure <input type="range" id="types-a" min="1" max="180" value="40"></div>
+      <div class="ctrl">Mesure <input type="range" id="types-a" min="0" max="180" value="40"></div>
       <div class="lecture" id="types-lec"></div>
     </div>
   </div>
@@ -484,7 +487,7 @@
 </div></div>
 <div id="black"></div>
 
-<script src="../../moteur-cours.js?v=2026-11-26e"></script>
-<script src="angles.js?v=2026-11-26e"></script>
+<script src="../../moteur-cours.js?v=2026-11-30"></script>
+<script src="angles.js?v=2026-11-30"></script>
 </body>
 </html>
