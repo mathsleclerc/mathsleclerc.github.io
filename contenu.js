@@ -111,7 +111,6 @@ const NIVEAUX = {
       },
       {
         titre: "Chapitre 4 — Proportionnalité",
-        enCours: true,
         ressources: [
           { type: "cours",     titre: "Cours interactif — Proportionnalité",                      lien: "cours/6e/proportionnalite/" },
           { type: "cours",     titre: "Cours — Proportionnalité",                                 fichier: "pdf/6e/ch4-cours.pdf", detail: "Le même cours en PDF, à imprimer" },
@@ -131,6 +130,7 @@ const NIVEAUX = {
       },
       {
         titre: "Chapitre 5 — Angles",
+        enCours: true,
         ressources: [
           { type: "cours",     titre: "Cours interactif — Angles",                                lien: "cours/6e/angles/" },
           { type: "cours",     titre: "Cours — Angles",                                           fichier: "pdf/6e/ch5-cours.pdf", detail: "Le même cours en PDF, à imprimer" },
