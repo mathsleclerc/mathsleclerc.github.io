@@ -142,6 +142,11 @@ const NIVEAUX = {
           { type: "exercices", titre: "Feuille d'exercices n°6 : Construire une figure",          fichier: "pdf/6e/ch5-exercices-6.pdf" },
           { type: "exercices", titre: "Feuille d'exercices n°7 : Le diagramme circulaire",        fichier: "pdf/6e/ch5-exercices-7.pdf" },
           { type: "exercices", titre: "Feuille d'exercices n°8 : Problèmes",                      fichier: "pdf/6e/ch5-exercices-8.pdf" },
+          { type: "video",     titre: "Vidéo — Les angles : vocabulaire et notations",            lien: "https://youtu.be/UmAfCwFLAZc" },
+          { type: "video",     titre: "Vidéo — Mesurer et tracer un angle",                       lien: "https://youtu.be/wNiCGmAN12g" },
+          { type: "video",     titre: "Vidéo — Angles adjacents",                                 lien: "https://youtu.be/2R3O2oakBSc" },
+          { type: "video",     titre: "Vidéo — Bissectrice et construction avec les angles",      lien: "https://youtu.be/QJX-jGKSrOI" },
+          { type: "video",     titre: "Vidéo — Construire un diagramme circulaire",               lien: "https://youtu.be/mo0pU2jya0g" },
           { type: "exerciseur", titre: "Exerciseur — S'entraîner sur les angles", lien: "exerciseurs/angles-6e/" }
         ]
       },
