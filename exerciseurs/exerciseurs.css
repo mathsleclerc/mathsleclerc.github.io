@@ -173,11 +173,12 @@ body.integre main { padding-top: 16px; }
 .option:disabled { cursor: default; }
 .option.bonne { border-color: var(--corrige); box-shadow: 0 0 0 1px var(--corrige); }
 
-/* ----- Angle : chapeau au-dessus des lettres ----- */
-.angle { position: relative; display: inline-block; }
+/* ----- Angle : chapeau au-dessus des trois lettres (comme \widehat{xOy}) ----- */
+.angle { position: relative; display: inline-block; padding-top: .16em; line-height: 1.1; font-style: normal; white-space: nowrap; }
 .angle::before {
-  content: ""; position: absolute; left: 12%; right: 12%; top: -.28em; height: .38em; background: currentColor;
-  clip-path: polygon(0 100%, 50% 0, 100% 100%, 90% 100%, 50% 22%, 10% 100%);
+  content: ""; position: absolute; left: 3%; right: 3%; top: -.14em; height: .36em; background: currentColor;
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 20' preserveAspectRatio='none'%3E%3Cpolygon points='0,16 50,0 100,16 100,20 50,5 0,20'/%3E%3C/svg%3E") center/100% 100% no-repeat;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 20' preserveAspectRatio='none'%3E%3Cpolygon points='0,16 50,0 100,16 100,20 50,5 0,20'/%3E%3C/svg%3E") center/100% 100% no-repeat;
 }
 
 /* ----- Figures de géométrie ----- */
@@ -340,16 +341,27 @@ body.integre main { padding-top: 16px; }
 .geo-arc.pointille { stroke-dasharray: 5 4; stroke: var(--texte-doux); }
 .geo-manipuler { touch-action: none; user-select: none; }
 .rapporteur { cursor: grab; }
-.rapporteur:active { cursor: grabbing; }
-.rap-fond { fill: color-mix(in srgb, var(--cours) 12%, transparent); stroke: var(--cours); stroke-width: 1.5; }
-.rap-grad { stroke: var(--texte); stroke-width: .8; }
-.rap-base { stroke: var(--texte); stroke-width: 1.2; }
+.rapporteur.tenu { cursor: grabbing; }
+.rapporteur.fige { cursor: default; }
+.rapporteur.fige .rap-poignee { display: none; }
+.rap-fond { fill: color-mix(in srgb, var(--cours) 9%, transparent); stroke: var(--cours); stroke-width: 2; transition: stroke .2s, fill .2s; }
+.rapporteur.bien-place .rap-fond { stroke: var(--corrige); stroke-width: 4; fill: color-mix(in srgb, var(--corrige) 9%, transparent); }
+.rap-repere { fill: none; stroke: color-mix(in srgb, var(--cours) 40%, transparent); stroke-width: 1.2; }
+.rap-grad { stroke: var(--cours); stroke-width: .9; }
+.rap-grad.dix { stroke-width: 1.6; }
+.rap-base { stroke: var(--cours); stroke-width: 1.8; }
+.rap-axe { stroke: color-mix(in srgb, var(--cours) 45%, transparent); stroke-width: 1; stroke-dasharray: 3 3; }
+.rap-croix { stroke: var(--video); stroke-width: 1.8; fill: none; }
 .rap-centre { fill: var(--video); }
-.rap-ext { font: 9.5px "Fira Sans", sans-serif; text-anchor: middle; fill: var(--texte); }
-.rap-int { font: 9.5px "Fira Sans", sans-serif; text-anchor: middle; fill: var(--video); }
+.geo .rap-ext, .geo .rap-int { font: 700 12px "Fira Sans", sans-serif; text-anchor: middle; dominant-baseline: central; pointer-events: none; }
+.geo .rap-ext { fill: var(--bleu-fonce); }
+.geo .rap-int { font-size: 10.5px; fill: var(--video); }
+@media (prefers-color-scheme: dark) { .geo .rap-ext { fill: var(--cours); } }
 .rap-poignee { cursor: alias; }
-.rap-poignee circle { fill: var(--cours); }
-.rap-poignee text { font: 700 16px "Fira Sans", sans-serif; text-anchor: middle; fill: #fff; pointer-events: none; }
+.rap-poignee line { stroke: var(--exercices); stroke-width: 3; }
+.rap-poignee circle { fill: var(--exercices); stroke: var(--carte); stroke-width: 2.5; }
+.rap-poignee circle.zone { fill: transparent; stroke: none; }
+.geo .rap-poignee text { font: 700 18px "Fira Sans", sans-serif; text-anchor: middle; dominant-baseline: central; fill: #fff; pointer-events: none; }
 .rayon-trait { stroke: var(--exercices); stroke-width: 3; stroke-linecap: round; }
 .rayon-poignee { fill: var(--exercices); stroke: #fff; stroke-width: 2; cursor: grab; }
 .rotation { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; justify-content: center; }
@@ -359,6 +371,9 @@ body.integre main { padding-top: 16px; }
 /* ----- Diagrammes circulaires et horloge ----- */
 .diagramme .secteur { stroke: var(--carte); stroke-width: 2; }
 .diagramme .secteur-texte { font: 700 13px "Fira Sans", sans-serif; text-anchor: middle; fill: #fff; }
+.diag-legende { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px; justify-content: center; }
+.diag-legende li { display: flex; align-items: center; gap: 8px; }
+.diag-legende .carre { width: 18px; height: 18px; border-radius: 4px; flex: none; }
 .diag-titre { width: 100%; text-align: center; margin: 0; color: var(--texte-doux); font-size: .95rem; }
 .tab-effectifs { border-collapse: collapse; margin: 0 auto; font-variant-numeric: tabular-nums; }
 .tab-effectifs th, .tab-effectifs td { border: 1px solid var(--texte-doux); padding: 6px 12px; text-align: center; }

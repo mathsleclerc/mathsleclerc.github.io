@@ -272,27 +272,7 @@ function montrerMediatrice(compas, A, B) {
   return pts;
 }
 
-/* ---------- Le rapporteur et la demi-droite mobile (comme au chapitre 5) ---------- */
-function creerRapporteur(R = 150) {
-  const g = svg("g", { class: "rapporteur" });
-  const Rp = R + 12;
-  g.append(svg("path", { d: `M${-Rp},0 A${Rp},${Rp} 0 0 1 ${Rp},0 Z`, class: "rap-fond" }));
-  for (let d = 0; d <= 180; d++) {
-    const l = d % 10 === 0 ? 13 : d % 5 === 0 ? 9 : 5;
-    const p1 = pt({ x: 0, y: 0 }, d, Rp), p2 = pt({ x: 0, y: 0 }, d, Rp - l);
-    g.append(svg("line", { x1: p1.x, y1: p1.y, x2: p2.x, y2: p2.y, class: "rap-grad" }));
-    if (d % 10 === 0) {
-      const e = pt({ x: 0, y: 0 }, d, Rp - 21), i = pt({ x: 0, y: 0 }, d, Rp - 45);
-      g.append(svg("text", { x: e.x, y: e.y + 4, class: "rap-ext" }, String(180 - d)));
-      g.append(svg("text", { x: i.x, y: i.y + 4, class: "rap-int" }, String(d)));
-    }
-  }
-  g.append(svg("line", { x1: -Rp, y1: 0, x2: Rp, y2: 0, class: "rap-base" }),
-    svg("line", { x1: 0, y1: 0, x2: 0, y2: -18, class: "rap-base" }),
-    svg("circle", { cx: 0, cy: 0, r: 3.5, class: "rap-centre" }));
-  g.placer = (x, y, rot) => g.setAttribute("transform", `translate(${x},${y}) rotate(${rot})`);
-  return g;
-}
+/* ---------- Le rapporteur (geometrie.js, comme au chapitre 5) et la demi-droite mobile ---------- */
 /* Une demi-droite d'origine O qu'on fait tourner en tirant sa poignée (angle entier, en degrés) */
 function demiDroiteMobile(s, O, phi0, longueur) {
   const g = svg("g", { class: "rayon-mobile" });
@@ -734,6 +714,7 @@ const ACTIVITES = [
       dessinerTrait(s, pA, pB, "segment", "geo-objet");
       dessinerPoint(s, pA, A, { vers: { x: -1, y: 0.6 } }); dessinerPoint(s, pB, B, { vers: { x: 1, y: 0.6 } });
       const rap = creerRapporteur(150);
+      const rapMobile = rapporteurMobile(s, rap, [{ x: pA.x, y: pA.y, rot: [0] }, { x: pB.x, y: pB.y, rot: [0] }]);
       const rayons = [];
       const nouveauRayon = (O, phi0) => { const r = demiDroiteMobile(s, O, phi0, 7 * CM); rayons.push(r); return r; };
       let rayon = null;
@@ -744,10 +725,10 @@ const ACTIVITES = [
           // rapporteur centré en O, posé sur [O autre]
           rap.placer(O.x, O.y, 0);
           s.append(rap);
-          rayon = nouveauRayon(O, sens > 0 ? 90 : 90);
+          rayon = nouveauRayon(O, sens > 0 ? 125 : 55);
           zone.replaceChildren(boutonsRotation(rayon));
         },
-        texte: `Le rapporteur est centré en ${nomO}, son zéro sur ${seg(nomO, autre)}. Fais tourner la demi-droite (tire le point rond) pour que ${ang(autre, nomO, nomDernier)} = ${mesure}°.`,
+        texte: `Le rapporteur est centré en ${nomO}, son zéro sur ${seg(nomO, autre)} (tu peux le déplacer et le tourner avec la poignée orange). Fais tourner la demi-droite (tire le point rond) pour que ${ang(autre, nomO, nomDernier)} = ${mesure}°.`,
         tracer() {
           const m = sens > 0 ? rayon.phi : 180 - rayon.phi;
           if (!rayon.touche) return "Fais tourner la demi-droite en tirant le point rond, ou avec les boutons.";
@@ -772,7 +753,7 @@ const ACTIVITES = [
           { nom: "Terminer", texte: `Trace le côté ${seg(B, C)}.`, bouton: `Tracer ${seg(B, C)}`, tracer: () => true,
             dessin() { dessinerTrait(s, pB, pC, "segment", "geo-trace"); },
             fin: `Bravo ! ${A}${B}${C} est construit : ${A}${B} = ${cm(c)}, ${ang(B, A, C)} = ${alpha}° et ${A}${C} = ${cm(b)}.` }
-        ], { consigne: `Construis le triangle ${A}${B}${C} tel que ${A}${B} = ${cm(c)}, ${ang(B, A, C)} = ${alpha}° et ${A}${C} = ${cm(b)}.`, apres: [zone], bloquerOutils: () => rayons.forEach(r => { r.actif = false; }) });
+        ], { consigne: `Construis le triangle ${A}${B}${C} tel que ${A}${B} = ${cm(c)}, ${ang(B, A, C)} = ${alpha}° et ${A}${C} = ${cm(b)}.`, apres: [zone], bloquerOutils: () => { rayons.forEach(r => { r.actif = false; }); rapMobile.bloquer(); } });
       }
       let alpha, beta, pC;
       do { alpha = alea(5, 16) * 5; beta = alea(5, 16) * 5; pC = intersectionDemiDroites(pA, alpha, pB, 180 - beta); }
@@ -783,7 +764,7 @@ const ACTIVITES = [
         { nom: `Placer ${C}`, texte: `Clique sur le point où les deux demi-droites se coupent : c'est ${C}.`, point: { cible: pC, nom: C, tol: 10 },
           dessin() { dessinerPoint(s, pC, C, { vers: { x: 0, y: -1 } }); },
           fin: `Bravo ! ${A}${B}${C} est construit. Son troisième angle mesure 180° − ${alpha}° − ${beta}° = ${180 - alpha - beta}°.` }
-      ], { consigne: `Construis le triangle ${A}${B}${C} tel que ${A}${B} = ${cm(c)}, ${ang(B, A, C)} = ${alpha}° et ${ang(A, B, C)} = ${beta}°.`, apres: [zone], bloquerOutils: () => rayons.forEach(r => { r.actif = false; }) });
+      ], { consigne: `Construis le triangle ${A}${B}${C} tel que ${A}${B} = ${cm(c)}, ${ang(B, A, C)} = ${alpha}° et ${ang(A, B, C)} = ${beta}°.`, apres: [zone], bloquerOutils: () => { rayons.forEach(r => { r.actif = false; }); rapMobile.bloquer(); } });
     }
   },
 

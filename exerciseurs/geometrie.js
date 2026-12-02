@@ -194,6 +194,118 @@ function rendreMobile(s, outil, aimants) {
   };
 }
 
+/* Coordonnées (dans la figure s) d'un clic ou d'un toucher */
+function coordSVG(s, e) {
+  const p = s.createSVGPoint();
+  p.x = e.clientX; p.y = e.clientY;
+  return p.matrixTransform(s.getScreenCTM().inverse());
+}
+
+/* ---------- Rapporteur ----------
+   Demi-disque de rayon R posé sur sa ligne de base, centre à l'origine (comme dans le cours) :
+   graduation extérieure (bleue) avec le 0 à droite, graduation intérieure (rouge) avec le 0 à gauche.
+   rap.placer(x, y, rot) : centre en (x, y), tourné de rot degrés (sens des aiguilles d'une montre).
+   La poignée ↻ (en haut) sert à le faire tourner : voir rapporteurMobile(). */
+function creerRapporteur(R = 165) {
+  const g = svg("g", { class: "rapporteur" });
+  const P = (d, r) => ({ x: r * Math.cos(d * DEG), y: -r * Math.sin(d * DEG) });
+  const bande = 18; // la bande transparente sous la ligne de base
+  g.append(svg("path", { d: `M${-R},${bande} L${-R},0 A${R},${R} 0 0 1 ${R},0 L${R},${bande} Z`, class: "rap-fond" }));
+  const r1 = R - 52, r2 = R * 0.36;
+  g.append(svg("path", { d: `M${-r1},0 A${r1},${r1} 0 0 1 ${r1},0`, class: "rap-repere" }),
+    svg("path", { d: `M${-r2},0 A${r2},${r2} 0 0 1 ${r2},0`, class: "rap-repere" }));
+  for (let d = 0; d <= 180; d++) {
+    const l = d % 10 === 0 ? 15 : d % 5 === 0 ? 10 : 6;
+    const a = P(d, R), b = P(d, R - l);
+    g.append(svg("line", { x1: a.x, y1: a.y, x2: b.x, y2: b.y, class: d % 10 === 0 ? "rap-grad dix" : "rap-grad" }));
+    if (d % 10 === 0) {
+      // les nombres suivent l'arc ; le 0 et le 180 sont écrits droits, juste au-dessus de la ligne de base
+      const e = P(d, R - 27), i = P(d, R - 44), bout = d === 0 || d === 180;
+      if (bout) { e.y = i.y = -9; }
+      g.append(svg("text", { x: e.x, y: e.y, class: "rap-ext", transform: bout ? "" : `rotate(${90 - d} ${e.x} ${e.y})` }, String(d)),
+        svg("text", { x: i.x, y: i.y, class: "rap-int", transform: bout ? "" : `rotate(${90 - d} ${i.x} ${i.y})` }, String(180 - d)));
+    }
+    if (d % 10 === 0 && d > 0 && d < 180) {
+      const a2 = P(d, r1), b2 = P(d, r1 - 6);
+      g.append(svg("line", { x1: a2.x, y1: a2.y, x2: b2.x, y2: b2.y, class: "rap-grad" }));
+    }
+  }
+  g.append(svg("line", { x1: -R, y1: 0, x2: R, y2: 0, class: "rap-base" }),
+    svg("line", { x1: 0, y1: 0, x2: 0, y2: -r2, class: "rap-axe" }),
+    svg("path", { d: "M-11,0 L11,0 M0,0 L0,11", class: "rap-croix" }),
+    svg("circle", { cx: 0, cy: 0, r: 3, class: "rap-centre" }));
+  const h = R + 30;
+  const poignee = svg("g", { class: "rap-poignee" },
+    svg("line", { x1: 0, y1: -R, x2: 0, y2: -h + 15 }),
+    svg("circle", { cx: 0, cy: -h, r: 26, class: "zone" }),
+    svg("circle", { cx: 0, cy: -h, r: 15 }),
+    svg("text", { x: 0, y: -h }, "↻"));
+  g.append(poignee);
+  g.poignee = poignee;
+  g.pos = { x: 0, y: 0, rot: 0 };
+  g.placer = (x, y, rot) => {
+    g.pos = { x, y, rot: ((rot % 360) + 360) % 360 };
+    g.setAttribute("transform", `translate(${x},${y}) rotate(${g.pos.rot})`);
+  };
+  return g;
+}
+
+/* Rend le rapporteur déplaçable (on le fait glisser) et orientable (poignée ↻).
+   cibles : [{ x, y, rot: [rotations] }] : il s'y aimante quand on s'en approche,
+   et son contour devient vert quand il est bien placé. */
+function rapporteurMobile(s, rap, cibles = []) {
+  let mode = null, depart = null, actif = true;
+  const ecart = (a, b) => Math.abs(((a - b) % 360 + 540) % 360 - 180);
+  const surCentre = (x, y) => cibles.find(c => Math.hypot(x - c.x, y - c.y) < 1);
+  const res = {
+    bienPlace: () => cibles.some(c => Math.hypot(rap.pos.x - c.x, rap.pos.y - c.y) < 1 && c.rot.some(r => ecart(rap.pos.rot, r) < 0.5)),
+    /* Amène le rapporteur à sa place, en glissant (pour la correction) */
+    aller(x, y, rot) {
+      const a = { ...rap.pos }, t0 = performance.now(), dr = ((rot - a.rot) % 360 + 540) % 360 - 180;
+      const pas = t => {
+        const k = Math.min(1, (t - t0) / 800), e = k < .5 ? 2 * k * k : 1 - (-2 * k + 2) ** 2 / 2;
+        rap.placer(a.x + (x - a.x) * e, a.y + (y - a.y) * e, a.rot + dr * e);
+        if (k < 1) requestAnimationFrame(pas); else { rap.placer(x, y, rot); maj(); }
+      };
+      requestAnimationFrame(pas);
+    },
+    bloquer: () => { actif = false; rap.classList.add("fige"); }
+  };
+  const maj = () => rap.classList.toggle("bien-place", res.bienPlace());
+  rap.addEventListener("pointerdown", e => {
+    if (!actif) return;
+    e.preventDefault(); e.stopPropagation();
+    mode = e.target.closest(".rap-poignee") ? "tourner" : "glisser";
+    const p = coordSVG(s, e);
+    depart = { px: p.x, py: p.y, ...rap.pos };
+    s.setPointerCapture?.(e.pointerId);
+    rap.classList.add("tenu");
+  });
+  s.addEventListener("pointermove", e => {
+    if (!mode) return;
+    const p = coordSVG(s, e);
+    let { x, y, rot } = rap.pos;
+    if (mode === "glisser") {
+      x = depart.x + p.x - depart.px; y = depart.y + p.y - depart.py;
+      for (const c of cibles) if (Math.hypot(x - c.x, y - c.y) < 16) {
+        x = c.x; y = c.y;
+        for (const r of c.rot) if (ecart(rot, r) < 6) rot = r;
+      }
+    } else {
+      rot = Math.atan2(p.y - y, p.x - x) / DEG + 90; // la poignée est dans l'axe du 90
+      const c = surCentre(x, y);
+      if (c) for (const r of c.rot) if (ecart(rot, r) < 5) rot = r;
+    }
+    rap.placer(x, y, rot);
+    maj();
+  });
+  const fin = () => { mode = null; rap.classList.remove("tenu"); };
+  s.addEventListener("pointerup", fin);
+  s.addEventListener("pointercancel", fin);
+  maj();
+  return res;
+}
+
 /* ---------- Compas ----------
    La pointe sèche est en P, la mine en T, à l'écartement r. On fait glisser :
    – la pointe (ou une branche) pour déplacer le compas ;

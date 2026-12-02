@@ -147,6 +147,7 @@ const NIVEAUX = {
           { type: "video",     titre: "Vidéo — Angles adjacents",                                 lien: "https://youtu.be/2R3O2oakBSc" },
           { type: "video",     titre: "Vidéo — Bissectrice et construction avec les angles",      lien: "https://youtu.be/QJX-jGKSrOI" },
           { type: "video",     titre: "Vidéo — Construire un diagramme circulaire",               lien: "https://youtu.be/mo0pU2jya0g" },
+          { type: "test", titre: "Je me teste — Angles", lien: "exerciseurs/angles-6e/#je-me-teste", detail: "12 questions sur tout le chapitre, puis ton bilan" },
           { type: "exerciseur", titre: "Exerciseur — S'entraîner sur les angles", lien: "exerciseurs/angles-6e/" }
         ]
       },
