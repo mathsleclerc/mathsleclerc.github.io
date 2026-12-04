@@ -1,0 +1,308 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Les nombres entiers — Cours interactif</title>
+<link rel="icon" type="image/svg+xml" href="../../../favicon.svg">
+<link rel="stylesheet" href="../../cours.css?v=2026-11-26e">
+<style>
+  .retour { font-size: 18px; line-height: 1.4; min-height: 64px; background: #fff; border-radius: 12px; padding: 10px 14px; border: 2px dashed #c9d3df; }
+  .retour.ok { border: 2px solid var(--vert); background: var(--vert-clair); }
+  .retour.ko { border: 2px solid var(--rouge); background: var(--rouge-clair); }
+  .retour .btn { font-size: 15px; padding: 5px 10px; margin-top: 6px; }
+  .rangee { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
+  .rangee .btn { font-size: 16px; padding: 9px 13px; }
+  .question { font-size: 22px; line-height: 1.45; background: #fff; border-radius: 12px; padding: 12px 16px; border-left: 6px solid var(--jaune); }
+  .question.grand { font-size: 28px; font-weight: 700; text-align: center; }
+  .saisie { display: flex; align-items: center; gap: 8px; font-size: 24px; font-weight: 700; flex-wrap: wrap; }
+  .saisie input { font: 700 24px "Fira Sans", sans-serif; width: 200px; text-align: center; padding: 6px; border: 2px solid #9fb3cc; border-radius: 9px; }
+  .saisie input.court { width: 110px; }
+  .choix { display: flex; gap: 10px; flex-direction: column; }
+  .choix.ligne { flex-direction: row; flex-wrap: wrap; }
+  .choix button { font: 500 19px "Fira Sans", sans-serif; text-align: left; background: #fff; border: 2px solid #c9d3df; border-radius: 10px; padding: 9px 14px; cursor: pointer; }
+  .choix.ligne button { font-size: 28px; font-weight: 700; min-width: 80px; text-align: center; }
+  .choix button:hover { border-color: var(--bleu); }
+  .choix button.bon { border-color: var(--vert); background: var(--vert-clair); }
+  .choix button.mauvais { border-color: var(--rouge); background: var(--rouge-clair); }
+  .choix button:disabled { cursor: default; opacity: .8; }
+  .score { font-size: 17px; color: var(--doux); font-weight: 700; }
+  .sim { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+  .sim .btn { font-size: 16px; padding: 8px 12px; }
+  .cartes .carte { font-size: 17px; }
+  .cartes .carte .calc { margin-top: 8px; font-weight: 700; color: var(--bleu-fonce); }
+  .fil { font-size: 19px; line-height: 1.45; }
+  table.num { border-collapse: collapse; width: 100%; background: #fff; font-size: 16px; table-layout: fixed; }
+  table.num td { border: 1.5px solid #9fb3cc; text-align: center; padding: 3px 0; }
+  table.num tr.cl td { font-weight: 700; font-size: 14px; background: var(--bleu-clair); }
+  table.num tr.cl td:nth-child(2) { background: #e8f6ee; } table.num tr.cl td:nth-child(3) { background: #fff1c2; } table.num tr.cl td:nth-child(4) { background: #f3eefc; }
+  table.num tr.rg td { font-size: 14px; color: var(--doux); }
+  table.num tr.ch td { font-size: 28px; font-weight: 700; height: 44px; cursor: pointer; }
+  table.num tr.ch td.chiffre { background: #ffe08a; }
+  table.num tr.ch td.nombre { background: #cfe0f5; }
+  table.num td.sep { border-left: 3.5px solid var(--texte); }
+  .lecture { font-size: 19px; min-height: 30px; margin-top: 6px; }
+  .cartesF { display: flex; gap: 10px; flex-wrap: wrap; }
+  .cartesF button { font: 700 19px "Fira Sans", sans-serif; background: #fff; border: 2px solid #c9d3df; border-radius: 10px; padding: 8px 14px; cursor: pointer; }
+  .cartesF button.place { border-color: var(--vert); background: var(--vert-clair); cursor: default; }
+  .cartesF button.non { border-color: var(--rouge); background: var(--rouge-clair); }
+  .suite { font-size: 22px; font-weight: 700; min-height: 34px; color: var(--bleu-fonce); }
+  table.ops { border-collapse: collapse; width: 100%; font-size: 19px; background: #fff; }
+  table.ops td { border: 1.5px solid #9fb3cc; padding: 6px 10px; text-align: center; }
+  table.ops tr:first-child td { background: var(--bleu-clair); font-weight: 700; }
+</style>
+</head>
+<body>
+<div id="tourne">Tourne ton téléphone pour voir le cours en grand.</div>
+<div id="viewport"><div id="stage">
+
+<!-- ============ TITRE ============ -->
+<section class="slide titre" id="s-titre" data-titre="Une question pour commencer">
+  <div class="kicker">Chapitre 1</div>
+  <h1>Les nombres entiers</h1>
+  <p class="sous">Écrire · Décomposer · Comparer · Demi-droite graduée · Opérations · Division euclidienne</p>
+  <div class="question" style="max-width:600px">Dans le nombre <b>5 378 074</b>, combien y a-t-il de centaines ?<br>Lina : « Le chiffre des centaines est 0, donc il n’y a <b>aucune centaine</b>. »<br><b>A-t-elle raison ?</b></div>
+  <p data-step="1" style="font-size:22px;margin-top:20px;opacity:.9;max-width:600px">Garde ta réponse : la partie « Chiffres, rangs et classes » va trancher.</p>
+  <svg id="fig-titre" viewBox="0 0 460 300" style="position:absolute;right:50px;top:250px;width:480px;height:313px" aria-hidden="true"></svg>
+</section>
+
+<!-- ============ I. LIRE, ÉCRIRE, DÉCOMPOSER ============ -->
+<section class="slide" id="s-position" data-titre="Chiffres, rangs et classes">
+  <header><span class="chip">I · Lire, écrire, décomposer</span><h2>1. Chiffres, rangs et classes</h2></header>
+  <div class="box def"><span class="onglet">Définitions</span>
+    <p>Nous écrivons les nombres dans un système <b>décimal</b> et <b>de position</b>.</p>
+    <p>• <b>Décimal</b> : on utilise <input class="trou" data-rep="dix|10" data-rev="1" style="width:3.5em"> chiffres — 0, 1, 2, 3, 4, 5, 6, 7, 8, 9 — et on regroupe par paquets de <input class="trou" data-rep="dix|10" data-rev="1" style="width:3.5em"> :<br>
+    &nbsp;&nbsp;1 dizaine = <input class="trou" data-rep="10 unités|10unites|10" data-rev="2" style="width:6em"> &nbsp;&nbsp; 1 centaine = <input class="trou" data-rep="10 dizaines|10" data-rev="2" style="width:6em"> &nbsp;&nbsp; 1 millier = <input class="trou" data-rep="10 centaines|10" data-rev="2" style="width:6.5em"></p>
+    <p>• <b>De position</b> : un chiffre n’a pas la même valeur selon le <b>rang</b> qu’il occupe dans l’écriture du nombre. On groupe les rangs par <b>classes</b> de trois chiffres, séparées par une espace : 5 378 074 et non 5378074.</p></div>
+  <div data-step="3" class="jeu" style="margin-top:14px">
+    <table class="num" id="tn-1"></table>
+    <div class="sim" style="margin-top:8px"><span style="font-size:18px">Écris un autre nombre :</span><input id="tn-1-in" style="font:700 20px 'Fira Sans';width:200px;padding:4px 8px;border:2px solid #9fb3cc;border-radius:8px" value="5 378 074" autocomplete="off"><span class="note" style="font-size:15px">puis clique sur un chiffre du tableau.</span></div>
+    <div class="lecture" id="tn-1-lec"></div></div>
+</section>
+
+<section class="slide" id="s-chiffre" data-titre="Chiffre des… ou nombre de… ?">
+  <header><span class="chip">I · Lire, écrire, décomposer</span><h2>Chiffre des… ou nombre de… ?</h2></header>
+  <div class="cols" style="grid-template-columns:1fr 1fr;height:auto">
+    <div class="box ex"><span class="onglet">Exemples — dans le nombre 5 378 074</span>
+      <p>• 4 est le chiffre des <input class="trou" data-rep="unités|unites" data-rev="1" style="width:6em"></p>
+      <p>• 8 est le chiffre des <input class="trou" data-rep="unités de mille (milliers)|unités de mille|milliers|unites de mille" data-rev="2" style="width:12em"></p>
+      <p>• 5 est le chiffre des <input class="trou" data-rep="unités de millions|millions|unites de millions" data-rev="3" style="width:9em"></p>
+      <p>• Le nombre de dizaines de milliers est <input class="trou" data-rep="537" data-rev="4"></p>
+      <p>• Le nombre de centaines est <input class="trou" data-rep="53 780|53780" data-rev="5" style="width:5em"></p></div>
+    <div><table class="num jeu" id="tn-2" style="margin-top:22px"></table><div class="lecture" id="tn-2-lec"></div></div>
+  </div>
+  <div class="box att" data-step="6"><span class="onglet">À ne pas confondre</span>
+    <p>Le <b>chiffre</b> des centaines est un seul chiffre, lu dans le tableau ; le <b>nombre</b> de centaines, c’est tout ce qui est à gauche, centaines comprises. <span data-step="7"><b>Lina s’est trompée :</b> le chiffre des centaines est 0, mais il y a 53 780 centaines dans 5 378 074.</span></p></div>
+</section>
+
+<section class="slide" id="s-chiffrejeu" data-titre="À toi : chiffre ou nombre ?">
+  <header><span class="chip jaune">À toi</span><h2>Chiffre des… ou nombre de… ?</h2></header>
+  <div class="question grand" id="cj-n"></div>
+  <div class="question" id="cj-q" style="margin-top:12px"></div>
+  <div class="saisie" style="margin-top:12px">Réponse : <input id="cj-in" inputmode="numeric" autocomplete="off"> <button class="btn pri" id="cj-ok">Vérifier</button></div>
+  <table class="num" id="tn-3" style="margin-top:14px"></table>
+  <div class="retour" id="cj-ret" style="margin-top:10px"></div>
+  <div class="rangee" style="margin-top:8px"><button class="btn" id="cj-autre">Autre question</button><span class="score" id="cj-score"></span></div>
+</section>
+
+<section class="slide" id="s-lettres" data-titre="Écrire un nombre en lettres">
+  <header><span class="chip">I · Lire, écrire, décomposer</span><h2>2. Écrire un nombre en lettres</h2></header>
+  <div class="box meth"><span class="onglet">Règle</span>
+    <p>• Tous les éléments d’un nombre écrit en lettres sont reliés par des <b>traits d’union</b>, sauf autour de <b>million</b> et <b>milliard</b>, qui sont des noms : cinquante-quatre milliards neuf-cent-trente-quatre millions.</p>
+    <p>• <b>mille</b> est toujours invariable ; <b>million</b> et <b>milliard</b> prennent un s au pluriel.</p>
+    <p>• <b>vingt</b> et <b>cent</b> prennent un s lorsqu’ils sont multipliés et non suivis d’un autre nombre : quatre-vingts, mais quatre-vingt-trois ; trois cents, mais trois cent sept.</p></div>
+  <div class="box ex" data-step="1"><span class="onglet">Exemples</span>
+    <p>54 934 350 807 s’écrit :<br><span data-step="2" style="font-weight:700;color:var(--vert)">cinquante-quatre milliards neuf-cent-trente-quatre millions trois-cent-cinquante-mille-huit-cent-sept</span></p>
+    <p data-step="3">Six-cent-mille-quarante s’écrit <input class="trou" data-rep="600 040|600040" data-rev="4" style="width:5em"></p></div>
+  <div class="box ask" data-step="5"><span class="onglet">Écris un nombre, je l’écris en lettres</span>
+    <div class="sim jeu"><input id="lt-in" style="font:700 20px 'Fira Sans';width:220px;padding:4px 8px;border:2px solid #9fb3cc;border-radius:8px" value="80 200" autocomplete="off"><span id="lt-out" style="font-size:20px;font-weight:700;color:var(--bleu-fonce)"></span></div></div>
+</section>
+
+<section class="slide" id="s-decomp" data-titre="Décomposer un nombre">
+  <header><span class="chip">I · Lire, écrire, décomposer</span><h2>3. Décomposer un nombre</h2></header>
+  <div class="box def"><span class="onglet">Définitions</span>
+    <p>• <b>Décomposition additive</b> : 3 248 = <input class="trou" data-rep="3 000 + 200 + 40 + 8|3000+200+40+8" data-rev="1" style="width:10em"></p>
+    <p>• <b>Décomposition canonique</b> : 3 248 = <input class="trou" data-rep="(3 × 1 000) + (2 × 100) + (4 × 10) + 8|(3x1000)+(2x100)+(4x10)+8|3x1000+2x100+4x10+8" data-rev="2" style="width:17em"></p></div>
+  <div class="box ex" data-step="3"><span class="onglet">Exemples — d’autres décompositions utiles</span>
+    <p>• 123 456 = <input class="trou" data-rep="123 × 1 000 + 456|123x1000+456" data-rev="4" style="width:9em"> &nbsp; le nombre de milliers est <input class="trou" data-rep="123" data-rev="4"></p>
+    <p>• 123 456 = <input class="trou" data-rep="1 234 × 100 + 56|1234x100+56" data-rev="5" style="width:9em"> &nbsp; le nombre de centaines est <input class="trou" data-rep="1 234|1234" data-rev="5" style="width:4em"></p></div>
+  <div class="fig jeu" data-step="1" style="height:190px;margin-top:14px"><svg id="fig-dec" viewBox="0 0 1180 190"></svg></div>
+</section>
+
+<section class="slide" id="s-ecrirejeu" data-titre="À toi : écrire et décomposer">
+  <header><span class="chip jaune">À toi</span><h2>Écrire et décomposer</h2></header>
+  <div class="question" id="ej-q"></div>
+  <div id="ej-zone" style="margin-top:14px"></div>
+  <div class="retour" id="ej-ret" style="margin-top:12px"></div>
+  <div class="rangee" style="margin-top:8px"><button class="btn" id="ej-autre">Autre question</button><span class="score" id="ej-score"></span></div>
+</section>
+
+<!-- ============ II. COMPARER ET RANGER ============ -->
+<section class="slide" id="s-comparer" data-titre="Comparer et ranger">
+  <header><span class="chip">II · Comparer et ranger</span><h2>Comparer et ranger</h2></header>
+  <div class="box def"><span class="onglet">Définitions</span>
+    <p>Ranger des nombres dans l’ordre <b>croissant</b>, c’est les ranger <input class="trou" data-rep="du plus petit au plus grand|plus petit au plus grand" data-rev="1" style="width:12em">. Dans l’ordre <b>décroissant</b>, c’est l’inverse.<br>
+    On écrit <i>a</i> &lt; <i>b</i> pour « <i>a</i> est plus petit que <i>b</i> » et <i>a</i> &gt; <i>b</i> pour « <i>a</i> est plus grand que <i>b</i> ».</p></div>
+  <div class="box meth" data-step="2"><span class="onglet">Méthode — comparer deux nombres entiers</span>
+    <ol><li>Je compte les chiffres : celui qui en a le plus est le plus grand.</li>
+      <li>S’ils en ont autant, je compare les chiffres <input class="trou" data-rep="de gauche à droite|gauche à droite|de gauche a droite" data-rev="3" style="width:9em">, jusqu’au premier qui diffère.</li></ol></div>
+  <div class="box ex" data-step="4"><span class="onglet">Exemple</span>
+    <p>Longueurs de cinq fleuves, en km : Rhône 812 ; Rhin 1 233 ; Garonne 647 ; Loire 1 006 ; Seine 777. Les ranger dans l’ordre décroissant : <span class="note" style="font-size:15px">clique sur les fleuves, du plus long au plus court.</span></p>
+    <div class="cartesF jeu" id="fl-cartes" style="margin-top:8px"></div>
+    <div class="suite" id="fl-suite"></div>
+    <p data-step="5" style="font-size:18px">1 233 et 1 006 ont quatre chiffres, les autres en ont trois : ce sont les deux plus grands. Entre eux, on compare de gauche à droite : 2 &gt; 0 au rang des centaines.</p></div>
+</section>
+
+<section class="slide" id="s-encadrer" data-titre="Encadrer un nombre entier">
+  <header><span class="chip">II · Comparer et ranger</span><h2>Encadrer un nombre entier</h2></header>
+  <div class="box meth"><span class="onglet">Méthode — encadrer un nombre entier</span>
+    <p>Encadrer 6 072 000 par l’entier qui le précède et celui qui le suit :</p>
+    <p style="text-align:center;font-size:26px;font-weight:700;margin-top:8px"><input class="trou" data-rep="6 071 999|6071999" data-rev="2" style="width:6em"> &lt; 6 072 000 &lt; <input class="trou" data-rep="6 072 001|6072001" data-rev="1" style="width:6em"></p></div>
+  <div class="fig jeu" data-step="1" style="height:230px;margin-top:16px"><svg id="fig-enc" viewBox="0 0 1180 230"></svg></div>
+  <div class="box ask" data-step="3"><span class="onglet">Le piège</span>
+    <p>Pour trouver l’entier qui précède 6 072 000, on enlève 1 : les unités « empruntent » jusqu’au premier chiffre non nul. On obtient 6 071 999, et pas 6 072 999 ni 6 071 000.</p></div>
+</section>
+
+<section class="slide" id="s-comparerjeu" data-titre="À toi : comparer et encadrer">
+  <header><span class="chip jaune">À toi</span><h2>Comparer et encadrer</h2></header>
+  <div class="question" id="cpj-q"></div>
+  <div id="cpj-zone" style="margin-top:14px"></div>
+  <div class="retour" id="cpj-ret" style="margin-top:12px"></div>
+  <div class="rangee" style="margin-top:8px"><button class="btn" id="cpj-autre">Autre question</button><span class="score" id="cpj-score"></span></div>
+</section>
+
+<!-- ============ III. DEMI-DROITE GRADUÉE ============ -->
+<section class="slide" id="s-droite" data-titre="La demi-droite graduée">
+  <header><span class="chip">III · Demi-droite graduée</span><h2>La demi-droite graduée</h2></header>
+  <div class="box def"><span class="onglet">Définition</span>
+    <p>Une demi-droite graduée possède : • une <input class="trou" data-rep="origine" data-rev="1" style="width:5em">, le point qui porte le nombre 0 &nbsp;• un <input class="trou" data-rep="sens" data-rev="1" style="width:4em">, indiqué par la flèche &nbsp;• une <input class="trou" data-rep="unité|unite" data-rev="1" style="width:4em">, reportée régulièrement</p></div>
+  <div class="fig jeu" style="height:200px;margin-top:14px"><svg id="fig-dd" viewBox="0 0 1180 200"></svg></div>
+  <div class="box prop" data-step="2"><span class="onglet">Règles</span>
+    <p>Sur une demi-droite graduée, chaque point est repéré par un nombre appelé son <input class="trou" data-rep="abscisse" data-rev="3" style="width:6em"> ; à chaque nombre correspond un unique point. Ci-dessus, on note A(2) et <input class="trou" data-rep="B(5)|B5" data-rev="3" style="width:4em">.</p></div>
+  <p class="note" data-step="2" style="font-size:16px;margin-top:8px">Clique sur la demi-droite pour placer un point et lire son abscisse.</p>
+</section>
+
+<section class="slide" id="s-grad" data-titre="Trouver les graduations manquantes">
+  <header><span class="chip">III · Demi-droite graduée</span><h2>Trouver les graduations manquantes</h2></header>
+  <div class="fig jeu" style="height:170px"><svg id="fig-gr" viewBox="0 0 1180 170"></svg></div>
+  <div class="box meth" data-step="1"><span class="onglet">Méthode — trouver les graduations manquantes</span>
+    <ol><li>Je calcule l’écart entre deux graduations connues : <input class="trou" data-rep="80 − 40 = 40|80-40=40|40" data-rev="2" style="width:7em"></li>
+      <li data-step="3">Je compte les intervalles entre elles : il y en a <input class="trou" data-rep="4" data-rev="4"></li>
+      <li data-step="5">Je divise : <input class="trou" data-rep="40 ÷ 4 = 10|40÷4=10|40:4=10|10" data-rev="6" style="width:7em">. L’axe est donc gradué de <input class="trou" data-rep="10" data-rev="6"> en 10.</li>
+      <li data-step="7">Les graduations manquantes sont <input class="trou" data-rep="50 ; 60 et 70|50;60et70|50, 60 et 70|50 60 70" data-rev="8" style="width:8em"></li></ol></div>
+  <div class="box ask" data-step="8"><span class="onglet">Le piège</span>
+    <p>On compte les <b>intervalles</b> (les « bonds »), pas les traits : entre 40 et 80 il y a 5 traits mais 4 intervalles.</p></div>
+</section>
+
+<section class="slide" id="s-droitejeu" data-titre="À toi : lire une abscisse">
+  <header><span class="chip jaune">À toi</span><h2>Quelle est l’abscisse du point ?</h2></header>
+  <div class="fig jeu" style="height:200px"><svg id="fig-dj" viewBox="0 0 1180 200"></svg></div>
+  <div class="question" id="dj-q" style="margin-top:12px"></div>
+  <div class="saisie" style="margin-top:10px">M( <input id="dj-in" inputmode="numeric" autocomplete="off"> ) <button class="btn pri" id="dj-ok">Vérifier</button></div>
+  <div class="retour" id="dj-ret" style="margin-top:10px"></div>
+  <div class="rangee" style="margin-top:8px"><button class="btn" id="dj-autre">Autre demi-droite</button><span class="score" id="dj-score"></span></div>
+</section>
+
+<!-- ============ IV. OPÉRATIONS ============ -->
+<section class="slide" id="s-ops" data-titre="Opérations sur les nombres entiers">
+  <header><span class="chip">IV · Opérations</span><h2>Opérations sur les nombres entiers</h2></header>
+  <div class="box def"><span class="onglet">Définitions</span>
+    <table class="ops">
+      <tr><td>Opération</td><td>Résultat</td><td>Nom des nombres</td><td>Exemple</td></tr>
+      <tr><td>Addition</td><td><input class="trou" data-rep="la somme|somme" data-rev="1" style="width:6em"></td><td><input class="trou" data-rep="les termes|termes" data-rev="1" style="width:6em"></td><td>12 + 5 = <input class="trou" data-rep="17" data-rev="1"></td></tr>
+      <tr><td>Soustraction</td><td><input class="trou" data-rep="la différence|différence|la difference" data-rev="2" style="width:7em"></td><td><input class="trou" data-rep="les termes|termes" data-rev="2" style="width:6em"></td><td>12 − 5 = <input class="trou" data-rep="7" data-rev="2"></td></tr>
+      <tr><td>Multiplication</td><td><input class="trou" data-rep="le produit|produit" data-rev="3" style="width:6em"></td><td><input class="trou" data-rep="les facteurs|facteurs" data-rev="3" style="width:6em"></td><td>12 × 5 = <input class="trou" data-rep="60" data-rev="3"></td></tr>
+    </table></div>
+  <div class="box meth" data-step="4"><span class="onglet">Règle — choisir la bonne opération</span>
+    <p>• L’addition sert à <input class="trou" data-rep="ajouter, réunir, calculer un total|ajouter" data-rev="5" style="width:14em"><br>
+    • La soustraction sert à <input class="trou" data-rep="retirer, calculer un écart|retirer" data-rev="5" style="width:12em"><br>
+    • La multiplication sert à <input class="trou" data-rep="ajouter plusieurs fois le même nombre|ajouter plusieurs fois" data-rev="5" style="width:17em"><br>
+    Dans une addition et dans une multiplication, on peut échanger les nombres sans changer le résultat ; ce n’est pas le cas pour la soustraction.</p></div>
+</section>
+
+<section class="slide" id="s-opjeu" data-titre="À toi : la bonne opération">
+  <header><span class="chip jaune">À toi</span><h2>Vocabulaire et choix de l’opération</h2></header>
+  <div class="question" id="oj-q"></div>
+  <div class="choix" id="oj-choix" style="margin-top:14px"></div>
+  <div class="retour" id="oj-ret" style="margin-top:12px"></div>
+  <div class="rangee" style="margin-top:8px"><button class="btn" id="oj-autre">Autre question</button><span class="score" id="oj-score"></span></div>
+</section>
+
+<!-- ============ V. DIVISION EUCLIDIENNE ============ -->
+<section class="slide" id="s-division" data-titre="La division euclidienne">
+  <header><span class="chip">V · Division euclidienne</span><h2>La division euclidienne</h2></header>
+  <div class="box def"><span class="onglet">Définition</span>
+    <p>Effectuer la division euclidienne d’un nombre entier <i>a</i> par un nombre entier <i>b</i> (non nul), c’est trouver deux nombres entiers, le <b>quotient</b> et le <b>reste</b>, tels que :</p>
+    <p style="text-align:center;font-weight:700;font-size:21px">dividende = diviseur × quotient + reste</p>
+    <p>avec un reste <input class="trou" data-rep="strictement inférieur au diviseur|inférieur au diviseur|plus petit que le diviseur" data-rev="1" style="width:15em"></p></div>
+  <div class="cols" style="grid-template-columns:400px 1fr;height:auto" data-step="2">
+    <div class="fig" style="height:300px;margin-top:14px"><svg id="fig-div" viewBox="0 0 400 300"></svg></div>
+    <div class="box meth"><span class="onglet">Méthode — poser une division euclidienne</span>
+      <p>Effectuons la division euclidienne de 12 589 par 20.</p>
+      <ol><li data-step="6">Quotient : <input class="trou" data-rep="629" data-rev="6"> &nbsp; Reste : <input class="trou" data-rep="9" data-rev="6"></li>
+        <li data-step="7">J’écris l’égalité euclidienne : <input class="trou" data-rep="12 589 = 20 × 629 + 9|12589=20x629+9" data-rev="7" style="width:10em"></li>
+        <li data-step="8">Je vérifie que le reste est plus petit que le diviseur : <input class="trou" data-rep="9 < 20|9<20" data-rev="8" style="width:4em"></li></ol>
+      <p data-step="8" style="margin-top:6px">Si le reste trouvé est supérieur ou égal au diviseur, c’est que le quotient est trop petit.</p></div>
+  </div>
+</section>
+
+<section class="slide" id="s-divjeu" data-titre="À toi : division euclidienne">
+  <header><span class="chip jaune">À toi</span><h2>Effectue la division euclidienne</h2></header>
+  <div class="cols egal">
+    <div class="col">
+      <div class="question grand" id="vj-q"></div>
+      <div class="saisie">Quotient : <input class="court" id="vj-q-in" inputmode="numeric" autocomplete="off"></div>
+      <div class="saisie">Reste : <input class="court" id="vj-r-in" inputmode="numeric" autocomplete="off"> <button class="btn pri" id="vj-ok">Vérifier</button></div>
+      <div class="retour" id="vj-ret"></div>
+      <div class="rangee"><button class="btn" id="vj-autre">Autre division</button><span class="score" id="vj-score"></span></div>
+    </div>
+    <div class="col"><div class="fig" style="height:560px"><svg id="fig-vj" viewBox="0 0 520 560"></svg></div></div>
+  </div>
+</section>
+
+<!-- ============ BILAN ============ -->
+<section class="slide" id="s-bilan" data-titre="Ce qu’il faut retenir">
+  <header><span class="chip vert">Bilan</span><h2>Ce qu’il faut retenir</h2></header>
+  <div class="cartes">
+    <div class="carte" data-step="1"><h3>Position</h3>Chiffre des centaines ≠ nombre de centaines.<div class="calc">5 378 074 : 0 et 53 780</div></div>
+    <div class="carte" data-step="2" style="border-top-color:var(--violet)"><h3>En lettres</h3>Traits d’union, sauf autour de million et milliard.<div class="calc">quatre-vingts</div></div>
+    <div class="carte" data-step="3" style="border-top-color:var(--orange)"><h3>Comparer</h3>Nombre de chiffres, puis de gauche à droite.<div class="calc">1 233 &gt; 1 006</div></div>
+    <div class="carte" data-step="4" style="border-top-color:var(--rouge)"><h3>Demi-droite</h3>Écart ÷ nombre d’intervalles.<div class="calc">40 ÷ 4 = 10</div></div>
+    <div class="carte" data-step="5" style="border-top-color:var(--vert)"><h3>Division</h3>a = b × q + r avec r &lt; b.<div class="calc">12 589 = 20 × 629 + 9</div></div>
+  </div>
+  <div class="box prop" data-step="6" style="margin-top:30px"><span class="onglet">Le réflexe du chapitre</span>
+    <p class="fil">Le <b>chiffre</b> des centaines se lit à un seul rang ; le <b>nombre</b> de centaines prend tout ce qui est à gauche. Dans 5 378 074, le chiffre des centaines est 0, mais il y a 53 780 centaines : Lina avait confondu les deux.</p></div>
+  <div class="liens">
+    <a class="btn pri" href="../../../exerciseurs/nombres-entiers-6e/">S’entraîner avec l’exerciseur →</a>
+    <a class="btn" href="../../../pdf/6e/ch1-cours.pdf" target="_blank" rel="noopener">Le cours à imprimer (PDF)</a>
+  </div>
+</section>
+
+<canvas id="pen" width="1280" height="720"></canvas>
+<div id="bar">
+  <a class="tb" href="../../../niveau.html?n=6e" title="Revenir à la page Sixième">← Sixième</a>
+  <button class="tb" id="b-som" title="Sommaire (S)">☰</button>
+  <button class="tb" id="b-prev" title="Précédent (←)" aria-label="Précédent">◀</button>
+  <button class="tb" id="b-next" title="Suivant (→ ou espace)" aria-label="Suivant">▶</button>
+  <div id="dots"></div>
+  <span id="count"></span>
+  <button class="tb" id="b-pen" title="Stylo (P)" aria-label="Stylo">✎</button>
+  <button class="tb" id="b-clear" title="Effacer le dessin (X)" aria-label="Effacer le dessin">⌫</button>
+  <button class="tb" id="b-fs" title="Plein écran (F)" aria-label="Plein écran">⛶</button>
+  <button class="tb" id="b-help" title="Aide (H)" aria-label="Aide">?</button>
+</div>
+<div class="panneau" id="sommaire"><b>Sommaire</b><ol></ol></div>
+<div class="panneau" id="aide">
+  <kbd>→</kbd> ou <kbd>Espace</kbd> : étape suivante · <kbd>←</kbd> : étape précédente<br>
+  Tu peux aussi cliquer sur la diapo pour avancer.<br>
+  Cases en pointillés : tape ta réponse puis <kbd>Entrée</kbd> pour vérifier.<br>
+  <kbd>P</kbd> stylo · <kbd>X</kbd> effacer le dessin · <kbd>S</kbd> sommaire<br>
+  <kbd>F</kbd> plein écran · <kbd>B</kbd> écran noir
+</div>
+</div></div>
+<div id="black"></div>
+
+<script src="../../moteur-cours.js?v=2026-11-26e"></script>
+<script src="entiers.js?v=2026-12-05b"></script>
+</body>
+</html>
