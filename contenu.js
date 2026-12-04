@@ -272,7 +272,8 @@ const NIVEAUX = {
       {
         titre: "Chapitre 14 — Statistiques",
         ressources: [
-          { type: "cours",     titre: "Cours — Statistiques",                                  fichier: "pdf/6e/ch14-cours.pdf" },
+          { type: "cours",     titre: "Cours interactif — Statistiques",                       lien: "cours/6e/statistiques/" },
+          { type: "cours",     titre: "Cours — Statistiques",                                  fichier: "pdf/6e/ch14-cours.pdf", detail: "Le même cours en PDF, à imprimer" },
           { type: "exercices", titre: "Feuille d'exercices n°1 : Recueillir et organiser des données", fichier: "pdf/6e/ch14-exercices-1.pdf" },
           { type: "exercices", titre: "Feuille d'exercices n°2 : Tableaux à double entrée",    fichier: "pdf/6e/ch14-exercices-2.pdf" },
           { type: "exercices", titre: "Feuille d'exercices n°3 : Construire et filtrer un tableau", fichier: "pdf/6e/ch14-exercices-3.pdf" },

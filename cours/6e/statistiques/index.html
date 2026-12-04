@@ -1,0 +1,240 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Statistiques — Cours interactif</title>
+<link rel="icon" type="image/svg+xml" href="../../../favicon.svg">
+<link rel="stylesheet" href="../../cours.css?v=2026-11-26e">
+<style>
+  .retour { font-size: 18px; line-height: 1.4; min-height: 64px; background: #fff; border-radius: 12px; padding: 10px 14px; border: 2px dashed #c9d3df; }
+  .retour.ok { border: 2px solid var(--vert); background: var(--vert-clair); }
+  .retour.ko { border: 2px solid var(--rouge); background: var(--rouge-clair); }
+  .retour .btn { font-size: 15px; padding: 5px 10px; margin-top: 6px; }
+  .rangee { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
+  .rangee .btn { font-size: 16px; padding: 9px 13px; }
+  .question { font-size: 21px; line-height: 1.45; background: #fff; border-radius: 12px; padding: 10px 16px; border-left: 6px solid var(--jaune); }
+  .score { font-size: 17px; color: var(--doux); font-weight: 700; }
+  .sim { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+  .sim .btn { font-size: 16px; padding: 8px 12px; }
+  .cartes .carte { font-size: 17px; }
+  .cartes .carte .calc { margin-top: 8px; font-weight: 700; color: var(--bleu-fonce); }
+  .fil { font-size: 19px; line-height: 1.45; }
+  .donnees { display: flex; flex-wrap: wrap; gap: 4px 6px; justify-content: center; font-size: 19px; font-weight: 700; margin: 4px 0 8px; }
+  .donnees span { display: inline-block; min-width: 26px; text-align: center; padding: 1px 4px; border-radius: 6px; cursor: pointer; background: #fff; border: 1.5px solid #c9d3df; user-select: none; }
+  .donnees span:hover { border-color: var(--bleu); }
+  .donnees span.lu { text-decoration: line-through; text-decoration-thickness: 3px; color: var(--doux); background: #eef2f7; }
+  table.st { border-collapse: collapse; font-size: 19px; background: #fff; }
+  table.st td, table.st th { border: 2px solid #8aa0bb; padding: 5px 10px; text-align: center; }
+  table.st th, table.st td.ent { background: var(--bleu-clair); font-weight: 700; text-align: left; }
+  table.st.large { width: 100%; }
+  #dj-table td, #dj-table th { padding: 10px 22px; }
+  #dj-table input { font-size: 24px; width: 80px; }
+  table.st td.batons { font-family: "Fira Mono", monospace; letter-spacing: 1px; font-weight: 700; color: var(--bleu-fonce); font-size: 18px; min-width: 90px; white-space: nowrap; }
+  table.st input:not(.trou) { font: 700 19px "Fira Sans", sans-serif; width: 64px; text-align: center; padding: 3px; border: 2px solid #9fb3cc; border-radius: 7px; }
+  table.st input.bon { border-color: var(--vert); background: var(--vert-clair); }
+  table.st input.faux { border-color: var(--rouge); background: var(--rouge-clair); }
+  table.st td.vise { background: #fff1c2; }
+  table.st .hl { background: #ffe08a !important; }
+  table.st td.clic { cursor: pointer; }
+  .etapes { display: flex; flex-direction: column; gap: 8px; }
+  .etapes button { text-align: left; font: 500 18px "Fira Sans", sans-serif; background: #fff; border: 2px solid #c9d3df; border-radius: 10px; padding: 8px 12px; cursor: pointer; }
+  .etapes button:hover { border-color: var(--bleu); }
+  .etapes button.place { border-color: var(--vert); background: var(--vert-clair); cursor: default; }
+  .etapes button.non { border-color: var(--rouge); background: var(--rouge-clair); }
+  .ordre { font-size: 18px; line-height: 1.6; }
+</style>
+</head>
+<body>
+<div id="tourne">Tourne ton téléphone pour voir le cours en grand.</div>
+<div id="viewport"><div id="stage">
+
+<!-- ============ TITRE ============ -->
+<section class="slide titre" id="s-titre" data-titre="Une question pour commencer">
+  <div class="kicker">Chapitre 14</div>
+  <h1>Statistiques</h1>
+  <p class="sous">Données · Effectifs · Tableaux · Diagrammes · Enquête</p>
+  <div class="question" style="max-width:620px;font-size:22px">Sur 24 élèves, 9 préfèrent le football.<br>Noa veut le montrer dans un diagramme circulaire : « 9 élèves, donc un secteur de <b>9°</b>. »<br><b>A-t-il raison ?</b></div>
+  <p data-step="1" style="font-size:22px;margin-top:20px;opacity:.9;max-width:620px">Garde ta réponse : la partie « Les diagrammes » va trancher.</p>
+  <svg id="fig-titre" viewBox="0 0 420 420" style="position:absolute;right:70px;top:220px;width:400px;height:400px" aria-hidden="true"></svg>
+</section>
+
+<!-- ============ I. RECUEILLIR ET ORGANISER ============ -->
+<section class="slide" id="s-def" data-titre="Recueillir et organiser des données">
+  <header><span class="chip">I · Recueillir et organiser</span><h2>Recueillir et organiser des données</h2></header>
+  <div class="box def"><span class="onglet">Définition</span>
+    <p>On étudie une <b>population</b> (par exemple, les élèves d’une classe) ; chaque élément est un <b>individu</b>.<br>
+    On s’intéresse à un <b>caractère</b> : une information sur chaque individu (sport préféré, nombre de frères et sœurs…).<br>
+    L’<b>effectif</b> d’une valeur est le nombre d’individus qui ont cette valeur. L’<b>effectif total</b> est le nombre d’individus.</p></div>
+  <div class="box ex" data-step="1"><span class="onglet">Exemples — à compléter</span>
+    <p>On a demandé à 24 élèves leur sport préféré (F : football, B : basket, N : natation, D : danse). <span class="note" style="font-size:15px">Clique sur chaque donnée pour la compter.</span></p>
+    <div class="donnees jeu" id="def-donnees"></div>
+    <p>La population est <input class="trou" data-rep="les 24 élèves|24 élèves|les élèves|les 24 eleves" data-rev="2" style="width:7em"> ; le caractère étudié est <input class="trou" data-rep="le sport préféré|sport préféré|le sport prefere|le sport" data-rev="2" style="width:8em">.</p>
+    <table class="st large" style="margin-top:8px" data-step="3">
+      <tr><td class="ent">Sport</td><td>Football</td><td>Basket</td><td>Natation</td><td>Danse</td><td>Total</td></tr>
+      <tr><td class="ent">Comptage</td><td class="batons" id="bt-F"></td><td class="batons" id="bt-B"></td><td class="batons" id="bt-N"></td><td class="batons" id="bt-D"></td><td></td></tr>
+      <tr><td class="ent">Effectif</td><td><input class="trou" data-rep="9" data-rev="4"></td><td><input class="trou" data-rep="5" data-rev="4"></td><td><input class="trou" data-rep="4" data-rev="4"></td><td><input class="trou" data-rep="6" data-rev="4"></td><td><input class="trou" data-rep="24" data-rev="4"></td></tr>
+    </table>
+    <div class="sim" style="margin-top:8px" data-step="3"><button class="btn" id="def-tout">Tout compter</button><button class="btn" id="def-raz">↺ Recommencer</button></div></div>
+</section>
+
+<section class="slide" id="s-compte" data-titre="À toi : organiser des données">
+  <header><span class="chip jaune">À toi</span><h2>Organise les données</h2></header>
+  <div class="box meth" style="margin-top:12px"><span class="onglet">Méthode — organiser des données brutes</span>
+    <p><b>1.</b> Je fais la liste des valeurs possibles. &nbsp;<b>2.</b> Je compte avec des bâtons en barrant chaque donnée lue. &nbsp;<b>3.</b> Je vérifie que la somme des effectifs est égale à l’effectif total.</p></div>
+  <div class="question" id="cp-q" style="margin-top:12px"></div>
+  <div class="donnees jeu" id="cp-donnees"></div>
+  <table class="st large jeu" id="cp-table"></table>
+  <div class="rangee" style="margin-top:10px"><button class="btn pri" id="cp-ok">Vérifier</button><button class="btn" id="cp-autre">Autres données</button><span class="score" id="cp-score"></span></div>
+  <div class="retour" id="cp-ret" style="margin-top:8px"></div>
+</section>
+
+<!-- ============ II. LES TABLEAUX ============ -->
+<section class="slide" id="s-double" data-titre="Tableau à double entrée">
+  <header><span class="chip">II · Les tableaux</span><h2>Tableau à double entrée</h2></header>
+  <div class="box def"><span class="onglet">Définition</span>
+    <p>Un <b>tableau à double entrée</b> présente les données selon deux caractères : on lit une valeur à l’intersection d’une ligne et d’une colonne. La dernière ligne et la dernière colonne donnent souvent les <b>totaux</b>.</p></div>
+  <div class="box ex" data-step="1"><span class="onglet">Exemples — à compléter</span>
+    <div class="cols" style="grid-template-columns:560px 1fr;height:auto;gap:30px;align-items:center">
+      <table class="st jeu" id="dbl-ex">
+        <tr><th>Élèves de 6<sup>e</sup> A</th><th>Filles</th><th>Garçons</th><th>Total</th></tr>
+        <tr><td class="ent">Demi-pensionnaires</td><td class="clic">8</td><td class="clic">9</td><td class="clic"><input class="trou" data-rep="17" data-rev="2"></td></tr>
+        <tr><td class="ent">Externes</td><td class="clic"><input class="trou" data-rep="5" data-rev="2"></td><td class="clic">4</td><td class="clic">9</td></tr>
+        <tr><td class="ent">Total</td><td class="clic">13</td><td class="clic"><input class="trou" data-rep="13" data-rev="2"></td><td class="clic"><input class="trou" data-rep="26" data-rev="2"></td></tr>
+      </table>
+      <div style="font-size:20px;line-height:1.7"><b>a.</b> Compléter le tableau.<br>
+        <b>b.</b> Combien de garçons sont demi-pensionnaires ? <input class="trou" data-rep="9" data-rev="3"><br>
+        <b>c.</b> Combien d’élèves compte la classe ? <input class="trou" data-rep="26" data-rev="3"></div>
+    </div>
+    <p class="note" id="dbl-lecture" style="margin-top:8px;font-size:17px">Clique sur une case du tableau pour lire sa ligne et sa colonne.</p></div>
+</section>
+
+<section class="slide" id="s-doublejeu" data-titre="À toi : compléter un tableau">
+  <header><span class="chip jaune">À toi</span><h2>Complète le tableau à double entrée</h2></header>
+  <div class="question" id="dj-q"></div>
+  <table class="st jeu" id="dj-table" style="margin:24px auto 0;font-size:25px"></table>
+  <div class="rangee" style="margin-top:14px;justify-content:center"><button class="btn pri" id="dj-ok">Vérifier</button><button class="btn" id="dj-autre">Autre tableau</button><span class="score" id="dj-score"></span></div>
+  <div class="retour" id="dj-ret" style="margin-top:10px"></div>
+</section>
+
+<section class="slide" id="s-texte" data-titre="Construire un tableau à partir d’un texte">
+  <header><span class="chip">II · Les tableaux</span><h2>Construire un tableau à partir d’un texte</h2></header>
+  <div class="box meth"><span class="onglet">Méthode — construire un tableau à partir d’un texte</span>
+    <p><b>1.</b> Je repère les caractères étudiés : ce sont les titres des lignes (ou des colonnes). &nbsp;<b>2.</b> Je reporte les valeurs dans l’ordre. &nbsp;<b>3.</b> Je n’oublie pas les unités.</p></div>
+  <div class="box ex" data-step="1"><span class="onglet">Exemples — à compléter</span>
+    <p id="tx-texte" style="font-size:20px">« Dans la cour, à <span data-g="0">8 h</span>, il faisait <span data-g="0">12 °C</span> et l’humidité était de <span data-g="0">75 %</span> ; à <span data-g="1">10 h</span>, <span data-g="1">18 °C</span> et <span data-g="1">61 %</span> ; à <span data-g="2">12 h</span>, <span data-g="2">24 °C</span> et <span data-g="2">43 %</span> ; à <span data-g="3">16 h</span>, <span data-g="3">22 °C</span> et <span data-g="3">42 %</span>. »</p>
+    <table class="st large jeu" id="tx-table" style="margin-top:8px">
+      <tr><td class="ent">Heure</td><td>8 h</td><td><input class="trou" data-rep="10 h|10h|10" data-rev="2"></td><td><input class="trou" data-rep="12 h|12h|12" data-rev="2"></td><td><input class="trou" data-rep="16 h|16h|16" data-rev="2"></td></tr>
+      <tr><td class="ent">Température (°C)</td><td><input class="trou" data-rep="12" data-rev="3"></td><td><input class="trou" data-rep="18" data-rev="3"></td><td><input class="trou" data-rep="24" data-rev="3"></td><td><input class="trou" data-rep="22" data-rev="3"></td></tr>
+      <tr><td class="ent">Humidité (%)</td><td><input class="trou" data-rep="75" data-rev="4"></td><td><input class="trou" data-rep="61" data-rev="4"></td><td><input class="trou" data-rep="43" data-rev="4"></td><td><input class="trou" data-rep="42" data-rev="4"></td></tr>
+    </table>
+    <p class="note" style="font-size:15px;margin-top:4px">Clique sur une colonne du tableau pour retrouver ses valeurs dans le texte.</p>
+    <p style="margin-top:10px;font-size:20px" data-step="5">On <b>filtre</b> selon un critère : à quelle heure faisait-il plus de 20 °C ? <input class="trou" data-rep="12 h et 16 h|12h et 16h|12 et 16|12h16h" data-rev="6" style="width:7em"></p></div>
+</section>
+
+<!-- ============ III. LES DIAGRAMMES ============ -->
+<section class="slide" id="s-diag" data-titre="Les diagrammes">
+  <header><span class="chip">III · Les diagrammes</span><h2>Les diagrammes</h2></header>
+  <div class="box def"><span class="onglet">Définition</span>
+    <p>Dans un <b>diagramme en barres</b>, la hauteur de chaque barre est proportionnelle à l’effectif.<br>
+    Dans un <b>diagramme circulaire</b>, l’angle de chaque secteur est proportionnel à l’effectif : le disque entier (360°) représente l’effectif total.</p></div>
+  <div class="box ex" data-step="1"><span class="onglet">Exemples — à compléter</span>
+    <p style="font-size:18px">On reprend les sports préférés des 24 élèves.</p>
+    <div class="cols egal" style="height:auto;gap:24px">
+      <div><p style="font-size:18px"><b>a.</b> Compléter le diagramme en barres. <span class="note" style="font-size:14px">Fais glisser le haut des barres.</span></p>
+        <svg id="fig-barres" viewBox="0 0 520 300" style="width:468px;height:270px;display:block"></svg>
+        <div class="sim"><button class="btn" id="br-verif">Vérifier mon diagramme</button><span id="br-ret" style="font-size:16px;font-weight:700"></span></div></div>
+      <div style="font-size:18px"><b>b.</b> Pour le diagramme circulaire, 24 élèves → 360°, donc 1 élève → <input class="trou" data-rep="360 ÷ 24 = 15°|360÷24=15|15°|15" data-rev="3" style="width:8em">.
+        <table class="st" style="margin:8px 0;font-size:18px" data-step="3"><tr><td class="ent">Sport</td><td>F</td><td>B</td><td>N</td><td>D</td></tr>
+          <tr><td class="ent">Angle</td><td><input class="trou" data-rep="135°|135" data-rev="4" style="width:3.6em"></td><td><input class="trou" data-rep="75°|75" data-rev="4" style="width:3.6em"></td><td><input class="trou" data-rep="60°|60" data-rev="4" style="width:3.6em"></td><td><input class="trou" data-rep="90°|90" data-rev="4" style="width:3.6em"></td></tr></table>
+        <svg id="fig-cam" viewBox="0 0 420 200" style="width:420px;height:200px;display:block"></svg>
+        <p data-step="5" style="font-size:17px;margin-top:4px;color:var(--rouge);font-weight:700">Et Noa ? 9 élèves → 9 × 15° = 135°, pas 9°.</p></div>
+    </div></div>
+</section>
+
+<section class="slide" id="s-barjeu" data-titre="À toi : diagramme en barres">
+  <header><span class="chip jaune">À toi</span><h2>Construis le diagramme en barres</h2></header>
+  <div class="cols" style="grid-template-columns:440px 1fr">
+    <div class="col">
+      <div class="question" id="bj-q"></div>
+      <table class="st large jeu" id="bj-table"></table>
+      <p class="note" style="font-size:16px">Fais glisser le haut de chaque barre (ou clique à la bonne hauteur).</p>
+      <div class="rangee"><button class="btn pri" id="bj-ok">Vérifier</button><button class="btn" id="bj-autre">Autre tableau</button></div>
+      <span class="score" id="bj-score"></span>
+      <div class="retour" id="bj-ret"></div>
+    </div>
+    <div class="col"><div class="fig" style="height:560px"><svg id="fig-bj" viewBox="0 0 700 560"></svg></div></div>
+  </div>
+</section>
+
+<section class="slide" id="s-angjeu" data-titre="À toi : diagramme circulaire">
+  <header><span class="chip jaune">À toi</span><h2>Calcule les angles du diagramme circulaire</h2></header>
+  <div class="cols" style="grid-template-columns:1fr 470px">
+    <div class="col">
+      <div class="question" id="aj-q"></div>
+      <table class="st large jeu" id="aj-table"></table>
+      <div class="rangee"><button class="btn pri" id="aj-ok">Vérifier</button><button class="btn" id="aj-autre">Autre enquête</button><span class="score" id="aj-score"></span></div>
+      <div class="retour" id="aj-ret"></div>
+    </div>
+    <div class="col"><div class="fig" style="height:560px"><svg id="fig-aj" viewBox="0 0 470 560"></svg></div></div>
+  </div>
+</section>
+
+<!-- ============ IV. MENER UNE ENQUÊTE ============ -->
+<section class="slide" id="s-enquete" data-titre="Mener une enquête">
+  <header><span class="chip">IV · Mener une enquête</span><h2>Mener une enquête</h2></header>
+  <div class="box meth"><span class="onglet">Méthode — les étapes d’une enquête statistique</span>
+    <p class="ordre"><b>1.</b> Je choisis une <b>question</b> et la <b>population</b> à interroger. &nbsp;<b>2.</b> Je prépare un <b>questionnaire</b> (réponses courtes ou à choix). &nbsp;<b>3.</b> Je <b>recueille</b> les données. &nbsp;<b>4.</b> Je les <b>organise</b> dans un tableau. &nbsp;<b>5.</b> Je les <b>représente</b> par un diagramme. &nbsp;<b>6.</b> Je <b>conclus</b> par une phrase qui répond à la question.</p></div>
+  <div class="cols" style="grid-template-columns:1fr 1fr;height:auto;margin-top:14px" data-step="1">
+    <div class="col"><div class="question">À toi : Lou veut savoir quel est le jour préféré des élèves de son collège. Remets ses actions dans l’ordre : clique sur la première, puis sur la suivante…</div>
+      <div class="retour" id="eq-ret"></div><button class="btn" id="eq-raz" style="align-self:flex-start">↺ Recommencer</button></div>
+    <div class="etapes jeu" id="eq-etapes"></div>
+  </div>
+</section>
+
+<!-- ============ BILAN ============ -->
+<section class="slide" id="s-bilan" data-titre="Ce qu’il faut retenir">
+  <header><span class="chip vert">Bilan</span><h2>Ce qu’il faut retenir</h2></header>
+  <div class="cartes">
+    <div class="carte" data-step="1"><h3>Vocabulaire</h3>Population, individu, caractère, effectif, effectif total.<div class="calc">24 élèves, sport préféré</div></div>
+    <div class="carte" data-step="2" style="border-top-color:var(--violet)"><h3>Organiser</h3>Bâtons, puis somme des effectifs = effectif total.<div class="calc">9 + 5 + 4 + 6 = 24</div></div>
+    <div class="carte" data-step="3" style="border-top-color:var(--orange)"><h3>Tableaux</h3>Lecture à l’intersection d’une ligne et d’une colonne.<div class="calc">8 + 9 = 17</div></div>
+    <div class="carte" data-step="4" style="border-top-color:var(--rouge)"><h3>Diagrammes</h3>Hauteur ou angle proportionnels à l’effectif.<div class="calc">1 élève → 15°</div></div>
+    <div class="carte" data-step="5" style="border-top-color:var(--vert)"><h3>Enquête</h3>Question, questionnaire, recueil, tableau, diagramme, conclusion.<div class="calc">6 étapes</div></div>
+  </div>
+  <div class="box prop" data-step="6" style="margin-top:30px"><span class="onglet">Le réflexe du chapitre</span>
+    <p class="fil">Dans un diagramme circulaire, le disque entier (360°) représente l’effectif total : 24 élèves → 360°, donc 1 élève → 15° et 9 élèves → 9 × 15° = <b>135°</b>, pas 9° comme le pensait Noa.</p></div>
+  <div class="liens">
+    <a class="btn pri" href="../../../exerciseurs/statistiques-6e/">S’entraîner avec l’exerciseur →</a>
+    <a class="btn" href="../../../pdf/6e/ch14-cours.pdf" target="_blank" rel="noopener">Le cours à imprimer (PDF)</a>
+  </div>
+</section>
+
+<canvas id="pen" width="1280" height="720"></canvas>
+<div id="bar">
+  <a class="tb" href="../../../niveau.html?n=6e" title="Revenir à la page Sixième">← Sixième</a>
+  <button class="tb" id="b-som" title="Sommaire (S)">☰</button>
+  <button class="tb" id="b-prev" title="Précédent (←)" aria-label="Précédent">◀</button>
+  <button class="tb" id="b-next" title="Suivant (→ ou espace)" aria-label="Suivant">▶</button>
+  <div id="dots"></div>
+  <span id="count"></span>
+  <button class="tb" id="b-pen" title="Stylo (P)" aria-label="Stylo">✎</button>
+  <button class="tb" id="b-clear" title="Effacer le dessin (X)" aria-label="Effacer le dessin">⌫</button>
+  <button class="tb" id="b-fs" title="Plein écran (F)" aria-label="Plein écran">⛶</button>
+  <button class="tb" id="b-help" title="Aide (H)" aria-label="Aide">?</button>
+</div>
+<div class="panneau" id="sommaire"><b>Sommaire</b><ol></ol></div>
+<div class="panneau" id="aide">
+  <kbd>→</kbd> ou <kbd>Espace</kbd> : étape suivante · <kbd>←</kbd> : étape précédente<br>
+  Tu peux aussi cliquer sur la diapo pour avancer.<br>
+  Cases en pointillés : tape ta réponse puis <kbd>Entrée</kbd> pour vérifier.<br>
+  <kbd>P</kbd> stylo · <kbd>X</kbd> effacer le dessin · <kbd>S</kbd> sommaire<br>
+  <kbd>F</kbd> plein écran · <kbd>B</kbd> écran noir
+</div>
+</div></div>
+<div id="black"></div>
+
+<script src="../../moteur-cours.js?v=2026-11-26e"></script>
+<script src="stats.js?v=2026-12-05b"></script>
+</body>
+</html>
