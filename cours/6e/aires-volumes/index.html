@@ -1,0 +1,304 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Aires et volumes — Cours interactif</title>
+<link rel="icon" type="image/svg+xml" href="../../../favicon.svg">
+<link rel="stylesheet" href="../../cours.css?v=2026-11-26e">
+<style>
+  .retour { font-size: 18px; line-height: 1.4; min-height: 64px; background: #fff; border-radius: 12px; padding: 10px 14px; border: 2px dashed #c9d3df; }
+  .retour.ok { border: 2px solid var(--vert); background: var(--vert-clair); }
+  .retour.ko { border: 2px solid var(--rouge); background: var(--rouge-clair); }
+  .retour .btn { font-size: 15px; padding: 5px 10px; margin-top: 6px; }
+  .rangee { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
+  .rangee .btn { font-size: 16px; padding: 9px 13px; }
+  .question { font-size: 22px; line-height: 1.45; background: #fff; border-radius: 12px; padding: 12px 16px; border-left: 6px solid var(--jaune); }
+  .question.grand { font-size: 30px; font-weight: 700; text-align: center; }
+  .saisie { display: flex; align-items: center; gap: 8px; font-size: 24px; font-weight: 700; flex-wrap: wrap; }
+  .saisie input { font: 700 24px "Fira Sans", sans-serif; width: 130px; text-align: center; padding: 6px; border: 2px solid #9fb3cc; border-radius: 9px; }
+  .choix { display: flex; gap: 14px; flex-wrap: wrap; }
+  .choix button { background: #fff; border: 3px solid #c9d3df; border-radius: 12px; padding: 6px; cursor: pointer; }
+  .choix button:hover { border-color: var(--bleu); }
+  .choix button.bon { border-color: var(--vert); background: var(--vert-clair); }
+  .choix button.mauvais { border-color: var(--rouge); background: var(--rouge-clair); }
+  .choix button:disabled { cursor: default; }
+  .score { font-size: 17px; color: var(--doux); font-weight: 700; }
+  .grille-ex { display: grid; grid-template-columns: repeat(4, auto); justify-content: space-between; gap: 8px 24px; font-size: 21px; }
+  .sim { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+  .sim .btn { font-size: 16px; padding: 8px 12px; }
+  .cartes .carte { font-size: 17px; }
+  .cartes .carte .calc { margin-top: 8px; font-weight: 700; color: var(--bleu-fonce); }
+  .fil { font-size: 19px; line-height: 1.45; }
+  .reg { display: flex; align-items: center; gap: 8px; font-size: 19px; font-weight: 700; }
+  .reg .btn { font-size: 18px; padding: 4px 12px; }
+  .reg output { min-width: 70px; text-align: center; }
+  svg .anim { transition: transform 1.2s ease; }
+</style>
+</head>
+<body>
+<div id="tourne">Tourne ton téléphone pour voir le cours en grand.</div>
+<div id="viewport"><div id="stage">
+
+<!-- ============ TITRE ============ -->
+<section class="slide titre" id="s-titre" data-titre="Une question pour commencer">
+  <div class="kicker">Chapitre 13</div>
+  <h1>Aires et volumes</h1>
+  <p class="sous">Aire · Unités d’aire · Carré et rectangle · Vision dans l’espace · Volume</p>
+  <div class="question" style="max-width:620px">Léo : « 1 m = 100 cm, donc <b>1 m<sup>2</sup> = 100 cm<sup>2</sup></b>. »<br><b>A-t-il raison ?</b></div>
+  <p data-step="1" style="font-size:22px;margin-top:20px;opacity:.9;max-width:620px">Garde ta réponse : la partie « Unités d’aire » va trancher.</p>
+  <svg id="fig-titre" viewBox="0 0 460 460" style="position:absolute;right:60px;top:245px;width:390px;height:390px" aria-hidden="true"></svg>
+</section>
+
+<!-- ============ I. AIRE D'UNE SURFACE ============ -->
+<section class="slide" id="s-aire" data-titre="Aire d’une surface">
+  <header><span class="chip">I · Aire d’une surface</span><h2>Aire d’une surface</h2></header>
+  <div class="box def"><span class="onglet">Définition</span>
+    <p>L’<b>aire</b> d’une surface est la mesure de son étendue. Pour la déterminer, on compte combien de fois elle contient une surface choisie comme <b>unité</b> (un carreau, par exemple).</p>
+    <p>On peut aussi <b>comparer</b> deux aires sans mesurer, en découpant et en recollant les morceaux.</p></div>
+  <div class="box ex" data-step="1"><span class="onglet">Exemples — à compléter</span>
+    <div class="cols" style="grid-template-columns:600px 1fr;height:auto;gap:18px">
+      <div><svg id="fig-abc" viewBox="0 0 600 175" style="width:600px;height:175px;display:block"></svg>
+        <div class="sim" style="margin-top:4px"><button class="btn" id="abc-compter">Compter les carreaux</button><button class="btn" id="abc-contour">Suivre les contours</button></div></div>
+      <div style="font-size:20px;line-height:1.7">L’unité d’aire est le carreau <span style="display:inline-block;width:16px;height:16px;background:#cfe0f5;border:2px solid var(--bleu);vertical-align:-2px"></span>.<br>
+        Aire de A : <input class="trou" data-rep="12" data-rev="2"> carreaux<br>
+        Aire de B : <input class="trou" data-rep="12" data-rev="2"> carreaux<br>
+        Aire de C : <input class="trou" data-rep="15" data-rev="2"> carreaux<br>
+        <span data-step="3">A et B ont la même <input class="trou" data-rep="aire" data-rev="4" style="width:4em">, mais pas le même <input class="trou" data-rep="périmètre|perimetre" data-rev="4" style="width:6em"> (14 et 16 côtés de carreau).</span></div>
+    </div></div>
+  <div class="box att" data-step="5"><span class="onglet">Attention</span>
+    <p>Aire et périmètre sont deux grandeurs différentes : deux figures peuvent avoir la même aire et des périmètres différents.</p></div>
+</section>
+
+<section class="slide" id="s-recoller" data-titre="Comparer en découpant et recollant">
+  <header><span class="chip">I · Aire d’une surface</span><h2>Comparer des aires sans mesurer</h2></header>
+  <div class="cols" style="grid-template-columns:1fr 600px">
+    <div class="col">
+      <div class="box def"><span class="onglet">Rappel</span>
+        <p>On peut <b>comparer</b> deux aires sans mesurer, en découpant et en recollant les morceaux.</p></div>
+      <div class="question">Le parallélogramme et le rectangle ont-ils la même aire ?</div>
+      <div class="sim"><button class="btn pri" id="rc-go">✂ Découper et recoller</button><button class="btn" id="rc-retour">↺ Remettre en place</button></div>
+      <div class="retour" id="rc-ret">Découpe le triangle orange et fais-le glisser de l’autre côté.</div>
+    </div>
+    <div class="col"><div class="fig" style="height:520px"><svg id="fig-rc" viewBox="0 0 600 520"></svg></div></div>
+  </div>
+</section>
+
+<section class="slide" id="s-airejeu" data-titre="À toi : aire ou périmètre ?">
+  <header><span class="chip jaune">À toi</span><h2>Aire et périmètre de la figure</h2></header>
+  <div class="cols egal">
+    <div class="col">
+      <div class="question" id="aj-q"></div>
+      <div class="saisie">Aire : <input id="aj-a" inputmode="numeric" autocomplete="off"> carreaux</div>
+      <div class="saisie">Périmètre : <input id="aj-p" inputmode="numeric" autocomplete="off"> côtés de carreau <button class="btn pri" id="aj-ok">Vérifier</button></div>
+      <div class="retour" id="aj-ret"></div>
+      <div class="rangee"><button class="btn" id="aj-autre">Autre figure</button><span class="score" id="aj-score"></span></div>
+    </div>
+    <div class="col"><div class="fig" style="height:560px"><svg id="fig-aj" viewBox="0 0 560 560"></svg></div></div>
+  </div>
+</section>
+
+<!-- ============ II. UNITÉS D'AIRE ============ -->
+<section class="slide" id="s-unites" data-titre="Unités d’aire">
+  <header><span class="chip">II · Unités d’aire</span><h2>Unités d’aire</h2></header>
+  <div class="cols" style="grid-template-columns:1fr 430px">
+    <div class="col">
+      <div class="box def"><span class="onglet">Définition</span>
+        <p>Le <b>centimètre carré</b> (cm<sup>2</sup>) est l’aire d’un carré de 1 cm de côté. De même, on utilise le mm<sup>2</sup>, le dm<sup>2</sup>, le m<sup>2</sup> et le km<sup>2</sup> (aire d’un carré de 1 km de côté).</p></div>
+      <div class="box prop" data-step="1"><span class="onglet">Propriété</span>
+        <p>Un carré de 1 dm de côté contient 10 × 10 = <input class="trou" data-rep="100" data-rev="2"> carrés de 1 cm de côté :</p>
+        <p style="text-align:center;font-size:24px;font-weight:700">1 dm<sup>2</sup> = 100 cm<sup>2</sup> &nbsp;&nbsp;<span style="font-weight:400;font-size:20px">et de même</span>&nbsp;&nbsp; 1 m<sup>2</sup> = 100 dm<sup>2</sup></p>
+        <p>Donc 1 cm<sup>2</sup> est le centième de 1 dm<sup>2</sup> : 1 cm<sup>2</sup> = <input class="trou" data-rep="0,01" data-rev="3"> dm<sup>2</sup>.</p></div>
+      <div class="box ask" data-step="4"><span class="onglet">Et Léo ?</span>
+        <p>1 m<sup>2</sup> = 100 dm<sup>2</sup> et chaque dm<sup>2</sup> contient 100 cm<sup>2</sup> : 1 m<sup>2</sup> = 100 × 100 cm<sup>2</sup> = <b>10 000 cm<sup>2</sup></b>. Léo s’est trompé : un carré de 1 m de côté contient 100 rangées de 100 carrés de 1 cm.</p></div>
+    </div>
+    <div class="col">
+      <div class="fig" style="height:470px"><svg id="fig-dm" viewBox="0 0 430 470"></svg></div>
+      <div class="sim" style="justify-content:center"><button class="btn" id="dm-ligne">+ une rangée</button><button class="btn" id="dm-tout">Tout remplir</button><button class="btn" id="dm-vide">↺</button></div>
+    </div>
+  </div>
+</section>
+
+<section class="slide" id="s-conv" data-titre="Convertir une aire">
+  <header><span class="chip">II · Unités d’aire</span><h2>Convertir une aire</h2></header>
+  <div class="box meth"><span class="onglet">Méthode — convertir une aire</span>
+    <p><b>1.</b> Je cherche si l’unité d’arrivée est <b>plus petite</b> (la mesure devient 100 fois plus grande : × 100) ou <b>plus grande</b> (la mesure devient 100 fois plus petite : ÷ 100).<br><b>2.</b> Je calcule.</p></div>
+  <svg id="fig-echelle" viewBox="0 0 1180 150" style="width:100%;height:150px;display:block;margin-top:10px" data-step="1"></svg>
+  <div class="box ex" data-step="2"><span class="onglet">Exemples — à compléter</span>
+    <div class="grille-ex">
+      <span>3,7 m<sup>2</sup> = <input class="trou" data-rep="370" data-rev="3"> dm<sup>2</sup></span>
+      <span>370 cm<sup>2</sup> = <input class="trou" data-rep="3,7" data-rev="3"> dm<sup>2</sup></span>
+      <span>5 dm<sup>2</sup> = <input class="trou" data-rep="500" data-rev="3"> cm<sup>2</sup></span>
+      <span>45 dm<sup>2</sup> = <input class="trou" data-rep="0,45" data-rev="3"> m<sup>2</sup></span>
+    </div></div>
+  <div class="box ask" data-step="4"><span class="onglet">Le piège</span>
+    <p>Pour les longueurs, on passe d’une unité à la suivante en multipliant par 10. Pour les aires, c’est par <b>100</b> (10 rangées de 10).</p></div>
+</section>
+
+<section class="slide" id="s-convjeu" data-titre="À toi : convertir une aire">
+  <header><span class="chip jaune">À toi</span><h2>Convertis l’aire</h2></header>
+  <div class="cols egal">
+    <div class="col">
+      <div class="question grand" id="cv-q"></div>
+      <div class="saisie"><span id="cv-g"></span> = <input id="cv-in" inputmode="decimal" autocomplete="off" style="width:170px"> <span id="cv-u"></span> <button class="btn pri" id="cv-ok">Vérifier</button></div>
+      <div class="retour" id="cv-ret"></div>
+      <div class="rangee"><button class="btn" id="cv-autre">Autre conversion</button><span class="score" id="cv-score"></span></div>
+    </div>
+    <div class="col"><div class="fig" style="height:560px"><svg id="fig-cv" viewBox="0 0 560 560"></svg></div></div>
+  </div>
+</section>
+
+<!-- ============ III. CARRÉ ET RECTANGLE ============ -->
+<section class="slide" id="s-formules" data-titre="Aire du carré et du rectangle">
+  <header><span class="chip">III · Carré et rectangle</span><h2>Aire du carré et du rectangle</h2></header>
+  <div class="cols" style="grid-template-columns:1fr 470px">
+    <div class="col">
+      <div class="box meth"><span class="onglet">Formules — les longueurs doivent être dans la même unité</span>
+        <div style="display:flex;gap:30px;align-items:center">
+          <svg viewBox="0 0 90 90" style="width:80px;height:80px"><rect x="15" y="10" width="60" height="60" fill="#cfe0f5" stroke="#1f5fa8" stroke-width="3"/><text x="8" y="44" class="lab" style="font-size:16px;font-style:italic">c</text><text x="45" y="84" class="lab" style="font-size:16px;font-style:italic">c</text></svg>
+          <p><b>Aire du carré</b><br>= côté × côté<br>𝒜 = <i>c</i> × <i>c</i></p>
+          <svg viewBox="0 0 120 80" style="width:110px;height:74px;margin-left:16px"><rect x="15" y="10" width="95" height="50" fill="#cfe0f5" stroke="#1f5fa8" stroke-width="3"/><text x="8" y="36" class="lab" style="font-size:16px;font-style:italic">ℓ</text><text x="62" y="73" class="lab" style="font-size:16px;font-style:italic">L</text></svg>
+          <p><b>Aire du rectangle</b><br>= longueur × largeur<br>𝒜 = <i>L</i> × <i>ℓ</i></p></div></div>
+      <div class="box ex" data-step="1"><span class="onglet">Exemples — à compléter</span>
+        <p><b>a.</b> Rectangle de 5 cm sur 3 cm : 𝒜 = <input class="trou" data-rep="5 × 3 = 15|5x3=15|15" data-rev="2" style="width:6em"> cm<sup>2</sup> (on compte bien 3 rangées de 5 carreaux).</p>
+        <p><b>b.</b> Carré de côté 4 m : 𝒜 = <input class="trou" data-rep="4 × 4 = 16|4x4=16|16" data-rev="2" style="width:6em"> m<sup>2</sup>.</p>
+        <p><b>c.</b> Rectangle de 3,7 dm sur 2,9 dm : 𝒜 = <input class="trou" data-rep="3,7 × 2,9 = 10,73|3,7x2,9=10,73|10,73" data-rev="3" style="width:9em"> dm<sup>2</sup>.</p></div>
+      <div class="box ask" data-step="4"><span class="onglet">Le piège</span>
+        <p>Un rectangle de 2 m sur 30 cm : je convertis d’abord, 2 m = 200 cm, donc 𝒜 = 200 × 30 = 6 000 cm<sup>2</sup> (et pas 2 × 30 = 60).</p></div>
+    </div>
+    <div class="col">
+      <div class="fig" style="height:430px"><svg id="fig-rect" viewBox="0 0 470 430"></svg></div>
+      <div class="reg"><span>L</span><button class="btn" id="rL-">−</button><output id="rL"></output><button class="btn" id="rL+">+</button>
+        <span style="margin-left:14px">ℓ</span><button class="btn" id="rl-">−</button><output id="rl"></output><button class="btn" id="rl+">+</button></div>
+    </div>
+  </div>
+</section>
+
+<section class="slide" id="s-compose" data-titre="Aire d’une figure composée">
+  <header><span class="chip">III · Carré et rectangle</span><h2>Aire d’une figure composée</h2></header>
+  <div class="cols" style="grid-template-columns:1fr 520px">
+    <div class="col">
+      <div class="box ex"><span class="onglet">Exemple — à compléter</span>
+        <p><b>d.</b> Pour une figure composée, je la découpe en rectangles :</p>
+        <p data-step="1">rectangle du bas : 8 × 3 = <input class="trou" data-rep="24" data-rev="2"> cm<sup>2</sup> ; rectangle du haut : 3 × 3 = <input class="trou" data-rep="9" data-rev="2"> cm<sup>2</sup>.</p>
+        <p data-step="3">Aire totale : 24 + 9 = <input class="trou" data-rep="33" data-rev="4"> cm<sup>2</sup>.</p></div>
+      <div class="box ask" data-step="5"><span class="onglet">D’autres découpages</span>
+        <p>On peut découper autrement : le résultat est toujours le même. Essaie ces trois boutons :</p>
+        <div class="sim" style="margin-top:8px"><button class="btn" data-dec="1">Découpage 1</button><button class="btn" data-dec="2">Découpage 2</button><button class="btn" data-dec="3">Par différence</button></div></div>
+      <div class="retour" id="cp-calc" data-step="5" style="font-size:20px"></div>
+    </div>
+    <div class="col"><div class="fig" style="height:560px"><svg id="fig-cp" viewBox="0 0 520 560"></svg></div></div>
+  </div>
+</section>
+
+<section class="slide" id="s-rectjeu" data-titre="À toi : calculer une aire">
+  <header><span class="chip jaune">À toi</span><h2>Calcule l’aire</h2></header>
+  <div class="cols egal">
+    <div class="col">
+      <div class="question" id="rj-q"></div>
+      <div class="saisie">𝒜 = <input id="rj-in" inputmode="decimal" autocomplete="off" style="width:160px"> <span id="rj-u"></span> <button class="btn pri" id="rj-ok">Vérifier</button></div>
+      <div class="retour" id="rj-ret"></div>
+      <div class="rangee"><button class="btn" id="rj-autre">Autre figure</button><span class="score" id="rj-score"></span></div>
+    </div>
+    <div class="col"><div class="fig" style="height:560px"><svg id="fig-rj" viewBox="0 0 560 560"></svg></div></div>
+  </div>
+</section>
+
+<!-- ============ IV. VISION DANS L'ESPACE ============ -->
+<section class="slide" id="s-vues" data-titre="Vision dans l’espace">
+  <header><span class="chip">IV · Vision dans l’espace</span><h2>Vision dans l’espace</h2></header>
+  <div class="box def"><span class="onglet">Définition</span>
+    <p>Un <b>assemblage de cubes</b> peut être représenté en <b>perspective</b> (les arêtes cachées ne sont pas visibles) ou par ses <b>vues</b> : de face, de dessus, de gauche, de droite.</p></div>
+  <div class="box ex" data-step="1"><span class="onglet">Exemple — à compléter</span>
+    <svg id="fig-vues" viewBox="0 0 1180 300" style="width:100%;height:300px;display:block"></svg>
+    <p style="font-size:21px">Cet assemblage contient <input class="trou" data-rep="6" data-rev="5"> cubes (dont <input class="trou" data-rep="0" data-rev="5"> caché).</p></div>
+  <div class="sim" data-step="5" style="margin-top:10px"><button class="btn" id="vu-tourne">↻ Faire tourner l’assemblage</button><span class="note" style="font-size:16px">pour voir qu’aucun cube n’est caché</span></div>
+</section>
+
+<section class="slide" id="s-vuesjeu" data-titre="À toi : quelle vue ?">
+  <header><span class="chip jaune">À toi</span><h2>Quelle est la bonne vue ?</h2></header>
+  <div class="cols" style="grid-template-columns:480px 1fr">
+    <div class="col"><div class="fig" style="height:420px"><svg id="fig-vj" viewBox="0 0 480 420"></svg></div>
+      <div class="rangee"><button class="btn" id="vj-autre">Autre assemblage</button><span class="score" id="vj-score"></span></div></div>
+    <div class="col">
+      <div class="question" id="vj-q"></div>
+      <div class="choix" id="vj-choix"></div>
+      <div class="retour" id="vj-ret"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ V. VOLUME ============ -->
+<section class="slide" id="s-volume" data-titre="Volume">
+  <header><span class="chip">V · Volume</span><h2>Volume</h2></header>
+  <div class="box def"><span class="onglet">Définition</span>
+    <p>Le <b>volume</b> d’un solide est la mesure de l’espace qu’il occupe.<br>Le <b>centimètre cube</b> (cm<sup>3</sup>) est le volume d’un cube d’arête 1 cm.</p></div>
+  <div class="cols" style="grid-template-columns:480px 1fr;height:auto">
+    <div class="fig" style="height:390px;margin-top:14px" data-step="1"><svg id="fig-pave" viewBox="0 0 480 390"></svg></div>
+    <div class="box ex" data-step="1"><span class="onglet">Exemple — à compléter</span>
+      <p>Ce pavé est formé de cubes d’arête 1 cm.</p>
+      <p>Une couche contient <input class="trou" data-rep="4 × 3 = 12|4x3=12|12" data-rev="2" style="width:6em"> cubes. Il y a <input class="trou" data-rep="2" data-rev="3"> couches.</p>
+      <p>Volume : <input class="trou" data-rep="12 × 2 = 24|12x2=24|24" data-rev="4" style="width:6em"> cubes donc <input class="trou" data-rep="24 cm³|24cm3|24 cm3|24" data-rev="4" style="width:5em"> .</p>
+      <p style="margin-top:10px"><span style="color:var(--rouge)">☞</span> Je n’oublie pas les cubes <b>cachés</b>, derrière ou en dessous !</p></div>
+  </div>
+</section>
+
+<section class="slide" id="s-voljeu" data-titre="À toi : volume d’un pavé">
+  <header><span class="chip jaune">À toi</span><h2>Combien de cubes ?</h2></header>
+  <div class="cols egal">
+    <div class="col">
+      <div class="question" id="vo-q"></div>
+      <div class="saisie">Volume : <input id="vo-in" inputmode="numeric" autocomplete="off"> cm³ <button class="btn pri" id="vo-ok">Vérifier</button></div>
+      <div class="retour" id="vo-ret"></div>
+      <div class="rangee"><button class="btn" id="vo-autre">Autre pavé</button><button class="btn" id="vo-couches">Voir les couches</button><span class="score" id="vo-score"></span></div>
+    </div>
+    <div class="col"><div class="fig" style="height:560px"><svg id="fig-vo" viewBox="0 0 560 560"></svg></div></div>
+  </div>
+</section>
+
+<!-- ============ BILAN ============ -->
+<section class="slide" id="s-bilan" data-titre="Ce qu’il faut retenir">
+  <header><span class="chip vert">Bilan</span><h2>Ce qu’il faut retenir</h2></header>
+  <div class="cartes">
+    <div class="carte" data-step="1"><h3>Aire</h3>On compte les unités ; aire et périmètre sont différents.<div class="calc">A : 12 carreaux</div></div>
+    <div class="carte" data-step="2" style="border-top-color:var(--violet)"><h3>Unités d’aire</h3>× 100 ou ÷ 100 d’une unité à la suivante.<div class="calc">1 dm² = 100 cm²</div></div>
+    <div class="carte" data-step="3" style="border-top-color:var(--orange)"><h3>Rectangle, carré</h3>L × ℓ et c × c, dans la même unité.<div class="calc">5 × 3 = 15 cm²</div></div>
+    <div class="carte" data-step="4" style="border-top-color:var(--rouge)"><h3>Vues</h3>De face, de dessus, de gauche, de droite.<div class="calc">6 cubes</div></div>
+    <div class="carte" data-step="5" style="border-top-color:var(--vert)"><h3>Volume</h3>Cubes par couche × nombre de couches.<div class="calc">12 × 2 = 24 cm³</div></div>
+  </div>
+  <div class="box prop" data-step="6" style="margin-top:30px"><span class="onglet">Le réflexe du chapitre</span>
+    <p class="fil">Une aire se mesure en unités <b>carrées</b> : 1 m² = 100 dm² = 10 000 cm². Léo avait oublié qu’un carré de 1 m de côté contient 100 rangées de 100 cm².</p></div>
+  <div class="liens">
+    <a class="btn pri" href="../../../exerciseurs/aires-volumes-6e/">S’entraîner avec l’exerciseur →</a>
+    <a class="btn" href="../../../pdf/6e/ch13-cours.pdf" target="_blank" rel="noopener">Le cours à imprimer (PDF)</a>
+  </div>
+</section>
+
+<canvas id="pen" width="1280" height="720"></canvas>
+<div id="bar">
+  <a class="tb" href="../../../niveau.html?n=6e" title="Revenir à la page Sixième">← Sixième</a>
+  <button class="tb" id="b-som" title="Sommaire (S)">☰</button>
+  <button class="tb" id="b-prev" title="Précédent (←)" aria-label="Précédent">◀</button>
+  <button class="tb" id="b-next" title="Suivant (→ ou espace)" aria-label="Suivant">▶</button>
+  <div id="dots"></div>
+  <span id="count"></span>
+  <button class="tb" id="b-pen" title="Stylo (P)" aria-label="Stylo">✎</button>
+  <button class="tb" id="b-clear" title="Effacer le dessin (X)" aria-label="Effacer le dessin">⌫</button>
+  <button class="tb" id="b-fs" title="Plein écran (F)" aria-label="Plein écran">⛶</button>
+  <button class="tb" id="b-help" title="Aide (H)" aria-label="Aide">?</button>
+</div>
+<div class="panneau" id="sommaire"><b>Sommaire</b><ol></ol></div>
+<div class="panneau" id="aide">
+  <kbd>→</kbd> ou <kbd>Espace</kbd> : étape suivante · <kbd>←</kbd> : étape précédente<br>
+  Tu peux aussi cliquer sur la diapo pour avancer.<br>
+  Cases en pointillés : tape ta réponse puis <kbd>Entrée</kbd> pour vérifier.<br>
+  <kbd>P</kbd> stylo · <kbd>X</kbd> effacer le dessin · <kbd>S</kbd> sommaire<br>
+  <kbd>F</kbd> plein écran · <kbd>B</kbd> écran noir
+</div>
+</div></div>
+<div id="black"></div>
+
+<script src="../../moteur-cours.js?v=2026-11-26e"></script>
+<script src="aires.js?v=2026-12-05b"></script>
+</body>
+</html>

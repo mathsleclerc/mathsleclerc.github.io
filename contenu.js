@@ -257,7 +257,8 @@ const NIVEAUX = {
       {
         titre: "Chapitre 13 — Aires et volumes",
         ressources: [
-          { type: "cours",     titre: "Cours — Aires et volumes",                              fichier: "pdf/6e/ch13-cours.pdf" },
+          { type: "cours",     titre: "Cours interactif — Aires et volumes",                   lien: "cours/6e/aires-volumes/" },
+          { type: "cours",     titre: "Cours — Aires et volumes",                              fichier: "pdf/6e/ch13-cours.pdf", detail: "Le même cours en PDF, à imprimer" },
           { type: "exercices", titre: "Feuille d'exercices n°1 : Aires par comptage",          fichier: "pdf/6e/ch13-exercices-1.pdf" },
           { type: "exercices", titre: "Feuille d'exercices n°2 : Unités d'aire et conversions", fichier: "pdf/6e/ch13-exercices-2.pdf" },
           { type: "exercices", titre: "Feuille d'exercices n°3 : Aire du carré et du rectangle", fichier: "pdf/6e/ch13-exercices-3.pdf" },
