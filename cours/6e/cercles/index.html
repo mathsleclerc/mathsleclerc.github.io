@@ -1,0 +1,603 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cercles et disques — Cours interactif</title>
+<link rel="icon" type="image/svg+xml" href="../../../favicon.svg">
+<link rel="stylesheet" href="../../cours.css?v=2026-11-26e">
+<style>
+  .retour { font-size: 18px; line-height: 1.4; min-height: 76px; background: #fff; border-radius: 12px; padding: 10px 14px; border: 2px dashed #c9d3df; }
+  .retour.ok { border: 2px solid var(--vert); background: var(--vert-clair); }
+  .retour.ko { border: 2px solid var(--rouge); background: var(--rouge-clair); }
+  .retour .btn { font-size: 15px; padding: 5px 10px; margin-top: 6px; }
+  .rangee { display: flex; gap: 10px; flex-wrap: wrap; }
+  .rangee .btn { font-size: 16px; padding: 9px 13px; }
+  .tri-choix { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .tri-choix .btn { font-size: 20px; padding: 14px 10px; }
+  .tri-choix .btn.bon { background: var(--vert); color: #fff; }
+  .tri-choix .btn.mauvais { background: var(--rouge); color: #fff; }
+  .lecture-jeu { display: flex; align-items: center; gap: 10px; font-size: 22px; font-weight: 700; flex-wrap: wrap; }
+  .lecture-jeu input { font: 700 24px "Fira Sans", sans-serif; width: 110px; text-align: center; padding: 6px; border: 2px solid #9fb3cc; border-radius: 9px; }
+  .question { font-size: 21px; line-height: 1.4; background: #fff; border-radius: 12px; padding: 12px 16px; border-left: 6px solid var(--jaune); }
+
+  /* étapes d'une construction guidée */
+  .etapes { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 4px; font-size: 16px; line-height: 1.3; counter-reset: e; }
+  .etapes li { counter-increment: e; background: #fff; border: 2px solid var(--bord); border-radius: 10px; padding: 4px 9px 4px 40px; position: relative; color: var(--doux); }
+  .etapes li::before { content: counter(e); position: absolute; left: 8px; top: 3px; width: 23px; height: 23px; border-radius: 50%; background: #c9d3df; color: #fff;
+    font-weight: 700; text-align: center; line-height: 23px; font-size: 13px; }
+  .etapes li.cur { border-color: var(--bleu); color: var(--texte); background: var(--bleu-clair); font-weight: 500; }
+  .etapes li.cur::before { background: var(--bleu); }
+  .etapes li.ok { border-color: var(--vert); color: var(--texte); background: var(--vert-clair); }
+  .etapes li.ok::before { content: "✓"; background: var(--vert); }
+  .box .etapes { margin-top: 4px; }
+  .enonce { font-size: 17px; line-height: 1.35; }
+  .col .retour.compact { min-height: 58px; font-size: 16px; padding: 8px 12px; }
+  .mode-compas { font-size: 15px; color: var(--doux); line-height: 1.35; }
+  .mode-compas b { color: var(--texte); }
+  .pastille { display: inline-block; width: 14px; height: 14px; border-radius: 50%; vertical-align: -1px; margin-right: 3px; }
+
+  /* boutons ∈ / ∉ à choisir */
+  .sym { font: 700 22px "Fira Sans", sans-serif; min-width: 44px; height: 36px; padding: 0 6px; border: 2px dashed #9fb3cc; border-radius: 8px;
+    background: #fff; color: var(--bleu-fonce); cursor: pointer; vertical-align: middle; line-height: 1; }
+  .sym.juste { border: 2px solid var(--vert); background: var(--vert-clair); color: var(--vert); }
+  .sym.faux { border: 2px solid var(--rouge); background: var(--rouge-clair); color: var(--rouge); }
+  .sym.revele { border: 2px solid transparent; border-bottom-color: var(--vert); border-radius: 0; background: transparent; color: var(--vert); }
+  .sym:disabled { cursor: default; }
+  .grille-app { display: grid; grid-template-columns: repeat(3, auto); gap: 8px 26px; justify-content: start; font-size: 22px; font-weight: 700; margin-top: 6px; }
+  .grille-app span { white-space: nowrap; }
+
+  /* trois cas « tracer un cercle » */
+  .trois { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+  .trois .carte { border-top-color: var(--violet); font-size: 18px; }
+  .trois .carte h3 { font-size: 19px; color: var(--violet); }
+  .trois svg { display: block; width: 100%; height: 210px; margin-top: 8px; }
+
+  /* roue */
+  table.donnees { font-size: 19px; }
+  table.donnees td, table.donnees th { padding: 6px 12px; }
+  .choix-d { display: flex; gap: 6px; flex-wrap: wrap; }
+  .choix-d .btn { font-size: 16px; padding: 8px 11px; }
+  .formule { font-size: 30px; font-weight: 700; text-align: center; color: var(--vert); margin: 6px 0 2px; }
+  .calc { display: flex; gap: 6px; align-items: center; flex-wrap: wrap; background: #fff; border-radius: 12px; padding: 8px 10px; box-shadow: 0 1px 4px rgba(20,40,80,.08); }
+  .calc input { font: 500 19px "Fira Sans", sans-serif; width: 190px; padding: 5px 8px; border: 2px solid #c9d3df; border-radius: 8px; }
+  .calc .btn { font-size: 16px; padding: 7px 11px; }
+  .calc output { font-weight: 700; font-size: 19px; color: var(--bleu-fonce); min-width: 120px; }
+
+  .criteres { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 6px; font-size: 19px; }
+  .criteres li { background: #fff; border-radius: 10px; padding: 7px 12px; border: 2px solid var(--bord); }
+  .criteres li b { display: inline-block; width: 26px; text-align: center; margin-right: 4px; }
+  .criteres li.oui { border-color: var(--vert); background: var(--vert-clair); } .criteres li.oui b { color: var(--vert); }
+  .criteres li.non { border-color: var(--rouge); background: var(--rouge-clair); } .criteres li.non b { color: var(--rouge); }
+  .regions li { cursor: pointer; border-radius: 8px; padding: 3px 8px; margin-left: -8px; }
+  .regions li:hover { background: rgba(107,91,181,.12); }
+  .regions li.actif { background: var(--violet); color: #fff; }
+  .fil { display: grid; grid-template-columns: 1fr 1fr; gap: 6px 26px; font-size: 18px; line-height: 1.35; }
+  .fil b { color: var(--bleu-fonce); }
+  .cartes .carte { font-size: 16px; }
+</style>
+</head>
+<body>
+<div id="tourne">Tourne ton téléphone pour voir le cours en grand.</div>
+<div id="viewport"><div id="stage">
+
+<!-- ============ TITRE ============ -->
+<section class="slide titre" id="s-titre" data-titre="Une question pour commencer">
+  <div class="kicker">Chapitre 7</div>
+  <h1>Cercles et disques</h1>
+  <p class="sous">Cercle · Disque · Périmètre · Médiatrice · Constructions au compas</p>
+  <div class="question" style="background:rgba(255,255,255,.12);border:2px solid rgba(255,255,255,.35);color:#fff;border-left-width:2px">Un trésor est enterré <b>à exactement 3 mètres</b> d’un arbre.<br>Où faut-il creuser ?</div>
+  <p data-step="1" style="font-size:22px;margin-top:22px;opacity:.9;max-width:600px">Un seul endroit ? Deux ? Plus ? Garde ta réponse en tête : tu vas le découvrir toi-même sur la diapo suivante.</p>
+  <svg id="fig-titre" viewBox="0 0 520 440" style="position:absolute;right:50px;top:150px;width:520px;height:440px" aria-hidden="true"></svg>
+</section>
+
+<!-- ============ À TOI : LES POINTS À 3 CM ============ -->
+<section class="slide" id="s-points" data-titre="À toi : les points à 3 cm de O">
+  <header><span class="chip jaune">À toi</span><h2>Les points à 3 cm du point O</h2></header>
+  <div class="cols jeu">
+    <div class="col">
+      <div class="box ask"><span class="onglet">Défi</span>
+        <p>Place des points situés <b>à exactement 3 cm</b> du point O. Avant de cliquer, regarde la distance OM qui s’affiche.</p></div>
+      <p class="texte"><span class="pastille" style="background:var(--vert)"></span>exactement 3 cm ·
+        <span class="pastille" style="background:var(--orange)"></span>moins de 3 cm ·
+        <span class="pastille" style="background:var(--rouge)"></span>plus de 3 cm</p>
+      <div class="lecture-jeu" style="justify-content:space-between"><span id="pts-cpt">Points à 3 cm : 0</span><button class="btn" id="pts-eff">Tout effacer</button></div>
+      <div class="concl" data-step="1">Tous les points à 3 cm de O forment un cercle : le cercle de centre O et de rayon 3 cm.</div>
+      <div class="concl" data-step="2" style="background:var(--orange)">Les points à moins de 3 cm de O sont à l’intérieur : avec le cercle, ils forment un disque.</div>
+      <p class="note" data-step="3">Le trésor ? Il peut être n’importe où sur le cercle de centre l’arbre et de rayon 3 m : il y a une infinité d’endroits où creuser !</p>
+      <p class="note" data-until="1">Quand tu as placé plusieurs points verts, passe à l’étape suivante ▶</p>
+    </div>
+    <div class="col">
+      <div class="fig" style="height:580px"><svg id="fig-points" viewBox="0 0 620 580" style="touch-action:none;cursor:crosshair"></svg></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ DÉFINITIONS ============ -->
+<section class="slide" id="s-def" data-titre="Cercle et disque : définitions">
+  <header><span class="chip">I · Cercle et disque</span><h2>Définitions</h2></header>
+  <div class="cols">
+    <div class="col">
+      <div class="box def"><span class="onglet">Définition</span>
+        <p>Soit O un point et <i>r</i> une longueur.</p>
+        <p>• Le <b class="c-bleu">cercle</b> de centre O et de rayon <i>r</i> est formé de tous les points situés à une distance <b>égale</b> à <i>r</i> du point O.</p>
+        <p data-step="1">• Le <b class="c-orange">disque</b> de centre O et de rayon <i>r</i> est formé de tous les points situés à une distance <b>inférieure ou égale</b> à <i>r</i> du point O.</p>
+        <p data-step="1"><b>Le disque, c’est le cercle et tout son intérieur.</b></p></div>
+      <div class="box att" data-step="2"><span class="onglet">Attention</span>
+        <p>Le cercle est une <b>ligne</b> : c’est le bord. Le disque est une <b>surface</b> : on peut le colorier.</p></div>
+    </div>
+    <div class="col">
+      <div class="fig" style="height:580px"><svg id="fig-def" viewBox="0 0 620 580"></svg></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ VOCABULAIRE ============ -->
+<section class="slide" id="s-vocab" data-titre="Vocabulaire du cercle">
+  <header><span class="chip">I · Cercle et disque</span><h2>Vocabulaire</h2></header>
+  <div class="cols">
+    <div class="col">
+      <div class="box def"><span class="onglet">Définition</span>
+        <p data-step="1">• Un <b class="c-rouge">rayon</b> est un segment qui joint le centre à un point du cercle : [OA].</p>
+        <p data-step="2">• Une <b class="c-vert">corde</b> est un segment qui joint deux points du cercle : [DE].</p>
+        <p data-step="3">• Un <b class="c-bleu">diamètre</b> est une corde qui passe par le centre : [BC].</p>
+        <p data-step="4">• Un <b class="c-violet">arc de cercle</b> est une partie du cercle comprise entre deux de ses points : l’arc d’extrémités F et G.</p></div>
+      <div class="box prop" data-step="5"><span class="onglet">À retenir</span>
+        <p>« Rayon » et « diamètre » désignent aussi les longueurs de ces segments.</p>
+        <p>Le diamètre est le double du rayon : <b>D = 2 × <i>r</i></b> et <b><i>r</i> = D ÷ 2</b>.</p></div>
+    </div>
+    <div class="col">
+      <div class="fig" style="height:580px"><svg id="fig-vocab" viewBox="0 0 620 580"></svg></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ VOCABULAIRE : EXEMPLES ============ -->
+<section class="slide" id="s-vocex" data-titre="Exemples : vocabulaire">
+  <header><span class="chip orange">Exemples — à compléter</span><h2>Nommer et calculer</h2></header>
+  <div class="cols">
+    <div class="col">
+      <div class="box ex"><span class="onglet">Exemple 1</span>
+        <p>Sur la figure, nommer le centre, un rayon, un diamètre et une corde qui n’est pas un diamètre.</p>
+        <p class="ligne">Le centre est <input class="trou" data-rep="K" data-rev="1">.</p>
+        <p class="ligne">[<input class="trou" data-rep="KT|TK|KR|RK|KS|SK|KU|UK|KV|VK" data-rev="2">] est un rayon.</p>
+        <p class="ligne">[<input class="trou" data-rep="RS|SR" data-rev="3">] est un diamètre.</p>
+        <p class="ligne">[<input class="trou" data-rep="UV|VU|RT|TR|RU|UR|RV|VR|ST|TS|SU|US|SV|VS|TU|UT|TV|VT" data-rev="4">] est une corde.</p></div>
+      <div class="box ex"><span class="onglet">Exemple 2</span>
+        <p>Un cercle a un rayon de 3,5 cm. Calculer son diamètre.</p>
+        <p class="ligne">D = 2 × 3,5 cm = <input class="trou" data-rep="7" data-rev="5"> cm.</p></div>
+      <p class="note">Écris les noms en lettres majuscules, puis appuie sur Entrée.</p>
+    </div>
+    <div class="col">
+      <div class="fig" style="height:580px"><svg id="fig-vocex" viewBox="0 0 620 580"></svg></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ À TOI : VOCABULAIRE ============ -->
+<section class="slide" id="s-vocjeu" data-titre="À toi : rayon, corde ou diamètre ?">
+  <header><span class="chip jaune">À toi</span><h2>Rayon, corde, diamètre… ou rien ?</h2></header>
+  <div class="cols jeu">
+    <div class="col">
+      <div class="question" id="vj-q"></div>
+      <div class="tri-choix" id="vj-choix">
+        <button class="btn" data-r="rayon">Un rayon</button><button class="btn" data-r="corde">Une corde</button>
+        <button class="btn" data-r="diametre">Un diamètre</button><button class="btn" data-r="aucun">Rien de tout ça</button></div>
+      <div class="lecture-jeu" id="vj-long" style="display:none"><span id="vj-lab"></span> = <input id="vj-rep" inputmode="decimal" autocomplete="off" aria-label="Longueur"> cm
+        <button class="btn pri" id="vj-ok">Vérifier</button></div>
+      <div class="retour" id="vj-ret"></div>
+      <div class="rangee"><button class="btn pri" id="vj-new">Autre question</button></div>
+      <p class="note" id="vj-score"></p>
+    </div>
+    <div class="col">
+      <div class="fig" style="height:580px"><svg id="fig-vocjeu" viewBox="0 0 620 580"></svg></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ APPARTENANCE ============ -->
+<section class="slide" id="s-app" data-titre="Appartenance au cercle ou au disque">
+  <header><span class="chip">I · Cercle et disque</span><h2>Sur le cercle ? Dans le disque ?</h2></header>
+  <div class="cols">
+    <div class="col">
+      <div class="box meth"><span class="onglet">Méthode</span>
+        <p>Cercle ou disque de centre O et de rayon <i>r</i> : je compare OM et <i>r</i>.</p>
+        <p>• OM = <i>r</i> : M est <b>sur le cercle</b> (et dans le disque).</p>
+        <p>• OM &lt; <i>r</i> : M est <b>dans le disque</b>, pas sur le cercle.</p>
+        <p>• OM &gt; <i>r</i> : M n’est <b>ni sur le cercle, ni dans le disque</b>.</p>
+        <p>∈ se lit « appartient à », ∉ « n’appartient pas à ».</p></div>
+      <div class="box ex"><span class="onglet">Exemple — à compléter</span>
+        <p>𝒞 et 𝒟 sont le cercle et le disque de centre O et de rayon 3 cm. On sait que OA = 3 cm, OB = 2,5 cm et OE = 4,1 cm. Compléter avec ∈ ou ∉.</p>
+        <div class="grille-app">
+          <span>A <button class="sym" data-rep="∈" data-rev="1"></button> 𝒞</span><span>B <button class="sym" data-rep="∉" data-rev="2"></button> 𝒞</span><span>E <button class="sym" data-rep="∉" data-rev="3"></button> 𝒞</span>
+          <span>A <button class="sym" data-rep="∈" data-rev="1"></button> 𝒟</span><span>B <button class="sym" data-rep="∈" data-rev="2"></button> 𝒟</span><span>E <button class="sym" data-rep="∉" data-rev="3"></button> 𝒟</span>
+        </div></div>
+      <p class="note">Clique sur une case pour choisir ∈ ou ∉.</p>
+    </div>
+    <div class="col">
+      <div class="fig" style="height:580px"><svg id="fig-app" viewBox="0 0 620 580" style="touch-action:none"></svg></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ À TOI : APPARTENANCE ============ -->
+<section class="slide" id="s-appjeu" data-titre="À toi : ∈ ou ∉ ?">
+  <header><span class="chip jaune">À toi</span><h2>∈ ou ∉ ?</h2></header>
+  <div class="cols jeu">
+    <div class="col">
+      <div class="question" id="aj-q"></div>
+      <div class="grille-app" style="grid-template-columns:repeat(2,auto);font-size:28px">
+        <span>M <button class="sym" id="aj-c" style="font-size:26px;height:44px;min-width:54px"></button> 𝒞</span>
+        <span>M <button class="sym" id="aj-d" style="font-size:26px;height:44px;min-width:54px"></button> 𝒟</span></div>
+      <div class="rangee"><button class="btn pri" id="aj-ok">Vérifier</button><button class="btn" id="aj-new">Autre point</button></div>
+      <div class="retour" id="aj-ret"></div>
+      <p class="note" id="aj-score"></p>
+    </div>
+    <div class="col">
+      <div class="fig" style="height:580px"><svg id="fig-appjeu" viewBox="0 0 620 580"></svg></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ TRACER UN CERCLE : 3 CAS ============ -->
+<section class="slide" id="s-trac" data-titre="Tracer un cercle : les trois cas">
+  <header><span class="chip">I · Cercle et disque</span><h2>Tracer un cercle</h2></header>
+  <div class="trois">
+    <div class="carte"><h3>« de centre O, de rayon 2 cm »</h3>Je pointe le compas en O avec un écartement de 2 cm.<svg id="fig-trac1" viewBox="0 0 360 210"></svg></div>
+    <div class="carte" data-step="1"><h3>« de centre O passant par A »</h3>Je pointe le compas en O avec un écartement égal à OA.<svg id="fig-trac2" viewBox="0 0 360 210"></svg></div>
+    <div class="carte" data-step="2"><h3>« de diamètre [AB] »</h3>Je place le milieu I de [AB], puis je trace le cercle de centre I passant par A.<svg id="fig-trac3" viewBox="0 0 360 210"></svg></div>
+  </div>
+  <div class="box def" data-step="3" style="max-width:1180px"><span class="onglet">Le compas de l’écran</span>
+    <p>Fais glisser la <b>pointe</b> <span class="pastille" style="background:#6b7686"></span> pour déplacer le compas (elle s’accroche aux points) ;
+      la <b>mine</b> <span class="pastille" style="background:var(--bleu)"></span> pour régler l’écartement (au millimètre, ou exactement sur un point) ;
+      la <b>poignée ↻</b> <span class="pastille" style="background:var(--orange)"></span> pour faire tourner le compas : la mine trace.</p></div>
+</section>
+
+<!-- ============ À TOI : TRACER AU COMPAS ============ -->
+<section class="slide" id="s-tracat" data-titre="Exemple au compas : trois cercles">
+  <header><span class="chip orange">Exemple — à compléter</span><h2>Trace les trois cercles au compas</h2></header>
+  <div class="cols jeu" style="grid-template-columns:450px 1fr">
+    <div class="col" style="gap:9px">
+      <p class="enonce">a. Tracer le cercle 𝒞<sub>1</sub> de centre O et de rayon 1,5 cm ; b. tracer le cercle 𝒞<sub>2</sub> de centre P passant par A ; c. tracer le cercle 𝒞<sub>3</sub> de diamètre [EF].</p>
+      <ol class="etapes" id="tracat-etapes"></ol>
+      <div class="retour compact" id="tracat-ret"></div>
+      <div class="rangee"><button class="btn" id="tracat-gom">Gommer</button><button class="btn" id="tracat-raz">Recommencer</button><button class="btn" id="tracat-sol">Voir la solution</button></div>
+    </div>
+    <div class="col">
+      <div class="fig" style="height:580px"><svg id="fig-tracat" viewBox="0 0 700 580"></svg></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CONSTRUIRE UN TRIANGLE ============ -->
+<section class="slide" id="s-tri" data-titre="Construire un triangle au compas">
+  <header><span class="chip">I · Cercle et disque</span><h2>Construire un triangle</h2></header>
+  <div class="cols">
+    <div class="col">
+      <div class="box meth"><span class="onglet">Méthode — Construire un triangle</span>
+        <p>AB = 5 cm, AC = 4 cm, BC = 3 cm.</p>
+        <ol>
+          <li data-step="1">Je trace [AB].</li>
+          <li data-step="2">Arc de centre A, rayon 4 cm.</li>
+          <li data-step="3">Arc de centre B, rayon 3 cm.</li>
+          <li data-step="4">Les arcs se coupent en C.</li>
+        </ol></div>
+      <div class="box att" data-step="5"><span class="onglet">☞ Attention</span>
+        <p>Si une longueur dépasse la somme des deux autres, les arcs ne se coupent pas.</p></div>
+      <p class="note" data-step="4">Pourquoi ça marche ? C est à 4 cm de A (il est sur le premier arc) <b>et</b> à 3 cm de B (il est sur le second).</p>
+    </div>
+    <div class="col">
+      <div class="fig" style="height:470px"><svg id="fig-tri" viewBox="0 0 620 470"></svg></div>
+      <div class="ctrl" data-step="5">BC = <span id="tri-bc" style="min-width:70px"></span><input type="range" id="tri-r" min="0.5" max="10" step="0.5" value="3"></div>
+      <div class="lecture" id="tri-lec" data-step="5" style="font-size:19px"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ À TOI : TRIANGLE EFG ============ -->
+<section class="slide" id="s-triat" data-titre="Exemple au compas : le triangle EFG">
+  <header><span class="chip orange">Exemple — à compléter</span><h2>Construis le triangle EFG</h2></header>
+  <div class="cols jeu" style="grid-template-columns:450px 1fr">
+    <div class="col" style="gap:10px">
+      <p class="enonce">Construire en vraie grandeur le triangle EFG tel que <b>EF = 5 cm</b>, <b>EG = 3,5 cm</b> et <b>FG = 3 cm</b>.</p>
+      <ol class="etapes" id="triat-etapes"></ol>
+      <div class="retour compact" id="triat-ret"></div>
+      <div class="rangee"><button class="btn" id="triat-gom">Gommer</button><button class="btn" id="triat-raz">Recommencer</button><button class="btn" id="triat-sol">Voir la solution</button></div>
+      <p class="note">Sur l’écran, les longueurs ne sont pas en vraie grandeur : sur ta feuille, EF mesure bien 5 cm.</p>
+    </div>
+    <div class="col">
+      <div class="fig" style="height:580px"><svg id="fig-triat" viewBox="0 0 700 580"></svg></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ DÉROULER LE CERCLE ============ -->
+<section class="slide" id="s-roue" data-titre="Et si on déroulait le cercle ?">
+  <header><span class="chip vert">II · Périmètre du disque</span><h2>Et si on déroulait le cercle ?</h2></header>
+  <div class="fig" style="height:290px"><svg id="fig-roue" viewBox="0 0 1180 290"></svg></div>
+  <div class="cols egal" style="height:auto;margin-top:14px;gap:24px">
+    <div class="col" style="gap:10px">
+      <p class="texte">Choisis le diamètre D de la roue, puis fais-la rouler d’un tour complet : la longueur parcourue est son périmètre P.</p>
+      <div class="choix-d" id="roue-d"></div>
+      <div class="rangee"><button class="btn pri" id="roue-go">Faire rouler d’un tour</button><button class="btn" id="roue-raz">Vider le tableau</button></div>
+      <div class="concl" data-step="1">P ÷ D vaut toujours environ 3,1 : le périmètre est proportionnel au diamètre.</div>
+    </div>
+    <div class="col" style="gap:8px">
+      <table class="donnees" id="roue-tab"><tr><th>Diamètre D</th><th>Périmètre P mesuré</th><th>P ÷ D</th></tr></table>
+      <p class="note" data-step="2">Le coefficient de proportionnalité s’appelle <b>π</b> (« pi ») : π ≈ 3,14. Les petites différences viennent de la mesure au millimètre près.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ PÉRIMÈTRE : PROPRIÉTÉ ET MÉTHODE ============ -->
+<section class="slide" id="s-perim" data-titre="Le périmètre du disque">
+  <header><span class="chip vert">II · Périmètre du disque</span><h2>Le périmètre du disque</h2></header>
+  <div class="cols egal">
+    <div class="col">
+      <div class="box prop"><span class="onglet">Propriété</span>
+        <p>Le périmètre d’un disque (on dit aussi « périmètre du cercle ») est <b>proportionnel à son diamètre</b> : on multiplie le diamètre par un nombre appelé <b>pi</b>, noté π.</p>
+        <p>Ce n’est pas un nombre décimal : π ≈ 3,14 (arrondi au centième). Pour calculer, on utilise la touche π de la calculatrice.</p>
+        <p class="formule">P = π × D &nbsp; ou &nbsp; P = 2 × π × <i>r</i></p></div>
+      <div class="fig" style="height:190px"><svg id="fig-perim" viewBox="0 0 560 190"></svg></div>
+    </div>
+    <div class="col">
+      <div class="box meth" data-step="1"><span class="onglet">Méthode — Calculer le périmètre d’un disque</span>
+        <ol>
+          <li>Je repère si je connais le rayon ou le diamètre.</li>
+          <li>J’écris la formule qui convient.</li>
+          <li>Je remplace et je calcule avec la touche π de la calculatrice.</li>
+          <li>J’arrondis selon la précision demandée et j’écris « ≈ » et l’unité.</li>
+        </ol></div>
+      <div class="box ex" data-step="2"><span class="onglet">Exemple : disque de rayon 5 cm, arrondi au dixième</span>
+        <p>P = 2 × π × <i>r</i> = 2 × π × 5 cm</p>
+        <p>P = <input class="trou" data-rep="10" data-rev="3"> × π cm &nbsp;(calculatrice : 31,415 9…)</p>
+        <p>P ≈ <input class="trou" data-rep="31,4" data-rev="4"> cm</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ PÉRIMÈTRE : EXEMPLES ============ -->
+<section class="slide" id="s-perex" data-titre="Exemples : périmètres">
+  <header><span class="chip orange">Exemples — à compléter</span><h2>Calculer des périmètres</h2></header>
+  <div class="trois">
+    <div class="box ex"><span class="onglet">Exemple 1</span>
+      <p>Un disque a pour diamètre 7 cm. Calculer son périmètre, arrondi au centième.</p>
+      <p class="ligne">P = π × D</p>
+      <p class="ligne">P = π × <input class="trou" data-rep="7" data-rev="1"> cm</p>
+      <p class="ligne">P ≈ <input class="trou" data-rep="21,99" data-rev="2"> cm</p></div>
+    <div class="box ex"><span class="onglet">Exemple 2</span>
+      <p>Un disque a pour rayon 4 m. Calculer son périmètre, arrondi au dixième.</p>
+      <p class="ligne">P = 2 × π × <i>r</i></p>
+      <p class="ligne">P = 2 × π × <input class="trou" data-rep="4" data-rev="3"> m</p>
+      <p class="ligne">P ≈ <input class="trou" data-rep="25,1" data-rev="4"> m</p></div>
+    <div class="box ex"><span class="onglet">Exemple 3</span>
+      <p>Calculer le périmètre de ce demi-disque, arrondi au dixième. ☞ Ne pas oublier le diamètre !</p>
+      <svg id="fig-demi" viewBox="0 0 330 140" style="width:100%;height:120px;display:block"></svg>
+      <p class="ligne">P = π × 6 ÷ 2 + <input class="trou" data-rep="6" data-rev="5"></p>
+      <p class="ligne">P ≈ <input class="trou" data-rep="15,4" data-rev="6"> cm</p></div>
+  </div>
+  <div class="calc" style="margin-top:22px;max-width:640px"><b>Calculatrice</b><input id="calc-ex" autocomplete="off" aria-label="Calcul" placeholder="ex. : π × 7"><button class="btn" data-ins="π">π</button><button class="btn" data-ins="×">×</button><button class="btn" data-ins="÷">÷</button><button class="btn pri" data-egal>=</button><output></output></div>
+</section>
+
+<!-- ============ À TOI : PÉRIMÈTRE ============ -->
+<section class="slide" id="s-perjeu" data-titre="À toi : calcule un périmètre">
+  <header><span class="chip jaune">À toi</span><h2>Calcule le périmètre</h2></header>
+  <div class="cols jeu">
+    <div class="col" style="gap:10px">
+      <div class="question" id="pj-q"></div>
+      <div class="lecture-jeu">P ≈ <input id="pj-rep" inputmode="decimal" autocomplete="off" aria-label="Périmètre"> <span id="pj-u">cm</span>
+        <button class="btn pri" id="pj-ok">Vérifier</button></div>
+      <div class="calc"><b>Calculatrice</b><input id="calc-pj" autocomplete="off" aria-label="Calcul" placeholder="ex. : 2 × π × 4"><button class="btn" data-ins="π">π</button><button class="btn" data-ins="×">×</button><button class="btn pri" data-egal>=</button><output></output></div>
+      <div class="retour" id="pj-ret"></div>
+      <div class="rangee"><button class="btn pri" id="pj-new">Autre disque</button></div>
+      <p class="note" id="pj-score"></p>
+    </div>
+    <div class="col">
+      <div class="fig" style="height:580px"><svg id="fig-perjeu" viewBox="0 0 620 580"></svg></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ MÉDIATRICE : DÉCOUVERTE ============ -->
+<section class="slide" id="s-med" data-titre="La médiatrice d’un segment">
+  <header><span class="chip violet">III · Médiatrice d’un segment</span><h2>À égale distance de A et de B</h2></header>
+  <div class="cols">
+    <div class="col" style="gap:8px">
+      <div class="box ask"><span class="onglet">Expérience</span>
+        <p>Fais glisser le point M : il laisse une trace <b class="c-vert">verte</b> si MA = MB, <b class="c-bleu">bleue</b> s’il est plus près de A, <b class="c-orange">orange</b> s’il est plus près de B. Cherche les points verts !</p></div>
+      <div class="box def" data-step="1"><span class="onglet">Définition</span>
+        <p>La <b>médiatrice</b> d’un segment est la droite <b>perpendiculaire</b> à ce segment qui passe par son <b>milieu</b>.</p>
+        <p>Ici, (<i>d</i>) est la médiatrice de [AB] : (<i>d</i>) ⊥ (AB) et I est le milieu de [AB].</p></div>
+      <div class="box prop" data-step="2"><span class="onglet">Propriétés</span>
+        <p>• Si un point appartient à la médiatrice (<i>d</i>) d’un segment, alors il est à égale distance des extrémités du segment.</p>
+        <p>• Si un point est à égale distance des extrémités d’un segment, alors il appartient à sa médiatrice.</p>
+        <p>Ici, M ∈ (<i>d</i>), donc MA = MB.</p></div>
+    </div>
+    <div class="col">
+      <div class="fig" style="height:530px"><svg id="fig-med" viewBox="0 0 620 530" style="touch-action:none"></svg></div>
+      <div class="rangee" style="justify-content:center"><button class="btn" id="med-eff">Effacer la trace</button></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ MÉDIATRICE : EXEMPLE ============ -->
+<section class="slide" id="s-medex" data-titre="Exemple : médiatrice">
+  <header><span class="chip orange">Exemple — à compléter</span><h2>Compléter sans mesurer</h2></header>
+  <div class="cols">
+    <div class="col">
+      <div class="box ex"><span class="onglet">Exemple</span>
+        <p>La droite (<i>d</i>) est la médiatrice du segment [EF], qu’elle coupe en I. Le point K est sur (<i>d</i>). On sait que EF = 5 cm et KE = 3,2 cm. Compléter sans mesurer.</p>
+        <p class="ligne">IE = <input class="trou" data-rep="2,5" data-rev="1"> cm <span data-step="2">car I est le milieu de [EF].</span></p>
+        <p class="ligne">KF = <input class="trou" data-rep="3,2" data-rev="3"> cm <span data-step="4">car K est sur la médiatrice de [EF].</span></p>
+        <p class="ligne">Le triangle KEF est <input class="trou" data-rep="isocèle|isocele" data-rev="5"> en <input class="trou" data-rep="K" data-rev="5">.</p></div>
+    </div>
+    <div class="col">
+      <div class="fig" style="height:580px"><svg id="fig-medex" viewBox="0 0 620 580"></svg></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ MÉDIATRICE AU COMPAS ============ -->
+<section class="slide" id="s-medat" data-titre="Construire la médiatrice au compas">
+  <header><span class="chip violet">III · Médiatrice d’un segment</span><h2>Construire la médiatrice de [AB]</h2></header>
+  <div class="cols jeu" style="grid-template-columns:450px 1fr">
+    <div class="col" style="gap:10px">
+      <div class="box meth" style="font-size:18px"><span class="onglet">Méthode au compas</span>
+        <ol class="etapes" id="medat-etapes"></ol></div>
+      <div class="retour compact" id="medat-ret"></div>
+      <div class="rangee"><button class="btn" id="medat-gom">Gommer</button><button class="btn" id="medat-raz">Recommencer</button><button class="btn" id="medat-sol">Voir la solution</button></div>
+      <p class="note">Autre méthode : milieu I à la règle graduée, puis perpendiculaire à [AB] passant par I à l’équerre.</p>
+    </div>
+    <div class="col">
+      <div class="fig" style="height:580px"><svg id="fig-medat" viewBox="0 0 700 580"></svg></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CERCLE CIRCONSCRIT ============ -->
+<section class="slide" id="s-circ" data-titre="Le cercle circonscrit à un triangle">
+  <header><span class="chip violet">III · Médiatrice d’un segment</span><h2>Le cercle circonscrit</h2></header>
+  <div class="cols">
+    <div class="col">
+      <div class="box prop"><span class="onglet">Propriété — Cercle circonscrit</span>
+        <p>Les trois médiatrices d’un triangle se coupent en un même point O, à égale distance des trois sommets.</p>
+        <p data-step="2">C’est le centre du cercle qui passe par les trois sommets : le <b>cercle circonscrit</b> au triangle.</p>
+        <p data-step="3">Pour le construire, deux médiatrices suffisent.</p></div>
+      <div class="lecture" id="circ-lec" data-step="2" style="font-size:24px"></div>
+      <p class="note">Déplace les sommets A, B et C : la propriété reste vraie pour tous les triangles.</p>
+    </div>
+    <div class="col">
+      <div class="fig" style="height:580px"><svg id="fig-circ" viewBox="0 0 620 580" style="touch-action:none"></svg></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ RÉGIONNEMENT ============ -->
+<section class="slide" id="s-reg" data-titre="Problèmes de distances">
+  <header><span class="chip violet">III · Médiatrice d’un segment</span><h2>Problèmes de distances</h2></header>
+  <div class="cols jeu">
+    <div class="col">
+      <div class="box meth"><span class="onglet">Méthode — Problèmes de distances (régionnement)</span>
+        <ul class="regions" id="reg-liste" style="list-style:none;padding-left:0;margin:0">
+          <li data-z="0">• « à 2 km de A » : le <b>cercle</b> de centre A et de rayon 2 km ;</li>
+          <li data-z="1">• « à moins de 2 km de A » : le <b>disque</b> de centre A et de rayon 2 km ;</li>
+          <li data-z="2">• « à égale distance de A et de B » : la <b>médiatrice</b> de [AB] ;</li>
+          <li data-z="3">• « plus près de A que de B » : la <b>zone du côté de A</b> par rapport à la médiatrice de [AB].</li>
+        </ul></div>
+      <p class="note">Clique sur une ligne de la méthode pour voir la zone correspondante.</p>
+      <p class="note" data-step="1">Le fil rouge du chapitre : chaque phrase sur des distances se traduit par un cercle, un disque ou une médiatrice.</p>
+    </div>
+    <div class="col">
+      <div class="fig" style="height:580px"><svg id="fig-reg" viewBox="0 0 620 580"></svg></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ À TOI : LE TRÉSOR ============ -->
+<section class="slide" id="s-regjeu" data-titre="À toi : où est le trésor ?">
+  <header><span class="chip jaune">À toi</span><h2>Où est le trésor ?</h2></header>
+  <div class="cols jeu">
+    <div class="col" style="gap:10px">
+      <div class="question" id="rj-q"></div>
+      <ul class="criteres" id="rj-crit"></ul>
+      <div class="retour" id="rj-ret"></div>
+      <div class="rangee"><button class="btn" id="rj-voir">Montrer la zone</button><button class="btn pri" id="rj-new">Autre défi</button></div>
+      <p class="note" id="rj-score">Clique sur la carte pour placer le trésor.</p>
+    </div>
+    <div class="col">
+      <div class="fig" style="height:580px"><svg id="fig-regjeu" viewBox="0 0 620 580" style="cursor:crosshair"></svg></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ SYMÉTRIQUE ============ -->
+<section class="slide" id="s-sym" data-titre="Symétrique d’un point au compas">
+  <header><span class="chip orange">IV · Deux constructions au compas</span><h2>Symétrique d’un point par rapport à une droite</h2></header>
+  <div class="cols jeu" style="grid-template-columns:450px 1fr">
+    <div class="col" style="gap:8px">
+      <div class="box def" style="font-size:18px;margin-top:20px"><span class="onglet">Définition</span>
+        <p>M′ est le symétrique de M par rapport à la droite (<i>d</i>) si (<i>d</i>) est la médiatrice de [MM′].</p></div>
+      <div class="box meth" style="font-size:18px"><span class="onglet">Méthode au compas</span>
+        <ol class="etapes" id="sym-etapes"></ol></div>
+      <div class="retour compact" id="sym-ret"></div>
+      <div class="rangee"><button class="btn" id="sym-gom">Gommer</button><button class="btn" id="sym-raz">Recommencer</button><button class="btn" id="sym-sol">Voir la solution</button></div>
+      <p class="note" style="font-size:15px">À l’équerre : la perpendiculaire à (<i>d</i>) passant par M coupe (<i>d</i>) en H ; je place M′ de l’autre côté avec HM′ = HM.</p>
+    </div>
+    <div class="col">
+      <div class="fig" style="height:580px"><svg id="fig-sym" viewBox="0 0 700 580"></svg></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ BISSECTRICE ============ -->
+<section class="slide" id="s-bis" data-titre="Bissectrice d’un angle au compas">
+  <header><span class="chip orange">IV · Deux constructions au compas</span><h2>Bissectrice d’un angle</h2></header>
+  <div class="cols jeu" style="grid-template-columns:450px 1fr">
+    <div class="col" style="gap:8px">
+      <div class="box def" style="font-size:18px;margin-top:20px"><span class="onglet">Définition</span>
+        <p>La bissectrice d’un angle est la demi-droite qui le partage en deux angles adjacents de même mesure. C’est son axe de symétrie.</p></div>
+      <div class="box meth" style="font-size:18px"><span class="onglet">Méthode au compas</span>
+        <ol class="etapes" id="bis-etapes"></ol></div>
+      <div class="retour compact" id="bis-ret"></div>
+      <div class="rangee"><button class="btn" id="bis-gom">Gommer</button><button class="btn" id="bis-raz">Recommencer</button><button class="btn" id="bis-sol">Voir la solution</button></div>
+      <p class="note" style="font-size:15px">Au rapporteur : je mesure l’angle et je trace la demi-droite qui fait avec un côté un angle égal à la moitié.</p>
+    </div>
+    <div class="col">
+      <div class="fig" style="height:580px"><svg id="fig-bis" viewBox="0 0 700 580"></svg></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ BILAN ============ -->
+<section class="slide" id="s-bilan" data-titre="Ce qu’il faut retenir">
+  <header><span class="chip">Bilan</span><h2>Ce qu’il faut retenir</h2></header>
+  <div class="cartes">
+    <div class="carte" data-step="1"><h3 class="c-bleu">Cercle et disque</h3>Cercle : les points à <i>r</i> du centre (le bord). Disque : à <i>r</i> ou moins (le cercle et son intérieur).<div style="font-weight:700;color:var(--bleu-fonce);margin-top:8px">OM = <i>r</i> : M ∈ 𝒞 et M ∈ 𝒟</div></div>
+    <div class="carte" data-step="2" style="border-top-color:var(--rouge)"><h3 class="c-rouge">Vocabulaire</h3>Rayon : du centre au cercle. Corde : entre deux points du cercle. Diamètre : corde qui passe par le centre.<div style="font-weight:700;color:var(--bleu-fonce);margin-top:8px">D = 2 × <i>r</i></div></div>
+    <div class="carte" data-step="3" style="border-top-color:var(--vert)"><h3 class="c-vert">Périmètre</h3>Proportionnel au diamètre ; on utilise la touche π.<div style="font-weight:700;color:var(--bleu-fonce);margin-top:8px">P = π × D = 2 × π × <i>r</i></div></div>
+    <div class="carte" data-step="4" style="border-top-color:var(--violet)"><h3 class="c-violet">Médiatrice</h3>Perpendiculaire au segment en son milieu ; ses points sont à égale distance des extrémités.<div style="font-weight:700;color:var(--bleu-fonce);margin-top:8px">M ∈ (<i>d</i>) ⇔ MA = MB</div></div>
+    <div class="carte" data-step="5" style="border-top-color:var(--orange)"><h3 class="c-orange">Au compas</h3>Triangle, médiatrice, symétrique, bissectrice : deux arcs qui se coupent.<div style="font-weight:700;color:var(--bleu-fonce);margin-top:8px">Un arc = « à telle distance de… »</div></div>
+  </div>
+  <div class="box prop" data-step="6" style="margin-top:30px"><span class="onglet">Le fil rouge du chapitre</span>
+    <div class="fil">
+      <span>« à 3 cm de O » → <b>le cercle</b> de centre O et de rayon 3 cm</span>
+      <span>« à 3 cm de O ou moins » → <b>le disque</b></span>
+      <span>« à égale distance de A et de B » → <b>la médiatrice</b> de [AB]</span>
+      <span>« à 3,5 cm de E et à 3 cm de F » → <b>l’intersection</b> de deux arcs</span>
+    </div></div>
+  <div class="liens">
+    <a class="btn pri" href="../../../exerciseurs/cercles-disques-6e/">S’entraîner avec l’exerciseur →</a>
+    <a class="btn" href="../../../pdf/6e/ch7-cours.pdf" target="_blank" rel="noopener">Le cours à imprimer (PDF)</a>
+  </div>
+</section>
+
+<canvas id="pen" width="1280" height="720"></canvas>
+<div id="bar">
+  <a class="tb" href="../../../niveau.html?n=6e" title="Revenir à la page Sixième">← Sixième</a>
+  <button class="tb" id="b-som" title="Sommaire (S)">☰</button>
+  <button class="tb" id="b-prev" title="Précédent (←)" aria-label="Précédent">◀</button>
+  <button class="tb" id="b-next" title="Suivant (→ ou espace)" aria-label="Suivant">▶</button>
+  <div id="dots"></div>
+  <span id="count"></span>
+  <button class="tb" id="b-pen" title="Stylo (P)" aria-label="Stylo">✎</button>
+  <button class="tb" id="b-clear" title="Effacer le dessin (X)" aria-label="Effacer le dessin">⌫</button>
+  <button class="tb" id="b-fs" title="Plein écran (F)" aria-label="Plein écran">⛶</button>
+  <button class="tb" id="b-help" title="Aide (H)" aria-label="Aide">?</button>
+</div>
+<div class="panneau" id="sommaire"><b>Sommaire</b><ol></ol></div>
+<div class="panneau" id="aide">
+  <kbd>→</kbd> ou <kbd>Espace</kbd> : étape suivante · <kbd>←</kbd> : étape précédente<br>
+  Tu peux aussi cliquer sur la diapo pour avancer.<br>
+  Cases en pointillés : tape ta réponse puis <kbd>Entrée</kbd> pour vérifier.<br>
+  Compas : pointe pour le déplacer, mine pour l’écartement, poignée ↻ pour tracer.<br>
+  <kbd>P</kbd> stylo · <kbd>X</kbd> effacer le dessin · <kbd>S</kbd> sommaire<br>
+  <kbd>F</kbd> plein écran · <kbd>B</kbd> écran noir
+</div>
+</div></div>
+<div id="black"></div>
+
+<script src="../../../exerciseurs/calculatrice.js?v=2026-11-26a"></script>
+<script src="../../moteur-cours.js?v=2026-11-26e"></script>
+<script src="cercles.js?v=2026-11-26a"></script>
+</body>
+</html>

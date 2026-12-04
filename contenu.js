@@ -169,7 +169,8 @@ const NIVEAUX = {
       {
         titre: "Chapitre 7 — Cercles et disques",
         ressources: [
-          { type: "cours",     titre: "Cours — Cercles et disques",                               fichier: "pdf/6e/ch7-cours.pdf" },
+          { type: "cours",     titre: "Cours interactif — Cercles et disques",                    lien: "cours/6e/cercles/" },
+          { type: "cours",     titre: "Cours — Cercles et disques",                               fichier: "pdf/6e/ch7-cours.pdf", detail: "Le même cours en PDF, à imprimer" },
           { type: "exercices", titre: "Feuille d'exercices n°1 : Cercle et disque",               fichier: "pdf/6e/ch7-exercices-1.pdf" },
           { type: "exercices", titre: "Feuille d'exercices n°2 : Programmes de construction",     fichier: "pdf/6e/ch7-exercices-2.pdf" },
           { type: "exercices", titre: "Feuille d'exercices n°3 : Périmètre : calculs",            fichier: "pdf/6e/ch7-exercices-3.pdf" },
