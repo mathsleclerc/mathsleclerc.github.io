@@ -184,7 +184,8 @@ const NIVEAUX = {
       {
         titre: "Chapitre 8 — Opérations sur les nombres décimaux",
         ressources: [
-          { type: "cours",     titre: "Cours — Opérations sur les nombres décimaux",              fichier: "pdf/6e/ch8-cours.pdf" },
+          { type: "cours",     titre: "Cours interactif — Opérations sur les nombres décimaux",   lien: "cours/6e/operations/" },
+          { type: "cours",     titre: "Cours — Opérations sur les nombres décimaux",              fichier: "pdf/6e/ch8-cours.pdf", detail: "Le même cours en PDF, à imprimer" },
           { type: "exercices", titre: "Feuille d'exercices n°1 : Additionner et soustraire",      fichier: "pdf/6e/ch8-exercices-1.pdf" },
           { type: "exercices", titre: "Feuille d'exercices n°2 : Multiplier des décimaux",        fichier: "pdf/6e/ch8-exercices-2.pdf" },
           { type: "exercices", titre: "Feuille d'exercices n°3 : Division décimale",              fichier: "pdf/6e/ch8-exercices-3.pdf" },

@@ -1,0 +1,520 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Opérations sur les nombres décimaux — Cours interactif</title>
+<link rel="icon" type="image/svg+xml" href="../../../favicon.svg">
+<link rel="stylesheet" href="../../cours.css?v=2026-11-26e">
+<style>
+  .retour { font-size: 18px; line-height: 1.4; min-height: 70px; background: #fff; border-radius: 12px; padding: 10px 14px; border: 2px dashed #c9d3df; }
+  .retour.ok { border: 2px solid var(--vert); background: var(--vert-clair); }
+  .retour.ko { border: 2px solid var(--rouge); background: var(--rouge-clair); }
+  .retour .btn { font-size: 15px; padding: 5px 10px; margin-top: 6px; }
+  .rangee { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
+  .rangee .btn { font-size: 16px; padding: 9px 13px; }
+  .question { font-size: 22px; line-height: 1.4; background: #fff; border-radius: 12px; padding: 12px 16px; border-left: 6px solid var(--jaune); }
+  .question.grand { font-size: 30px; font-weight: 700; text-align: center; }
+  .saisie { display: flex; align-items: center; gap: 10px; font-size: 22px; font-weight: 700; flex-wrap: wrap; }
+  .saisie input { font: 700 24px "Fira Sans", sans-serif; width: 140px; text-align: center; padding: 6px; border: 2px solid #9fb3cc; border-radius: 9px; }
+  .choix { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
+  .choix.c3 { grid-template-columns: repeat(3, 1fr); }
+  .choix.c2 { grid-template-columns: repeat(2, 1fr); }
+  .choix .btn { font-size: 20px; padding: 12px 8px; }
+  .choix .btn.bon { background: var(--vert); color: #fff; }
+  .choix .btn.mauvais { background: var(--rouge); color: #fff; }
+  .choix .btn.bon:disabled, .choix .btn.mauvais:disabled { opacity: 1; }
+  .score { font-size: 17px; color: var(--doux); font-weight: 700; }
+  table.donnees.voc { font-size: 20px; width: 100%; }
+  table.donnees.voc td, table.donnees.voc th { padding: 11px 9px; }
+  table.donnees.voc th { text-align: center; }
+  .connaitre { display: flex; gap: 22px; flex-wrap: wrap; font-weight: 700; }
+  .exemples { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+  .exemples .carte { border-top-color: var(--orange); font-size: 19px; }
+  .exemples svg { display: block; width: 100%; height: 250px; }
+  .grille-ex { display: grid; grid-template-columns: 1fr 1fr; gap: 10px 30px; font-size: 21px; font-weight: 500; }
+  .grille-ex.c3 { grid-template-columns: repeat(3, auto); justify-content: start; }
+  .grille-ex span { white-space: nowrap; }
+  .schemas { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+  .schemas .carte { border-top-color: var(--violet); font-size: 18px; padding: 10px 12px 12px; cursor: default; }
+  .schemas .carte h3 { font-size: 18px; color: var(--violet); margin-bottom: 4px; }
+  .schemas svg { display: block; width: 100%; height: 150px; }
+  .schemas.jeu .carte { cursor: pointer; border: 3px solid transparent; border-top: 6px solid var(--violet); transition: background .2s, border-color .2s; }
+  .schemas.jeu .carte:hover { background: var(--violet-clair); }
+  .schemas.jeu .carte.bon { border-color: var(--vert); background: var(--vert-clair); }
+  .schemas.jeu .carte.mauvais { border-color: var(--rouge); background: var(--rouge-clair); }
+  .schemas.jeu svg { height: 90px; }
+  .tab-num { font-size: 18px; }
+  .pot-btns .btn.sel { background: var(--bleu-fonce); color: #fff; }
+  .fil { font-size: 18px; line-height: 1.4; }
+  .cartes .carte { font-size: 16px; }
+  .petit-texte { font-size: 17px; line-height: 1.35; }
+  .etape-pb { font-size: 17px; font-weight: 700; color: var(--doux); text-transform: uppercase; letter-spacing: .5px; margin-bottom: -6px; }
+</style>
+</head>
+<body>
+<div id="tourne">Tourne ton téléphone pour voir le cours en grand.</div>
+<div id="viewport"><div id="stage">
+
+<!-- ============ TITRE ============ -->
+<section class="slide titre" id="s-titre" data-titre="Une question pour commencer">
+  <div class="kicker">Chapitre 8</div>
+  <h1>Opérations</h1>
+  <p class="sous">Poser · Multiplier · Diviser · Contrôler · Résoudre un problème</p>
+  <div class="question">Kenza a posé la multiplication et elle affirme :<br><b>4,8 × 21,3 = 1 022,4</b><br>A-t-elle raison ?</div>
+  <p data-step="1" style="font-size:22px;margin-top:22px;opacity:.9;max-width:600px">Pas besoin de poser l’opération pour répondre. Garde ta réponse en tête : on revient voir Kenza dans la partie « Contrôler un résultat ».</p>
+  <svg id="fig-titre" viewBox="0 0 520 440" style="position:absolute;right:50px;top:150px;width:520px;height:440px" aria-hidden="true"></svg>
+</section>
+
+<!-- ============ VOCABULAIRE ============ -->
+<section class="slide" id="s-vocab" data-titre="Vocabulaire">
+  <header><span class="chip">Vocabulaire</span><h2>Le nom de chaque résultat</h2></header>
+  <table class="donnees voc">
+    <tr><th>Opération</th><th>Exemple</th><th>Le résultat est…</th><th>Les nombres sont…</th><th>On dit…</th></tr>
+    <tr><td><b>Addition</b></td><td>8 + 2 = 10</td><td>la <input class="trou" data-rep="somme" data-rev="1"></td><td>les <input class="trou" data-rep="termes" data-rev="1"></td><td>la somme de 8 et 2</td></tr>
+    <tr><td><b>Soustraction</b></td><td>8 − 2 = 6</td><td>la <input class="trou" data-rep="différence|difference" data-rev="2"></td><td>les <input class="trou" data-rep="termes" data-rev="2"></td><td>la différence de 8 et 2</td></tr>
+    <tr><td><b>Multiplication</b></td><td>8 × 2 = 16</td><td>le <input class="trou" data-rep="produit" data-rev="3"></td><td>les <input class="trou" data-rep="facteurs" data-rev="3"></td><td>le produit de 8 par 2</td></tr>
+    <tr><td><b>Division</b></td><td>8 ÷ 2 = 4</td><td>le <input class="trou" data-rep="quotient" data-rev="4"></td><td>le <input class="trou" data-rep="dividende" data-rev="4"> (8) et le <input class="trou" data-rep="diviseur" data-rev="4"> (2)</td><td>le quotient de 8 par 2</td></tr>
+  </table>
+  <div class="box att" data-step="5" style="margin-top:34px"><span class="onglet">Attention</span>
+    <p>« Le produit de 8 par 2 », c’est 8 × 2 = 16 et pas 8 + 2. « Le quotient de 8 par 2 », c’est 8 ÷ 2 : le premier nombre cité est le dividende.</p></div>
+</section>
+
+<!-- ============ À TOI : VOCABULAIRE ============ -->
+<section class="slide" id="s-vocjeu" data-titre="À toi : traduis la phrase">
+  <header><span class="chip jaune">À toi</span><h2>Traduis la phrase, puis calcule</h2></header>
+  <div class="cols egal jeu">
+    <div class="col">
+      <div class="question grand" id="voc-q"></div>
+      <div class="saisie">Résultat : <input id="voc-in" inputmode="decimal" autocomplete="off"><button class="btn pri" id="voc-ok">Vérifier</button><button class="btn" id="voc-new">Autre phrase</button></div>
+      <div class="retour" id="voc-ret"></div>
+      <p class="score" id="voc-score"></p>
+    </div>
+    <div class="col">
+      <div class="box def" style="margin-top:22px"><span class="onglet">Aide-mémoire</span>
+        <p><b>somme</b> → addition · <b>différence</b> → soustraction</p>
+        <p><b>produit</b> → multiplication · <b>quotient</b> → division</p>
+        <p>« de 20 par 4 » : on écrit les nombres <b>dans l’ordre</b> où on les lit : 20 ÷ 4.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ ADDITION, SOUSTRACTION : MÉTHODE ============ -->
+<section class="slide" id="s-add" data-titre="Poser une addition ou une soustraction">
+  <header><span class="chip">I · Addition et soustraction</span><h2>Poser une addition ou une soustraction</h2></header>
+  <div class="cols">
+    <div class="col">
+      <div class="box meth"><span class="onglet">Méthode — Poser une addition ou une soustraction</span>
+        <ol>
+          <li>J’aligne les virgules : les unités sous les unités, les dixièmes sous les dixièmes…</li>
+          <li data-step="2">Je complète avec des zéros pour avoir le même nombre de chiffres après la virgule.</li>
+          <li data-step="3">Je calcule comme avec des nombres entiers et je place la virgule du résultat sous les autres.</li>
+        </ol></div>
+      <div class="box prop" data-step="5"><span class="onglet">Règle</span>
+        <p>Dans une somme, on peut changer l’ordre des termes et les regrouper : le résultat ne change pas. Ce n’est pas le cas pour une différence : 5 − 3 ≠ 3 − 5.</p></div>
+    </div>
+    <div class="col">
+      <div class="fig" style="height:580px"><svg id="fig-add" viewBox="0 0 620 580"></svg></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ ADDITION, SOUSTRACTION : EXEMPLES ============ -->
+<section class="slide" id="s-addex" data-titre="Exemples : addition et soustraction">
+  <header><span class="chip">I · Addition et soustraction</span><h2>Exemples — à compléter</h2></header>
+  <div class="exemples">
+    <div class="carte"><h3>35,8 + 6,47</h3><svg id="ex-add1" viewBox="0 0 340 250"></svg>
+      <p>35,8 + 6,47 = <input class="trou" data-rep="42,27" data-rev="1"></p></div>
+    <div class="carte"><h3>12 − 4,35</h3><svg id="ex-add2" viewBox="0 0 340 250"></svg>
+      <p>12 − 4,35 = <input class="trou" data-rep="7,65" data-rev="2"></p></div>
+    <div class="carte"><h3>2,7 + 5,6 + 7,3 <span style="font-weight:400;font-size:16px">(calcul astucieux)</span></h3>
+      <p style="font-size:22px;line-height:2.1;margin-top:14px">
+        = (2,7 + <input class="trou" data-rep="7,3" data-rev="3">) + 5,6<br>
+        = <input class="trou" data-rep="10" data-rev="3"> + 5,6<br>
+        = <input class="trou" data-rep="15,6" data-rev="3"></p>
+      <p class="note" data-step="3" style="margin-top:10px">2,7 + 7,3 tombe juste : on les regroupe d’abord.</p></div>
+  </div>
+  <div class="box att" data-step="4" style="margin-top:34px"><span class="onglet">Attention</span>
+    <p>12 − 4,35 ≠ 8,35 ! On écrit 12 = 12,00 : il faut aussi soustraire les 35 centièmes.</p></div>
+</section>
+
+<!-- ============ À TOI : ALIGNER LES VIRGULES ============ -->
+<section class="slide" id="s-aligne" data-titre="À toi : pose l’opération">
+  <header><span class="chip jaune">À toi</span><h2>Pose l’opération, puis calcule</h2></header>
+  <div class="cols jeu">
+    <div class="col">
+      <div class="question grand" id="al-q"></div>
+      <p class="texte" id="al-consigne">Déplace le deuxième nombre avec ◀ ▶ pour bien le placer, puis clique sur « C’est posé ».</p>
+      <div class="rangee"><button class="btn" id="al-g">◀</button><button class="btn" id="al-d">▶</button><button class="btn pri" id="al-pose">C’est posé</button><button class="btn" id="al-new">Autre opération</button></div>
+      <div class="saisie" id="al-saisie" style="visibility:hidden">Résultat : <input id="al-in" inputmode="decimal" autocomplete="off"><button class="btn pri" id="al-ok">Vérifier</button></div>
+      <div class="retour" id="al-ret"></div>
+      <p class="score" id="al-score"></p>
+    </div>
+    <div class="col">
+      <div class="fig" style="height:580px"><svg id="fig-al" viewBox="0 0 620 580"></svg></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ MULTIPLIER PAR 0,1 ============ -->
+<section class="slide" id="s-x01" data-titre="Multiplier par 0,1 ; 0,01 ; 0,001">
+  <header><span class="chip">II · Multiplication</span><h2>Multiplier par 0,1 ; 0,01 ; 0,001</h2></header>
+  <div class="cols">
+    <div class="col" style="gap:8px">
+      <div class="box prop" style="font-size:18px"><span class="onglet">Propriété</span>
+        <p>Dans un produit, on peut changer l’ordre des facteurs : <i>a</i> × <i>b</i> = <i>b</i> × <i>a</i>.</p></div>
+      <div class="box prop" style="font-size:18px"><span class="onglet">Règle</span>
+        <p>Multiplier par 0,1, c’est diviser par 10 (prendre le dixième). Multiplier par 0,01, c’est diviser par 100 ; multiplier par 0,001, c’est diviser par 1 000.</p>
+        <p data-step="1" style="font-size:17px">À connaître :</p>
+        <p data-step="1" class="connaitre" style="font-size:17px;gap:4px 18px"><span>10 × 0,1 = 1</span><span>100 × 0,01 = 1</span><span>1 000 × 0,001 = 1</span><span>0,1 × 0,1 = 0,01</span><span>0,1 × 0,01 = 0,001</span></p></div>
+      <div class="box att" data-step="2" style="font-size:18px"><span class="onglet">Attention</span>
+        <p>Multiplier par un nombre plus petit que 1 donne un résultat plus petit : 8 × 0,1 = 0,8 et 8 × 0,5 = 4.</p></div>
+      <div class="box ex" data-step="3" style="font-size:19px"><span class="onglet">Exemples — à compléter</span>
+        <p>45 × 0,1 = <input class="trou" data-rep="4,5" data-rev="4"> &nbsp; 3,2 × 0,01 = <input class="trou" data-rep="0,032" data-rev="4"> &nbsp; 0,001 × 527 = <input class="trou" data-rep="0,527" data-rev="4"></p></div>
+    </div>
+    <div class="col">
+      <div class="fig" style="height:470px"><svg id="fig-x01" viewBox="0 0 640 470"></svg></div>
+      <div class="rangee" id="x01-btns">
+        <button class="btn" data-k="1">× 10</button><button class="btn" data-k="-1">× 0,1</button><button class="btn" data-k="-2">× 0,01</button><button class="btn" data-k="-3">× 0,001</button><button class="btn" id="x01-new">Autre nombre</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ PRODUIT DE DEUX DÉCIMAUX ============ -->
+<section class="slide" id="s-carre" data-titre="Produit de deux nombres décimaux">
+  <header><span class="chip">II · Multiplication</span><h2>Pourquoi 0,4 × 0,3 = 0,12 ?</h2></header>
+  <div class="cols">
+    <div class="col">
+      <p class="texte">Le grand carré a des côtés de 1 unité. Le rectangle coloré mesure 0,4 sur 0,3 : son aire est 0,4 × 0,3.</p>
+      <div class="box ex"><span class="onglet">Exemple — à compléter</span>
+        <p style="line-height:2">0,4 × 0,3 = 0,1 × 4 × 0,1 × 3<br>
+        = (0,1 × 0,1) × (4 × 3)<br>
+        = <input class="trou" data-rep="0,01" data-rev="1"> × <input class="trou" data-rep="12" data-rev="1"><br>
+        = <input class="trou" data-rep="0,12" data-rev="1"></p></div>
+      <div class="concl" data-step="2">Un petit carré = 0,1 × 0,1 = 0,01 (un centième). Le rectangle en contient 4 × 3 = 12 : 12 centièmes = 0,12.</div>
+      <div class="ctrl" data-step="2">Longueur <input type="range" id="car-a" min="1" max="10" value="4"> Largeur <input type="range" id="car-b" min="1" max="10" value="3"></div>
+    </div>
+    <div class="col">
+      <div class="fig" style="height:580px"><svg id="fig-carre" viewBox="0 0 620 580"></svg></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ MULTIPLIER DEUX DÉCIMAUX : MÉTHODE ============ -->
+<section class="slide" id="s-mult" data-titre="Multiplier deux nombres décimaux">
+  <header><span class="chip">II · Multiplication</span><h2>Multiplier deux nombres décimaux</h2></header>
+  <div class="cols">
+    <div class="col">
+      <div class="box meth" style="font-size:19px"><span class="onglet">Méthode — Multiplier deux nombres décimaux</span>
+        <ol>
+          <li>J’estime un ordre de grandeur du résultat.</li>
+          <li data-step="2">Je calcule le produit sans tenir compte des virgules.</li>
+          <li data-step="5">Je compte le nombre total de chiffres après la virgule dans les deux facteurs et j’en mets autant dans le résultat (en ajoutant des zéros devant si besoin).</li>
+          <li data-step="6">Je compare mon résultat à l’ordre de grandeur.</li>
+        </ol></div>
+      <div class="box att" data-step="2" style="font-size:19px"><span class="onglet">Attention</span>
+        <p>Pour poser une multiplication, on aligne les chiffres à droite : on n’aligne pas les virgules.</p></div>
+      <p class="texte" data-step="1">Poser 3,7 × 2,9. Ordre de grandeur : <input class="trou" data-rep="4" data-rev="1"> × <input class="trou" data-rep="3" data-rev="1"> = <input class="trou" data-rep="12" data-rev="1"></p>
+    </div>
+    <div class="col">
+      <div class="fig" style="height:580px"><svg id="fig-mult" viewBox="0 0 620 580"></svg></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ MULTIPLIER : EXEMPLES ============ -->
+<section class="slide" id="s-multex" data-titre="Exemples : placer la virgule">
+  <header><span class="chip">II · Multiplication</span><h2>Exemples — à compléter</h2></header>
+  <div class="box ex"><span class="onglet">Placer la virgule sans poser</span>
+    <p style="margin-bottom:6px">On sait que <b>52 × 13 = 676</b>. Sans poser :</p>
+    <div class="grille-ex c3">
+      <span>5,2 × 1,3 = <input class="trou" data-rep="6,76" data-rev="1"></span>
+      <span>0,52 × 13 = <input class="trou" data-rep="6,76" data-rev="2"></span>
+      <span>5,2 × 0,13 = <input class="trou" data-rep="0,676" data-rev="3"></span>
+    </div></div>
+  <div class="box ex" style="margin-top:40px"><span class="onglet">Des zéros à ne pas oublier ou à supprimer</span>
+    <div class="grille-ex c3" style="margin-top:6px">
+      <span>0,2 × 0,3 = <input class="trou" data-rep="0,06" data-rev="4"></span>
+      <span>2,5 × 0,4 = <input class="trou" data-rep="1" data-rev="5"></span>
+    </div></div>
+  <div class="cols egal" style="height:auto;margin-top:20px;gap:10px 30px">
+    <p class="texte" data-step="1">5,2 × 1,3 : 1 + 1 = 2 chiffres après la virgule → 6,76.</p>
+    <p class="texte" data-step="2">0,52 × 13 : 2 + 0 = 2 chiffres après la virgule → 6,76.</p>
+    <p class="texte" data-step="3">5,2 × 0,13 : 1 + 2 = 3 chiffres après la virgule → 0,676.</p>
+    <p class="texte" data-step="4">0,2 × 0,3 : 2 × 3 = 6 et il faut 2 chiffres après la virgule : on ajoute un zéro devant → 0,06 (et pas 0,6).</p>
+    <p class="texte" data-step="5">2,5 × 0,4 : 25 × 4 = 100 et 2 chiffres après la virgule → 1,00 = 1 : on supprime les zéros inutiles.</p>
+  </div>
+</section>
+
+<!-- ============ À TOI : MULTIPLIER ============ -->
+<section class="slide" id="s-multjeu" data-titre="À toi : multiplie">
+  <header><span class="chip jaune">À toi</span><h2>Où va la virgule ?</h2></header>
+  <div class="cols egal jeu">
+    <div class="col">
+      <div class="question" id="mu-aide"></div>
+      <div class="question grand" id="mu-q"></div>
+      <div class="saisie">Résultat : <input id="mu-in" inputmode="decimal" autocomplete="off"><button class="btn pri" id="mu-ok">Vérifier</button><button class="btn" id="mu-new">Autre calcul</button></div>
+      <div class="retour" id="mu-ret"></div>
+      <p class="score" id="mu-score"></p>
+    </div>
+    <div class="col">
+      <div class="box meth" style="margin-top:22px"><span class="onglet">Rappel</span>
+        <p>1. Le produit sans les virgules est donné.</p>
+        <p>2. Je compte les chiffres après la virgule dans <b>les deux</b> facteurs.</p>
+        <p>3. J’en mets autant dans le résultat, avec des zéros devant si besoin.</p>
+        <p>4. Je compare à l’ordre de grandeur.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ DIVISION : DÉFINITION ET MÉTHODE ============ -->
+<section class="slide" id="s-div" data-titre="La division décimale">
+  <header><span class="chip">III · Division décimale</span><h2>La division décimale</h2></header>
+  <div class="cols egal">
+    <div class="col">
+      <div class="box def"><span class="onglet">Définition</span>
+        <p>Une division permet de calculer la valeur d’une part (partager équitablement) ou le nombre de parts (chercher combien de fois le diviseur est contenu dans le dividende).</p></div>
+      <div class="box meth" data-step="1"><span class="onglet">Méthode — Poser une division décimale</span>
+        <ol>
+          <li>J’estime un ordre de grandeur du quotient.</li>
+          <li>À chaque chiffre abaissé, j’écris un chiffre au quotient, même si c’est 0.</li>
+          <li>Quand j’abaisse le chiffre des dixièmes, j’écris la virgule au quotient.</li>
+          <li>Si le reste n’est pas nul, j’ajoute des zéros au dividende (3 = 3,0 = 3,00…) et je continue.</li>
+        </ol></div>
+    </div>
+    <div class="col">
+      <div class="fig" style="height:580px"><svg id="fig-div" viewBox="0 0 620 580"></svg></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ DIVISION : EXEMPLES ANIMÉS ============ -->
+<section class="slide" id="s-divex" data-titre="Exemples : poser une division">
+  <header><span class="chip">III · Division décimale</span><h2>Exemples — à compléter</h2></header>
+  <div class="cols">
+    <div class="col">
+      <div class="rangee pot-btns" id="pot-btns"><button class="btn sel" data-d="40,8|4">40,8 ÷ 4</button><button class="btn" data-d="3|4">3 ÷ 4</button><button class="btn" data-d="10|3">10 ÷ 3</button></div>
+      <div class="rangee"><button class="btn pri" id="pot-suiv">Étape suivante ▶</button><button class="btn" id="pot-tout">Tout afficher</button><button class="btn" id="pot-zero">Recommencer</button></div>
+      <div class="retour" id="pot-ret" style="min-height:120px"></div>
+      <div class="box ex" style="font-size:20px"><span class="onglet">Les quotients</span>
+        <p>40,8 ÷ 4 = <input class="trou" data-rep="10,2" data-rev="1"> &nbsp; 3 ÷ 4 = <input class="trou" data-rep="0,75" data-rev="1"></p>
+        <p>10 ÷ 3 = 3,333… ≈ <input class="trou" data-rep="3,33" data-rev="1"> au centième</p></div>
+    </div>
+    <div class="col">
+      <div class="fig" style="height:580px"><svg id="fig-pot" viewBox="0 0 640 580"></svg></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ DIVISION : PROPRIÉTÉ ============ -->
+<section class="slide" id="s-divprop" data-titre="Quotient décimal ou non ?">
+  <header><span class="chip">III · Division décimale</span><h2>Une division qui ne s’arrête jamais</h2></header>
+  <div class="box prop"><span class="onglet">Propriété</span>
+    <p>1. Si la division de <i>a</i> par <i>b</i> s’arrête (reste nul), alors le quotient <span class="frac"><span><i>a</i></span><span><i>b</i></span></span> est un nombre décimal. Si elle ne s’arrête jamais, <span class="frac"><span><i>a</i></span><span><i>b</i></span></span> n’est pas un nombre décimal : on en donne une valeur arrondie. Par exemple, <span class="frac"><span>10</span><span>3</span></span> ≈ 3,33 au centième.</p>
+    <p data-step="1">2. (<i>a</i> ÷ <i>b</i>) × <i>b</i> = <i>a</i> : on vérifie une division avec une multiplication.</p></div>
+  <div class="cols egal" style="height:auto;margin-top:26px">
+    <div class="box ex" data-step="2"><span class="onglet">À compléter</span>
+      <p>Vérification de 40,8 ÷ 4 = 10,2 : <input class="trou" data-rep="10,2" data-rev="3"> × 4 = <input class="trou" data-rep="40,8" data-rev="3"></p>
+      <p>7 ÷ 4 = <input class="trou" data-rep="1,75" data-rev="4"> : la division s’arrête, <span class="frac"><span>7</span><span>4</span></span> est un nombre décimal.</p></div>
+    <div class="box att" data-step="5"><span class="onglet">Attention</span>
+      <p>3,33 × 3 = 9,99 et pas 10 : 3,33 n’est qu’une valeur <b>arrondie</b> de <span class="frac"><span>10</span><span>3</span></span>. On écrit « ≈ » et non « = ».</p></div>
+  </div>
+</section>
+
+<!-- ============ À TOI : DIVISER ============ -->
+<section class="slide" id="s-divjeu" data-titre="À toi : divise">
+  <header><span class="chip jaune">À toi</span><h2>Pose la division sur ton cahier</h2></header>
+  <div class="cols egal jeu">
+    <div class="col">
+      <div class="question grand" id="dv-q"></div>
+      <div class="saisie">Quotient : <input id="dv-in" inputmode="decimal" autocomplete="off"><button class="btn pri" id="dv-ok">Vérifier</button><button class="btn" id="dv-new">Autre division</button></div>
+      <div class="retour" id="dv-ret"></div>
+      <p class="score" id="dv-score"></p>
+    </div>
+    <div class="col">
+      <div class="fig" style="height:560px"><svg id="fig-dv" viewBox="0 0 620 560"></svg></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CONTRÔLER ============ -->
+<section class="slide" id="s-controle" data-titre="Contrôler un résultat">
+  <header><span class="chip">IV · Contrôler un résultat</span><h2>Contrôler avec un ordre de grandeur</h2></header>
+  <div class="box meth"><span class="onglet">Méthode — Contrôler avec un ordre de grandeur</span>
+    <ol>
+      <li>Avant de calculer, j’arrondis chaque nombre à une valeur simple et je calcule mentalement un ordre de grandeur.</li>
+      <li>Après le calcul, je compare mon résultat à cet ordre de grandeur.</li>
+      <li>Je vérifie aussi que le résultat a du sens dans la situation (unités, valeur possible).</li>
+    </ol></div>
+  <div class="box ex" data-step="1" style="margin-top:36px"><span class="onglet">Exemples — à compléter</span>
+    <p>Kenza affirme que 4,8 × 21,3 = 1 022,4. Ordre de grandeur : <input class="trou" data-rep="5" data-rev="2"> × <input class="trou" data-rep="20" data-rev="2"> = <input class="trou" data-rep="100" data-rev="2">.
+      Son résultat est <input class="trou" data-rep="faux" data-rev="3"> ; le bon résultat est <input class="trou" data-rep="102,24" data-rev="3">.</p>
+    <p>On sait que 236 × 18 = 4 248. Ordre de grandeur de 23,6 × 1,8 : <input class="trou" data-rep="24" data-rev="4"> × <input class="trou" data-rep="2" data-rev="4"> = <input class="trou" data-rep="48" data-rev="4">, donc 23,6 × 1,8 = <input class="trou" data-rep="42,48" data-rev="4">.</p></div>
+  <div class="concl" data-step="3" style="margin-top:16px">Kenza a fait le bon calcul sans virgule (48 × 213 = 10 224), mais 1 022,4 est 10 fois trop grand : il faut 1 + 1 = 2 chiffres après la virgule.</div>
+</section>
+
+<!-- ============ À TOI : ORDRE DE GRANDEUR ============ -->
+<section class="slide" id="s-ogjeu" data-titre="À toi : le bon résultat sans poser">
+  <header><span class="chip jaune">À toi</span><h2>Le bon résultat, sans poser l’opération</h2></header>
+  <div class="cols egal jeu">
+    <div class="col">
+      <p class="texte">Un seul de ces quatre résultats est juste. Trouve-le grâce à un ordre de grandeur.</p>
+      <div class="question grand" id="og-q"></div>
+      <div class="choix c2" id="og-choix"></div>
+      <div class="rangee"><button class="btn" id="og-new">Autre calcul</button></div>
+      <p class="score" id="og-score"></p>
+    </div>
+    <div class="col">
+      <div class="retour" id="og-ret" style="min-height:200px;margin-top:22px"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ RÉSOUDRE UN PROBLÈME ============ -->
+<section class="slide" id="s-prob" data-titre="Résoudre un problème">
+  <header><span class="chip">V · Résoudre un problème</span><h2>Choisir l’opération avec un schéma en barres</h2></header>
+  <div class="box meth" style="font-size:18px"><span class="onglet">Méthode — Résoudre un problème</span>
+    <ol>
+      <li>Je lis l’énoncé et je repère la question.</li>
+      <li>Je représente la situation par un schéma en barres.</li>
+      <li>Je choisis l’opération grâce au schéma, je calcule et je contrôle le résultat.</li>
+      <li>Je réponds par une phrase, avec l’unité.</li>
+    </ol></div>
+  <div class="schemas" style="margin-top:20px">
+    <div class="carte" data-step="1"><h3>Une partie et le tout</h3><svg id="sch-1" viewBox="0 0 360 120"></svg>
+      <p>Je cherche le tout : <b>addition</b>.<br>Je cherche une partie : <b>soustraction</b>.</p></div>
+    <div class="carte" data-step="2"><h3>Une comparaison</h3><svg id="sch-2" viewBox="0 0 360 120"></svg>
+      <p>Je cherche l’écart ou la petite quantité : <b>soustraction</b>.<br>Je cherche la grande quantité : <b>addition</b>.</p></div>
+    <div class="carte" data-step="3"><h3>Des parts égales</h3><svg id="sch-3" viewBox="0 0 360 120"></svg>
+      <p>Je cherche le tout : <b>multiplication</b>.<br>Je cherche une part ou le nombre de parts : <b>division</b>.</p></div>
+  </div>
+</section>
+
+<!-- ============ PROBLÈME : EXEMPLE ============ -->
+<section class="slide" id="s-probex" data-titre="Exemple : le jus d’orange">
+  <header><span class="chip">V · Résoudre un problème</span><h2>Exemple — à compléter</h2></header>
+  <div class="question">On verse équitablement 1,5 L de jus d’orange dans 8 verres. Combien de centilitres contient chaque verre ?</div>
+  <div class="cols egal" style="height:auto;margin-top:16px">
+    <div class="fig" style="height:300px"><svg id="fig-jus" viewBox="0 0 600 300"></svg></div>
+    <div class="col">
+      <p class="texte" data-step="1">1,5 L = <input class="trou" data-rep="150" data-rev="2"> cL.</p>
+      <p class="texte" data-step="2">On cherche une part : 150 ÷ 8 = <input class="trou" data-rep="18,75" data-rev="3">.</p>
+      <p class="texte" data-step="3">Ordre de grandeur : 160 ÷ 8 = <input class="trou" data-rep="20" data-rev="4">.</p>
+      <div class="concl" data-step="4">Chaque verre contient 18,75 cL.</div>
+      <p class="note" data-step="4">On répond par une phrase, avec l’unité. 18,75 est proche de 20 : le résultat est plausible.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ À TOI : SCHÉMA EN BARRES ============ -->
+<section class="slide" id="s-barres" data-titre="À toi : quel schéma, quelle opération ?">
+  <header><span class="chip jaune">À toi</span><h2>Quel schéma ? Quelle opération ?</h2></header>
+  <div class="jeu" style="display:flex;flex-direction:column;gap:12px">
+    <div class="question" id="ba-q"></div>
+    <div class="etape-pb">1. Choisis le schéma</div>
+    <div class="schemas jeu" id="ba-sch">
+      <div class="carte" data-t="pt"><h3>Une partie et le tout</h3><svg viewBox="0 0 360 120"></svg></div>
+      <div class="carte" data-t="cmp"><h3>Une comparaison</h3><svg viewBox="0 0 360 120"></svg></div>
+      <div class="carte" data-t="eg"><h3>Des parts égales</h3><svg viewBox="0 0 360 120"></svg></div>
+    </div>
+    <div class="cols egal" style="height:auto">
+      <div class="col">
+        <div class="etape-pb" id="ba-l2" style="visibility:hidden">2. Choisis l’opération, puis calcule</div>
+        <div class="choix" id="ba-op" style="visibility:hidden"><button class="btn" data-o="+">+</button><button class="btn" data-o="−">−</button><button class="btn" data-o="×">×</button><button class="btn" data-o="÷">÷</button></div>
+        <div class="saisie" id="ba-saisie" style="visibility:hidden"><span id="ba-calc"></span> = <input id="ba-in" inputmode="decimal" autocomplete="off"><span id="ba-u"></span><button class="btn pri" id="ba-ok">Vérifier</button></div>
+      </div>
+      <div class="col">
+        <div class="retour" id="ba-ret" style="min-height:110px"></div>
+        <div class="rangee"><button class="btn" id="ba-new">Autre problème</button><span class="score" id="ba-score"></span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ VALEUR MANQUANTE ============ -->
+<section class="slide" id="s-manq" data-titre="Trouver une valeur manquante">
+  <header><span class="chip">VI · Trouver une valeur manquante</span><h2>Trouver une valeur manquante</h2></header>
+  <div class="cols">
+    <div class="col">
+      <div class="box prop" style="font-size:19px"><span class="onglet">Règle</span>
+        <p>Pour trouver un nombre manquant, je représente l’égalité par un schéma en barres, puis je choisis l’opération comme dans un problème. Je vérifie en remplaçant les pointillés par le nombre trouvé.</p></div>
+      <div class="fig" style="height:330px" data-step="1"><svg id="fig-manq" viewBox="0 0 540 330"></svg></div>
+    </div>
+    <div class="col">
+      <div class="box ex" style="font-size:20px"><span class="onglet">Exemples — à compléter</span>
+        <p style="line-height:2.05">
+        4,5 + <input class="trou" data-rep="7,5" data-rev="2"> = 12 car 12 − 4,5 = 7,5<br>
+        <input class="trou" data-rep="11,1" data-rev="3"> − 2,7 = 8,4 car 8,4 + 2,7 = 11,1<br>
+        15 − <input class="trou" data-rep="6,6" data-rev="4"> = 8,4 car 15 − 8,4 = 6,6<br>
+        6 × <input class="trou" data-rep="2,3" data-rev="5"> = 13,8 car 13,8 ÷ 6 = 2,3<br>
+        12,6 ÷ <input class="trou" data-rep="4,2" data-rev="6"> = 3 car 12,6 ÷ 3 = 4,2<br>
+        3 × <input class="trou" data-rep="10/3" data-rev="7"> = 10 car c’est le quotient de 10 par 3</p></div>
+      <p class="note" data-step="7">10 ÷ 3 ne s’arrête jamais : la valeur exacte s’écrit avec la fraction <span class="frac"><span>10</span><span>3</span></span>.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ À TOI : VALEUR MANQUANTE ============ -->
+<section class="slide" id="s-manqjeu" data-titre="À toi : le nombre manquant">
+  <header><span class="chip jaune">À toi</span><h2>Trouve le nombre manquant</h2></header>
+  <div class="cols egal jeu">
+    <div class="col">
+      <div class="question grand" id="mq-q"></div>
+      <div class="saisie">Nombre manquant : <input id="mq-in" inputmode="decimal" autocomplete="off"><button class="btn pri" id="mq-ok">Vérifier</button></div>
+      <div class="rangee"><button class="btn" id="mq-sch">Montrer le schéma</button><button class="btn" id="mq-new">Autre égalité</button></div>
+      <div class="retour" id="mq-ret"></div>
+      <p class="score" id="mq-score"></p>
+    </div>
+    <div class="col">
+      <div class="fig" style="height:400px"><svg id="fig-mq" viewBox="0 0 600 400"></svg></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ BILAN ============ -->
+<section class="slide" id="s-bilan" data-titre="Ce qu’il faut retenir">
+  <header><span class="chip vert">Bilan</span><h2>Ce qu’il faut retenir</h2></header>
+  <div class="cartes">
+    <div class="carte" data-step="1"><h3>+ et −</h3>On aligne les <b>virgules</b> et on complète avec des zéros.<div class="calc">12 − 4,35 = 12,00 − 4,35 = 7,65</div></div>
+    <div class="carte" data-step="2" style="border-top-color:var(--violet)"><h3>× 0,1</h3>Multiplier par 0,1, c’est diviser par 10.<div class="calc">45 × 0,1 = 4,5</div></div>
+    <div class="carte" data-step="3" style="border-top-color:var(--orange)"><h3>×</h3>On aligne <b>à droite</b>, puis on compte les chiffres après la virgule des deux facteurs.<div class="calc">0,2 × 0,3 = 0,06</div></div>
+    <div class="carte" data-step="4" style="border-top-color:var(--rouge)"><h3>÷</h3>Un chiffre au quotient à chaque chiffre abaissé, <b>même 0</b>.<div class="calc">40,8 ÷ 4 = 10,2</div></div>
+    <div class="carte" data-step="5" style="border-top-color:var(--vert)"><h3>Problème</h3>Un <b>schéma en barres</b> pour choisir l’opération, une phrase avec l’unité.<div class="calc">tout ÷ parts = une part</div></div>
+  </div>
+  <div class="box prop" data-step="6" style="margin-top:30px"><span class="onglet">Le réflexe du chapitre</span>
+    <p class="fil">Avant de calculer, <b>un ordre de grandeur</b> ; après, <b>je compare</b>. C’est ce qui montre tout de suite que 4,8 × 21,3 = 1 022,4 est faux : 5 × 20 = 100.</p></div>
+  <div class="liens">
+    <a class="btn pri" href="../../../exerciseurs/operations-6e/">S’entraîner avec l’exerciseur →</a>
+    <a class="btn" href="../../../pdf/6e/ch8-cours.pdf" target="_blank" rel="noopener">Le cours à imprimer (PDF)</a>
+  </div>
+</section>
+
+<canvas id="pen" width="1280" height="720"></canvas>
+<div id="bar">
+  <a class="tb" href="../../../niveau.html?n=6e" title="Revenir à la page Sixième">← Sixième</a>
+  <button class="tb" id="b-som" title="Sommaire (S)">☰</button>
+  <button class="tb" id="b-prev" title="Précédent (←)" aria-label="Précédent">◀</button>
+  <button class="tb" id="b-next" title="Suivant (→ ou espace)" aria-label="Suivant">▶</button>
+  <div id="dots"></div>
+  <span id="count"></span>
+  <button class="tb" id="b-pen" title="Stylo (P)" aria-label="Stylo">✎</button>
+  <button class="tb" id="b-clear" title="Effacer le dessin (X)" aria-label="Effacer le dessin">⌫</button>
+  <button class="tb" id="b-fs" title="Plein écran (F)" aria-label="Plein écran">⛶</button>
+  <button class="tb" id="b-help" title="Aide (H)" aria-label="Aide">?</button>
+</div>
+<div class="panneau" id="sommaire"><b>Sommaire</b><ol></ol></div>
+<div class="panneau" id="aide">
+  <kbd>→</kbd> ou <kbd>Espace</kbd> : étape suivante · <kbd>←</kbd> : étape précédente<br>
+  Tu peux aussi cliquer sur la diapo pour avancer.<br>
+  Cases en pointillés : tape ta réponse puis <kbd>Entrée</kbd> pour vérifier.<br>
+  <kbd>P</kbd> stylo · <kbd>X</kbd> effacer le dessin · <kbd>S</kbd> sommaire<br>
+  <kbd>F</kbd> plein écran · <kbd>B</kbd> écran noir
+</div>
+</div></div>
+<div id="black"></div>
+
+<script src="../../moteur-cours.js?v=2026-11-26e"></script>
+<script src="operations.js?v=2026-12-04d"></script>
+</body>
+</html>
