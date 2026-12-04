@@ -243,7 +243,8 @@ const NIVEAUX = {
       {
         titre: "Chapitre 12 — Repérage dans le temps",
         ressources: [
-          { type: "cours",     titre: "Cours — Repérage dans le temps",                        fichier: "pdf/6e/ch12-cours.pdf" },
+          { type: "cours",     titre: "Cours interactif — Repérage dans le temps",           lien: "cours/6e/temps/" },
+          { type: "cours",     titre: "Cours — Repérage dans le temps",                        fichier: "pdf/6e/ch12-cours.pdf", detail: "Le même cours en PDF, à imprimer" },
           { type: "exercices", titre: "Feuille d'exercices n°1 : Lire l'heure, unités de durée", fichier: "pdf/6e/ch12-exercices-1.pdf" },
           { type: "exercices", titre: "Feuille d'exercices n°2 : Convertir des durées",        fichier: "pdf/6e/ch12-exercices-2.pdf" },
           { type: "exercices", titre: "Feuille d'exercices n°3 : Écriture décimale d'une durée", fichier: "pdf/6e/ch12-exercices-3.pdf" },
