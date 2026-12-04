@@ -229,7 +229,8 @@ const NIVEAUX = {
       {
         titre: "Chapitre 11 — Probabilités",
         ressources: [
-          { type: "cours",     titre: "Cours — Probabilités",                                  fichier: "pdf/6e/ch11-cours.pdf" },
+          { type: "cours",     titre: "Cours interactif — Probabilités",                       lien: "cours/6e/probabilites/" },
+          { type: "cours",     titre: "Cours — Probabilités",                                  fichier: "pdf/6e/ch11-cours.pdf", detail: "Le même cours en PDF, à imprimer" },
           { type: "exercices", titre: "Feuille d'exercices n°1 : Expériences aléatoires et évènements", fichier: "pdf/6e/ch11-exercices-1.pdf" },
           { type: "exercices", titre: "Feuille d'exercices n°2 : L'échelle des probabilités",  fichier: "pdf/6e/ch11-exercices-2.pdf" },
           { type: "exercices", titre: "Feuille d'exercices n°3 : Calculer une probabilité",    fichier: "pdf/6e/ch11-exercices-3.pdf" },

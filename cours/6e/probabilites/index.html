@@ -1,0 +1,311 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Probabilités — Cours interactif</title>
+<link rel="icon" type="image/svg+xml" href="../../../favicon.svg">
+<link rel="stylesheet" href="../../cours.css?v=2026-11-26e">
+<style>
+  .retour { font-size: 18px; line-height: 1.4; min-height: 64px; background: #fff; border-radius: 12px; padding: 10px 14px; border: 2px dashed #c9d3df; }
+  .retour.ok { border: 2px solid var(--vert); background: var(--vert-clair); }
+  .retour.ko { border: 2px solid var(--rouge); background: var(--rouge-clair); }
+  .retour .btn { font-size: 15px; padding: 5px 10px; margin-top: 6px; }
+  .rangee { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
+  .rangee .btn { font-size: 16px; padding: 9px 13px; }
+  .question { font-size: 22px; line-height: 1.45; background: #fff; border-radius: 12px; padding: 12px 16px; border-left: 6px solid var(--jaune); }
+  .saisie { display: flex; align-items: center; gap: 10px; font-size: 22px; font-weight: 700; flex-wrap: wrap; }
+  .saisie input { font: 700 24px "Fira Sans", sans-serif; width: 130px; text-align: center; padding: 6px; border: 2px solid #9fb3cc; border-radius: 9px; }
+  .choix { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+  .choix.c5 { grid-template-columns: repeat(5, 1fr); }
+  .choix .btn { font-size: 18px; padding: 12px 6px; }
+  .choix .btn.bon { background: var(--vert); color: #fff; }
+  .choix .btn.mauvais { background: var(--rouge); color: #fff; }
+  .choix .btn.bon:disabled, .choix .btn.mauvais:disabled { opacity: 1; }
+  .score { font-size: 17px; color: var(--doux); font-weight: 700; }
+  .frac .trou { width: 2.4em; font-size: 18px; padding: 0 2px; }
+  .frac { margin: 0 3px; }
+  .grille-ex { display: grid; grid-template-columns: 1fr 1fr; gap: 10px 30px; font-size: 20px; }
+  .fil { font-size: 19px; line-height: 1.45; }
+  .cartes .carte { font-size: 17px; }
+  .cartes .carte .calc { margin-top: 8px; font-weight: 700; color: var(--bleu-fonce); }
+  .petit { font-size: 18px; }
+  .sim { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+  .sim .btn { font-size: 16px; padding: 8px 12px; }
+  .ctr { font-size: 18px; font-weight: 700; }
+  table.dbl { border-collapse: collapse; font-size: 20px; margin-top: 6px; }
+  table.dbl td, table.dbl th { border: 2px solid #9fb3cc; padding: 6px 10px; text-align: center; min-width: 46px; }
+  table.dbl th { background: var(--bleu-clair); }
+  table.dbl.jeu { font-size: 24px; }
+  table.dbl.jeu td, table.dbl.jeu th { padding: 12px 16px; min-width: 64px; }
+  table.jeu td.c { cursor: pointer; background: #fff; transition: background .15s; }
+  table.jeu td.c:hover { background: var(--jaune-clair); }
+  table.jeu td.c.sel { background: #ffe39a; }
+  table.jeu td.c.bon { background: var(--vert-clair); color: var(--vert); font-weight: 700; }
+  table.jeu td.c.oubli { background: #fff; outline: 3px dashed var(--vert); outline-offset: -4px; }
+  table.jeu td.c.faux { background: var(--rouge-clair); color: var(--rouge); }
+  .faces { display: flex; gap: 12px; flex-wrap: wrap; }
+  .faces .face { width: 76px; height: 76px; border-radius: 14px; border: 3px solid var(--texte); background: #fff; cursor: pointer; padding: 0; }
+  .faces .face svg { width: 100%; height: 100%; display: block; }
+  .faces .face.sel { background: #ffe39a; }
+  .faces .face.bon { background: var(--vert-clair); border-color: var(--vert); }
+  .faces .face.oubli { border-style: dashed; border-color: var(--vert); }
+  .faces .face.faux { background: var(--rouge-clair); border-color: var(--rouge); }
+</style>
+</head>
+<body>
+<div id="tourne">Tourne ton téléphone pour voir le cours en grand.</div>
+<div id="viewport"><div id="stage">
+
+<!-- ============ TITRE ============ -->
+<section class="slide titre" id="s-titre" data-titre="Une question pour commencer">
+  <div class="kicker">Chapitre 11</div>
+  <h1>Probabilités</h1>
+  <p class="sous">Issues · Évènements · Calculer · Deux étapes · Fréquence</p>
+  <div class="question" style="max-width:650px">Inès lance deux pièces. Elle dit : « Il y a 3 résultats possibles : deux piles, deux faces, ou un de chaque. Donc <b>« un pile et un face » a une chance sur trois</b>. »<br><b>A-t-elle raison ?</b></div>
+  <p data-step="1" style="font-size:22px;margin-top:20px;opacity:.9;max-width:640px">Fais-toi un avis : on règle la question dans la partie « Expérience à deux étapes ».</p>
+  <svg id="fig-titre" viewBox="0 0 460 420" style="position:absolute;right:60px;top:170px;width:460px;height:420px" aria-hidden="true"></svg>
+</section>
+
+<!-- ============ I. EXPÉRIENCE, ISSUES, ÉVÈNEMENTS ============ -->
+<section class="slide" id="s-exp" data-titre="Expérience aléatoire et issues">
+  <header><span class="chip">I · Issues et évènements</span><h2>Expérience aléatoire et issues</h2></header>
+  <div class="cols" style="grid-template-columns:680px 1fr">
+    <div class="col">
+      <div class="box def"><span class="onglet">Définition</span>
+        <p>Une expérience est <b>aléatoire</b> lorsqu’on connaît tous les résultats possibles, mais qu’on ne peut pas prévoir à l’avance celui qui va se produire.</p>
+        <p>Chaque résultat possible s’appelle une <b>issue</b>.</p></div>
+      <div class="box ex" data-step="1"><span class="onglet">Exemples — à compléter</span>
+        <p>a. On lance un dé à six faces numérotées de 1 à 6 et on lit le nombre sur la face du dessus.<br>
+          Les issues sont : <input class="trou" data-rep="1 ; 2 ; 3 ; 4 ; 5 ; 6" data-rev="2" style="width:9em" placeholder="… ; …">. Il y a <input class="trou" data-rep="6" data-rev="2"> issues.</p>
+        <p data-step="3" style="margin-top:10px">b. On tire au hasard, sans regarder, une bille dans ce sac (3 rouges et 2 bleues).<br>
+          Les issues sont : <input class="trou" data-rep="rouge ; bleue|bleue ; rouge|rouge ; bleu" data-rev="4" style="width:8em">. Il y a <input class="trou" data-rep="2" data-rev="4"> issues.</p></div>
+      <div class="box ask" data-step="5"><span class="onglet">Erreur fréquente</span>
+        <p>Il y a 5 billes, mais seulement <b>2 issues</b> : on lit la couleur, pas le numéro de la bille.</p></div>
+    </div>
+    <div class="col">
+      <div class="fig" style="height:470px"><svg id="fig-exp" viewBox="0 0 470 470"></svg></div>
+      <div class="sim"><button class="btn pri" id="exp-de">Lancer le dé</button><button class="btn pri" id="exp-sac">Tirer une bille</button></div>
+    </div>
+  </div>
+</section>
+
+<section class="slide" id="s-evt" data-titre="Évènements">
+  <header><span class="chip">I · Issues et évènements</span><h2>Évènements</h2></header>
+  <div class="box def"><span class="onglet">Définition</span>
+    <p>Un <b>évènement</b> est une phrase qui décrit une ou plusieurs issues. Il est <b>réalisé</b> si l’issue obtenue en fait partie.</p>
+    <p>Un évènement qui se réalise toujours est <b>certain</b> ; un évènement qui ne peut pas se réaliser est <b>impossible</b>.</p></div>
+  <div class="box ex" data-step="1"><span class="onglet">Exemples — à compléter</span>
+    <p>On lance le dé à six faces.</p>
+    <div class="grille-ex" style="margin-top:6px">
+      <span>a. « Obtenir un nombre pair » : issues <input class="trou" data-rep="2 ; 4 ; 6" data-rev="2" style="width:5em"></span>
+      <span>b. « Obtenir plus de 4 » : issues <input class="trou" data-rep="5 ; 6" data-rev="2" style="width:4em"></span>
+      <span>c. « Obtenir 7 » est un évènement <input class="trou" data-rep="impossible" data-rev="2" style="width:6.5em">.</span>
+      <span>d. « Obtenir moins de 7 » est un évènement <input class="trou" data-rep="certain" data-rev="2" style="width:5em">.</span>
+    </div></div>
+  <div class="box ask" data-step="3"><span class="onglet">Attention aux mots</span>
+    <p>« Plus de 4 » veut dire <b>strictement</b> plus que 4 : 5 ou 6. Le 4 ne réalise pas l’évènement. Pour inclure 4, on dirait « au moins 4 ».</p></div>
+</section>
+
+<section class="slide" id="s-evtjeu" data-titre="À toi : les issues d’un évènement">
+  <header><span class="chip jaune">À toi</span><h2>Quelles issues réalisent l’évènement ?</h2></header>
+  <div class="question" id="ej-q"></div>
+  <p class="texte" style="margin-top:12px">Clique sur toutes les issues qui réalisent l’évènement, puis vérifie.</p>
+  <div class="faces" id="ej-faces" style="margin-top:12px"></div>
+  <div class="rangee" style="margin-top:14px"><button class="btn pri" id="ej-ok">Vérifier</button><button class="btn" id="ej-aucune">Aucune issue</button><button class="btn" id="ej-autre">Autre évènement</button><span class="score" id="ej-score"></span></div>
+  <div class="retour" id="ej-ret" style="margin-top:12px"></div>
+</section>
+
+<!-- ============ II. PROBABILITÉ ============ -->
+<section class="slide" id="s-proba" data-titre="Probabilité d’un évènement">
+  <header><span class="chip">II · Probabilité</span><h2>Probabilité d’un évènement</h2></header>
+  <div class="box def"><span class="onglet">Définition</span>
+    <p>La <b>probabilité</b> d’un évènement est un nombre compris entre 0 et 1 qui mesure la « chance » qu’il a de se réaliser.</p>
+    <p>La probabilité d’un évènement impossible est 0 ; celle d’un évènement certain est 1.</p>
+    <p>Une probabilité peut s’écrire sous forme de <b>fraction</b>, de <b>nombre décimal</b> ou de <b>pourcentage</b> : « une chance sur quatre » : <span class="frac"><span>1</span><span>4</span></span> = 0,25 = 25 %.</p></div>
+  <div class="box ex" data-step="1"><span class="onglet">Exemples — placer chaque évènement sur l’échelle</span>
+    <div class="cols" style="height:auto;grid-template-columns:520px 1fr;gap:20px">
+      <div class="petit">
+        <p><b>A</b> : obtenir 7 avec un dé à six faces.</p>
+        <p><b>B</b> : obtenir « pile » en lançant une pièce.</p>
+        <p><b>C</b> : obtenir un nombre entre 1 et 6 avec un dé.</p>
+        <p><b>D</b> : obtenir dix fois de suite le 1 avec un dé.</p>
+        <p><b>E</b> : ne pas gagner le gros lot au loto.</p></div>
+      <svg id="fig-echelle" viewBox="0 0 600 170" style="width:100%;height:170px"></svg><span data-step="6"></span>
+    </div></div>
+</section>
+
+<section class="slide" id="s-echjeu" data-titre="À toi : l’échelle des probabilités">
+  <header><span class="chip jaune">À toi</span><h2>Où placer cet évènement ?</h2></header>
+  <div class="question" id="ec-q"></div>
+  <div class="choix c5" id="ec-choix" style="margin-top:16px">
+    <button class="btn" data-v="0">impossible</button><button class="btn" data-v="1">peu probable</button><button class="btn" data-v="2">une chance sur deux</button><button class="btn" data-v="3">très probable</button><button class="btn" data-v="4">certain</button></div>
+  <div class="fig" style="height:180px;margin-top:16px"><svg id="fig-ec" viewBox="0 0 1180 180"></svg></div>
+  <div class="retour" id="ec-ret" style="margin-top:12px"></div>
+  <div class="rangee" style="margin-top:8px"><button class="btn" id="ec-autre">Autre évènement</button><span class="score" id="ec-score"></span></div>
+</section>
+
+<!-- ============ III. CALCULER ============ -->
+<section class="slide" id="s-calc" data-titre="Calculer une probabilité">
+  <header><span class="chip">III · Calculer</span><h2>Calculer une probabilité</h2></header>
+  <div class="box prop"><span class="onglet">Propriété</span>
+    <p>Lorsque toutes les issues ont la même probabilité (on dit qu’elles sont <b>équiprobables</b>), on a :</p>
+    <p style="text-align:center;font-size:22px;font-weight:700;margin-top:4px">probabilité d’un évènement = <span class="frac"><span>nombre d’issues qui réalisent l’évènement</span><span>nombre total d’issues</span></span></p></div>
+  <div class="box meth" data-step="1" style="font-size:18px;padding:9px 16px"><span class="onglet">Méthode — calculer une probabilité</span>
+    <ol><li>Je vérifie que les issues sont équiprobables (dé équilibré, tirage « au hasard », secteurs égaux…).</li>
+      <li>Je compte le nombre total d’issues, puis le nombre d’issues qui réalisent l’évènement.</li>
+      <li>J’écris la fraction, puis si possible un nombre décimal ou un pourcentage.</li></ol></div>
+  <div class="box ex" data-step="2" style="font-size:18px;padding:9px 16px"><span class="onglet">Exemples — à compléter</span>
+    <div class="cols" style="height:auto;grid-template-columns:1fr 170px;gap:16px">
+      <div>
+        <p>a. Un sac contient 3 billes noires et 7 billes blanches. On tire une bille au hasard.<br>Probabilité d’obtenir une bille noire : <span class="frac"><span><input class="trou" data-rep="3" data-rev="3"></span><span><input class="trou" data-rep="10" data-rev="3"></span></span> = <input class="trou" data-rep="0,3" data-rev="3"> = <input class="trou" data-rep="30%|30" data-rev="3"></p>
+        <p style="margin-top:6px">b. On lance un dé équilibré à six faces. Probabilité d’obtenir un nombre pair : <span class="frac"><span><input class="trou" data-rep="3" data-rev="3"></span><span>6</span></span> = <span class="frac"><span>1</span><span><input class="trou" data-rep="2" data-rev="3"></span></span> = <input class="trou" data-rep="0,5" data-rev="3"></p>
+        <p style="margin-top:6px">c. On fait tourner cette roue partagée en 8 secteurs égaux. Probabilité d’obtenir :<br>le rouge : <span class="frac"><span><input class="trou" data-rep="4" data-rev="3"></span><span>8</span></span> = <span class="frac"><span>1</span><span>2</span></span> ; &nbsp; le bleu : <span class="frac"><span><input class="trou" data-rep="3" data-rev="3"></span><span>8</span></span> ; &nbsp; le vert : <span class="frac"><span><input class="trou" data-rep="1" data-rev="3"></span><span>8</span></span></p></div>
+      <svg id="fig-roue" viewBox="0 0 190 190" style="width:170px;height:170px"></svg>
+    </div></div>
+</section>
+
+<section class="slide" id="s-equi" data-titre="Attention : issues équiprobables">
+  <header><span class="chip">III · Calculer</span><h2>Et si les issues ne sont pas équiprobables ?</h2></header>
+  <div class="cols egal">
+    <div class="col">
+      <div class="box att"><span class="onglet">Attention</span>
+        <p>Si les issues ne sont pas équiprobables, on ne peut pas compter les issues. Sur une roue dont les secteurs n’ont pas la même taille, le rouge et le bleu n’ont pas forcément une chance sur deux chacun.</p></div>
+      <p class="texte" style="margin-top:10px">Cette roue a deux issues : rouge et bleu. Fais-la tourner beaucoup de fois et regarde la fréquence du rouge.</p>
+      <div class="sim"><button class="btn pri" data-n="1">Tourner 1 fois</button><button class="btn pri" data-n="10">10 fois</button><button class="btn pri" data-n="100">100 fois</button><button class="btn" id="eq-raz">Remettre à zéro</button></div>
+      <div class="ctr" id="eq-ctr"></div>
+      <div class="concl" data-step="1">Le secteur rouge occupe les trois quarts de la roue : la probabilité du rouge est <span class="frac"><span>3</span><span>4</span></span>, pas <span class="frac"><span>1</span><span>2</span></span>.</div>
+    </div>
+    <div class="col"><div class="fig" style="height:560px"><svg id="fig-eq" viewBox="0 0 560 560"></svg></div></div>
+  </div>
+</section>
+
+<section class="slide" id="s-calcjeu" data-titre="À toi : calculer une probabilité">
+  <header><span class="chip jaune">À toi</span><h2>Calcule la probabilité</h2></header>
+  <div class="cols egal">
+    <div class="col">
+      <div class="question" id="cp-q"></div>
+      <div class="saisie">Probabilité : <input id="cp-in" autocomplete="off" placeholder="ex. 3/10"><button class="btn pri" id="cp-ok">Vérifier</button></div>
+      <p class="note">Écris une fraction avec « / », un nombre décimal ou un pourcentage (30 %).</p>
+      <div class="retour" id="cp-ret"></div>
+      <div class="rangee"><button class="btn" id="cp-autre">Autre question</button><span class="score" id="cp-score"></span></div>
+    </div>
+    <div class="col"><div class="fig" style="height:560px"><svg id="fig-cp" viewBox="0 0 560 560"></svg></div></div>
+  </div>
+</section>
+
+<!-- ============ IV. DEUX ÉTAPES ============ -->
+<section class="slide" id="s-deux" data-titre="Expérience à deux étapes">
+  <header><span class="chip">IV · Deux étapes</span><h2>Expérience à deux étapes</h2></header>
+  <div class="box meth"><span class="onglet">Méthode — lister toutes les issues</span>
+    <p>Pour une expérience à deux étapes, je liste toutes les issues avec un <b>arbre</b> ou un <b>tableau à double entrée</b>, puis je compte.</p></div>
+  <div class="cols" style="height:auto;grid-template-columns:520px 1fr;gap:24px;margin-top:4px">
+    <div class="box ex" data-step="1"><span class="onglet">a. On lance deux pièces équilibrées</span>
+      <svg id="fig-arbre" viewBox="0 0 460 190" style="width:100%;height:190px;display:block"></svg>
+      <p>Il y a <input class="trou" data-rep="4" data-rev="3"> issues.</p>
+      <p>Deux fois pile : <span class="frac"><span><input class="trou" data-rep="1" data-rev="3"></span><span>4</span></span> ; &nbsp; un pile et un face : <span class="frac"><span><input class="trou" data-rep="2" data-rev="3"></span><span>4</span></span> = <span class="frac"><span>1</span><span><input class="trou" data-rep="2" data-rev="3"></span></span></p></div>
+    <div class="box ex" data-step="4"><span class="onglet">b. On lance une pièce, puis un dé à six faces</span>
+      <table class="dbl"><tr><th></th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th><th>6</th></tr>
+        <tr><th>P</th><td>P1</td><td>P2</td><td>P3</td><td>P4</td><td>P5</td><td>P6</td></tr>
+        <tr><th>F</th><td>F1</td><td>F2</td><td>F3</td><td>F4</td><td>F5</td><td>F6</td></tr></table>
+      <p style="margin-top:6px">Il y a <input class="trou" data-rep="12" data-rev="5"> issues. « Pile et 6 » : <span class="frac"><span><input class="trou" data-rep="1" data-rev="5"></span><span>12</span></span>.</p>
+      <p>« Face et un nombre pair » : <span class="frac"><span><input class="trou" data-rep="3" data-rev="5"></span><span>12</span></span> = <span class="frac"><span>1</span><span><input class="trou" data-rep="4" data-rev="5"></span></span>.</p></div>
+  </div>
+  <div class="concl" data-step="6" style="margin-top:14px">Inès avait tort : « un pile et un face » regroupe 2 issues sur 4 (PF et FP), sa probabilité est <span class="frac"><span>1</span><span>2</span></span>, pas <span class="frac"><span>1</span><span>3</span></span>.</div>
+</section>
+
+<section class="slide" id="s-deuxjeu" data-titre="À toi : tableau à double entrée">
+  <header><span class="chip jaune">À toi</span><h2>Liste, colorie, compte</h2></header>
+  <div class="cols" style="grid-template-columns:1fr 470px">
+    <div class="col">
+      <div class="question" id="dj-q"></div>
+      <p class="texte">1. Clique sur les cases qui réalisent l’évènement.</p>
+      <div id="dj-tab" class="jeu"></div>
+      <div class="saisie">2. Probabilité : <input id="dj-in" autocomplete="off" placeholder="ex. 3/12"><button class="btn pri" id="dj-ok">Vérifier</button></div>
+      <div class="rangee"><button class="btn" id="dj-autre">Autre expérience</button><span class="score" id="dj-score"></span></div>
+    </div>
+    <div class="col"><div class="retour" id="dj-ret" style="min-height:200px"></div></div>
+  </div>
+</section>
+
+<!-- ============ V. FRÉQUENCE ============ -->
+<section class="slide" id="s-freq" data-titre="Fréquence et probabilité">
+  <header><span class="chip">V · Fréquence</span><h2>Fréquence et probabilité</h2></header>
+  <div class="cols" style="grid-template-columns:620px 1fr">
+    <div class="col">
+      <div class="box def" style="font-size:17px;padding:8px 14px"><span class="onglet">Définition</span>
+        <p>On répète une expérience aléatoire plusieurs fois. La <b>fréquence</b> d’apparition d’un évènement est :</p>
+        <p style="text-align:center;font-weight:700;margin-top:4px">fréquence = <span class="frac"><span>nombre de fois où l’évènement est réalisé</span><span>nombre total d’essais</span></span></p></div>
+      <div class="box prop" data-step="1" style="font-size:17px;padding:8px 14px"><span class="onglet">Propriété</span>
+        <p>Quand on répète une expérience un grand nombre de fois, la fréquence d’un évènement se rapproche de sa probabilité.</p></div>
+      <div class="box ex" data-step="2" style="font-size:17px;padding:8px 14px"><span class="onglet">Exemples — à compléter</span>
+        <p>On lance une pièce équilibrée. La probabilité d’obtenir pile est <span class="frac"><span>1</span><span>2</span></span> = <input class="trou" data-rep="0,5" data-rev="3">.</p>
+        <p>a. Léo : 20 lancers, 13 fois pile. Fréquence : <span class="frac"><span><input class="trou" data-rep="13" data-rev="3"></span><span><input class="trou" data-rep="20" data-rev="3"></span></span> = <input class="trou" data-rep="0,65" data-rev="3"></p>
+        <p>b. La classe : 1 000 lancers, 492 fois pile. Fréquence : <span class="frac"><span>492</span><span>1 000</span></span> = <input class="trou" data-rep="0,492" data-rev="3"></p>
+        <p>Avec 1 000 lancers, la fréquence est beaucoup plus proche de <input class="trou" data-rep="0,5" data-rev="3">.</p></div>
+    </div>
+    <div class="col">
+      <div class="fig" style="height:320px"><svg id="fig-freq" viewBox="0 0 560 400"></svg></div>
+      <div class="sim"><button class="btn pri" data-n="1">Lancer 1 fois</button><button class="btn pri" data-n="10">10 fois</button><button class="btn pri" data-n="100">100 fois</button><button class="btn pri" data-n="1000">1 000 fois</button><button class="btn" id="fr-raz">Zéro</button></div>
+      <div class="ctr" id="fr-ctr"></div>
+      <div class="box att" data-step="4" style="margin-top:22px;font-size:16px;padding:8px 14px"><span class="onglet">Attention</span>
+        <p>Avec peu d’essais, la fréquence peut être éloignée de la probabilité : ce n’est pas une erreur, c’est le hasard !</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="slide" id="s-freqjeu" data-titre="À toi : fréquence ou probabilité ?">
+  <header><span class="chip jaune">À toi</span><h2>Fréquence ou probabilité ?</h2></header>
+  <div class="question" id="fq-q"></div>
+  <div class="saisie" style="margin-top:16px"><span id="fq-lib"></span><input id="fq-in" autocomplete="off"><button class="btn pri" id="fq-ok">Vérifier</button></div>
+  <p class="note" style="margin-top:8px">Écris un nombre décimal (0,25), une fraction (1/4) ou un pourcentage (25 %).</p>
+  <div class="retour" id="fq-ret" style="margin-top:12px"></div>
+  <div class="rangee" style="margin-top:8px"><button class="btn" id="fq-autre">Autre question</button><span class="score" id="fq-score"></span></div>
+</section>
+
+<!-- ============ BILAN ============ -->
+<section class="slide" id="s-bilan" data-titre="Ce qu’il faut retenir">
+  <header><span class="chip vert">Bilan</span><h2>Ce qu’il faut retenir</h2></header>
+  <div class="cartes">
+    <div class="carte" data-step="1"><h3>Issues</h3>Tous les résultats possibles d’une expérience aléatoire.<div class="calc">dé : 1 ; 2 ; 3 ; 4 ; 5 ; 6</div></div>
+    <div class="carte" data-step="2" style="border-top-color:var(--violet)"><h3>Probabilité</h3>Un nombre entre 0 (impossible) et 1 (certain).<div class="calc"><span class="frac"><span>1</span><span>4</span></span> = 0,25 = 25 %</div></div>
+    <div class="carte" data-step="3" style="border-top-color:var(--orange)"><h3>Calculer</h3>Issues équiprobables : favorables sur total.<div class="calc">nombre pair au dé : <span class="frac"><span>3</span><span>6</span></span> = <span class="frac"><span>1</span><span>2</span></span></div></div>
+    <div class="carte" data-step="4" style="border-top-color:var(--rouge)"><h3>Deux étapes</h3>Un arbre ou un tableau pour lister toutes les issues.<div class="calc">deux pièces : 4 issues</div></div>
+    <div class="carte" data-step="5" style="border-top-color:var(--vert)"><h3>Fréquence</h3>Elle se rapproche de la probabilité quand on fait beaucoup d’essais.<div class="calc"><span class="frac"><span>492</span><span>1 000</span></span> ≈ 0,5</div></div>
+  </div>
+  <div class="box prop" data-step="6" style="margin-top:30px"><span class="onglet">Le réflexe du chapitre</span>
+    <p class="fil">Avant de calculer, je <b>liste toutes les issues</b> et je vérifie qu’elles sont <b>équiprobables</b>. C’est ce qui montrait qu’Inès se trompait : « un de chaque », c’est PF ou FP.</p></div>
+  <div class="liens">
+    <a class="btn pri" href="../../../exerciseurs/probabilites-6e/">S’entraîner avec l’exerciseur →</a>
+    <a class="btn" href="../../../pdf/6e/ch11-cours.pdf" target="_blank" rel="noopener">Le cours à imprimer (PDF)</a>
+  </div>
+</section>
+
+<canvas id="pen" width="1280" height="720"></canvas>
+<div id="bar">
+  <a class="tb" href="../../../niveau.html?n=6e" title="Revenir à la page Sixième">← Sixième</a>
+  <button class="tb" id="b-som" title="Sommaire (S)">☰</button>
+  <button class="tb" id="b-prev" title="Précédent (←)" aria-label="Précédent">◀</button>
+  <button class="tb" id="b-next" title="Suivant (→ ou espace)" aria-label="Suivant">▶</button>
+  <div id="dots"></div>
+  <span id="count"></span>
+  <button class="tb" id="b-pen" title="Stylo (P)" aria-label="Stylo">✎</button>
+  <button class="tb" id="b-clear" title="Effacer le dessin (X)" aria-label="Effacer le dessin">⌫</button>
+  <button class="tb" id="b-fs" title="Plein écran (F)" aria-label="Plein écran">⛶</button>
+  <button class="tb" id="b-help" title="Aide (H)" aria-label="Aide">?</button>
+</div>
+<div class="panneau" id="sommaire"><b>Sommaire</b><ol></ol></div>
+<div class="panneau" id="aide">
+  <kbd>→</kbd> ou <kbd>Espace</kbd> : étape suivante · <kbd>←</kbd> : étape précédente<br>
+  Tu peux aussi cliquer sur la diapo pour avancer.<br>
+  Cases en pointillés : tape ta réponse puis <kbd>Entrée</kbd> pour vérifier.<br>
+  <kbd>P</kbd> stylo · <kbd>X</kbd> effacer le dessin · <kbd>S</kbd> sommaire<br>
+  <kbd>F</kbd> plein écran · <kbd>B</kbd> écran noir
+</div>
+</div></div>
+<div id="black"></div>
+
+<script src="../../moteur-cours.js?v=2026-11-26e"></script>
+<script src="probas.js?v=2026-12-05c"></script>
+</body>
+</html>
