@@ -1,0 +1,430 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fractions quotient — Cours interactif</title>
+<link rel="icon" type="image/svg+xml" href="../../../favicon.svg">
+<link rel="stylesheet" href="../../cours.css?v=2026-11-26e">
+<style>
+  .retour { font-size: 18px; line-height: 1.4; min-height: 64px; background: #fff; border-radius: 12px; padding: 10px 14px; border: 2px dashed #c9d3df; }
+  .retour.ok { border: 2px solid var(--vert); background: var(--vert-clair); }
+  .retour.ko { border: 2px solid var(--rouge); background: var(--rouge-clair); }
+  .retour .btn { font-size: 15px; padding: 5px 10px; margin-top: 6px; }
+  .rangee { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
+  .rangee .btn { font-size: 16px; padding: 9px 13px; }
+  .question { font-size: 22px; line-height: 1.5; background: #fff; border-radius: 12px; padding: 12px 16px; border-left: 6px solid var(--jaune); }
+  .question.grand { font-size: 34px; font-weight: 700; text-align: center; }
+  .saisie { display: flex; align-items: center; gap: 10px; font-size: 24px; font-weight: 700; flex-wrap: wrap; }
+  .saisie input { font: 700 24px "Fira Sans", sans-serif; width: 110px; text-align: center; padding: 6px; border: 2px solid #9fb3cc; border-radius: 9px; }
+  .saisie input.court { width: 70px; }
+  .choix { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+  .choix.c2 { grid-template-columns: repeat(2, 1fr); }
+  .choix .btn { font-size: 20px; padding: 12px 8px; }
+  .choix.signes .btn { font-size: 34px; padding: 6px; }
+  .choix .btn.bon { background: var(--vert); color: #fff; }
+  .choix .btn.mauvais { background: var(--rouge); color: #fff; }
+  .choix .btn.bon:disabled, .choix .btn.mauvais:disabled { opacity: 1; }
+  .score { font-size: 17px; color: var(--doux); font-weight: 700; }
+  .grille-ex { display: grid; grid-template-columns: repeat(3, auto); gap: 14px 46px; font-size: 22px; font-weight: 500; justify-content: start; align-items: center; }
+  .grille-ex.c2 { grid-template-columns: repeat(2, auto); }
+  .grille-ex.c4 { grid-template-columns: repeat(4, auto); gap: 14px 40px; }
+  .grille-ex > span { white-space: nowrap; display: inline-flex; align-items: center; gap: 5px; }
+  .gros { font-size: 26px; }
+  .frac .trou { width: 2.4em; font-size: 18px; padding: 0 2px; }
+  .frac { margin: 0 3px; }
+  .compteurs { display: flex; gap: 10px; align-items: center; font-size: 20px; font-weight: 700; }
+  .compteurs .btn { font-size: 22px; padding: 4px 13px; }
+  .ctrl.serre { padding: 8px 10px; }
+  .ctrl.serre .compteurs { gap: 5px; font-size: 18px; white-space: nowrap; }
+  .ctrl.serre .compteurs .btn { padding: 3px 10px; }
+  .compteurs b { min-width: 26px; text-align: center; font-size: 24px; }
+  .cartes-r { display: flex; gap: 14px; flex-wrap: wrap; }
+  .cartes-r .btn { font-size: 26px; min-width: 96px; padding: 10px 14px; background: #fff; border: 3px solid var(--bord); }
+  .cartes-r .btn.pris { background: var(--vert-clair); border-color: var(--vert); color: var(--vert); }
+  .cartes-r .btn.non { background: var(--rouge-clair); border-color: var(--rouge); }
+  .rang { display: flex; gap: 10px; align-items: center; font-size: 26px; font-weight: 700; min-height: 64px; background: #fff; border-radius: 12px; padding: 6px 14px; flex-wrap: wrap; }
+  .petit-texte { font-size: 18px; line-height: 1.4; }
+  .fil { font-size: 19px; line-height: 1.45; }
+  .cartes .carte { font-size: 17px; }
+  .cartes .carte .calc { margin-top: 8px; font-weight: 700; color: var(--bleu-fonce); }
+</style>
+</head>
+<body>
+<div id="tourne">Tourne ton téléphone pour voir le cours en grand.</div>
+<div id="viewport"><div id="stage">
+
+<!-- ============ TITRE ============ -->
+<section class="slide titre" id="s-titre" data-titre="Une question pour commencer">
+  <div class="kicker">Chapitre 10</div>
+  <h1>Fractions quotient</h1>
+  <p class="sous">Division · Quotient · Nombre mixte · Comparer · Multiplier</p>
+  <div class="question" style="max-width:640px">3 pizzas pour 4 amis, partagées équitablement.<br>
+    Lina : « Chacun a <span class="frac"><span>3</span><span>4</span></span> de pizza. »<br>Tom : « Chacun a 0,75 pizza. »<br>Sam : « Impossible, 3 ne se divise pas par 4. »<br><b>Qui a raison ?</b></div>
+  <p data-step="1" style="font-size:22px;margin-top:20px;opacity:.9;max-width:640px">Garde ta réponse en tête : la définition qui suit va trancher.</p>
+  <svg id="fig-titre" viewBox="0 0 480 440" style="position:absolute;right:50px;top:150px;width:480px;height:440px" aria-hidden="true"></svg>
+</section>
+
+<!-- ============ I. DÉFINITION ============ -->
+<section class="slide" id="s-def" data-titre="La fraction, résultat d’une division">
+  <header><span class="chip">I · Fraction et division</span><h2>La fraction, résultat d’une division</h2></header>
+  <div class="cols" style="grid-template-columns:560px 1fr">
+    <div class="col">
+      <div class="box def"><span class="onglet">Définition</span>
+        <p>a et b sont deux nombres entiers, avec b ≠ 0.</p>
+        <p>La fraction <span class="frac"><span>a</span><span>b</span></span> est égale au résultat exact de la division de a par b :</p>
+        <p style="text-align:center;font-size:26px;font-weight:700"><span class="frac"><span>a</span><span>b</span></span> = a ÷ b</p>
+        <p>a est le <b>numérateur</b> et b est le <b>dénominateur</b>.</p></div>
+      <div class="box ex" data-step="1"><span class="onglet">Exemples — à compléter</span>
+        <div class="grille-ex">
+          <span><span class="frac"><span>12</span><span>4</span></span> = 12 ÷ 4 = <input class="trou" data-rep="3" data-rev="2"></span>
+          <span><span class="frac"><span>9</span><span>1</span></span> = <input class="trou" data-rep="9" data-rev="2"></span>
+          <span>5 ÷ 8 = <span class="frac"><span><input class="trou" data-rep="5" data-rev="2"></span><span><input class="trou" data-rep="8" data-rev="2"></span></span></span>
+          <span><span class="frac"><span>3</span><span>4</span></span> = 3 ÷ 4 = <input class="trou" data-rep="0,75" data-rev="2"></span>
+          <span><span class="frac"><span>40</span><span>8</span></span> = <input class="trou" data-rep="5" data-rev="2"></span>
+          <span>2 ÷ 7 = <span class="frac"><span><input class="trou" data-rep="2" data-rev="2"></span><span><input class="trou" data-rep="7" data-rev="2"></span></span></span>
+        </div></div>
+      <div class="concl" data-step="3">Les pizzas : 3 ÷ 4 = <span class="frac"><span>3</span><span>4</span></span> = 0,75. Lina et Tom ont raison tous les deux ; Sam a tort.</div>
+    </div>
+    <div class="col">
+      <div class="fig" style="height:400px"><svg id="fig-def" viewBox="0 0 640 400"></svg></div>
+      <div class="ctrl" style="justify-content:space-around">
+        <span class="compteurs">a = <button class="btn" id="def-a-">−</button><b id="def-a">3</b><button class="btn" id="def-a+">+</button></span>
+        <span class="compteurs">b = <button class="btn" id="def-b-">−</button><b id="def-b">4</b><button class="btn" id="def-b+">+</button></span>
+      </div>
+      <p class="note">On partage a unités en b parts égales : une part mesure <span class="frac"><span>a</span><span>b</span></span>.</p>
+    </div>
+  </div>
+</section>
+
+<section class="slide" id="s-decim" data-titre="Écriture décimale d’une fraction">
+  <header><span class="chip">I · Fraction et division</span><h2>Écriture décimale d’une fraction</h2></header>
+  <div class="cols" style="grid-template-columns:640px 1fr">
+    <div class="col">
+      <div class="box meth"><span class="onglet">Méthode — trouver l’écriture décimale d’une fraction</span>
+        <ol><li>Je pose la division décimale de a par b.</li>
+          <li>Si la division s’arrête, <span class="frac"><span>a</span><span>b</span></span> est un nombre décimal : j’écris le résultat.</li>
+          <li>Si la division ne s’arrête jamais, <span class="frac"><span>a</span><span>b</span></span> n’est pas un nombre décimal : je donne une valeur arrondie.</li></ol></div>
+      <div class="box ex" data-step="1"><span class="onglet">Exemples — à compléter</span>
+        <p>a. <span class="frac"><span>7</span><span>4</span></span> = <input class="trou" data-rep="1,75" data-rev="2"> : la division s’arrête, donc <span class="frac"><span>7</span><span>4</span></span> est un <input class="trou" data-rep="nombre décimal|décimal|nombre decimal|decimal" data-rev="2" style="width:8em">.</p>
+        <p data-step="3" style="margin-top:10px">b. 2 ÷ 3 = 0,666 6… : la division ne s’arrête jamais, donc <span class="frac"><span>2</span><span>3</span></span> n’est pas un nombre décimal. Sa valeur arrondie au centième est <input class="trou" data-rep="0,67" data-rev="4">.</p></div>
+      <div class="box att" data-step="5"><span class="onglet">Attention</span>
+        <p>Le nombre π n’est pas un nombre décimal, et il ne peut pas s’écrire sous la forme d’une fraction.</p></div>
+    </div>
+    <div class="col">
+      <div class="fig" style="height:520px"><svg id="fig-decim" viewBox="0 0 520 520"></svg></div>
+    </div>
+  </div>
+</section>
+
+<section class="slide" id="s-decjeu" data-titre="À toi : écriture décimale">
+  <header><span class="chip jaune">À toi</span><h2>Décimal ou pas ?</h2></header>
+  <div class="cols egal">
+    <div class="col">
+      <div class="question grand" id="dj-q"></div>
+      <p class="texte">1. La division s’arrête-t-elle ?</p>
+      <div class="choix c2" id="dj-choix"><button class="btn" data-v="1">Elle s’arrête</button><button class="btn" data-v="0">Elle ne s’arrête jamais</button></div>
+      <div class="saisie" id="dj-saisie" style="visibility:hidden"><span id="dj-lib"></span><input id="dj-in" inputmode="decimal" autocomplete="off"><button class="btn pri" id="dj-ok">Vérifier</button></div>
+      <div class="retour" id="dj-ret"></div>
+      <div class="rangee"><button class="btn" id="dj-autre">Autre fraction</button><span class="score" id="dj-score"></span></div>
+    </div>
+    <div class="col"><div class="fig" style="height:560px"><svg id="fig-dj" viewBox="0 0 560 560"></svg></div></div>
+  </div>
+</section>
+
+<!-- ============ II. LE QUOTIENT ============ -->
+<section class="slide" id="s-quot" data-titre="Le quotient">
+  <header><span class="chip">II · Le quotient</span><h2>Le quotient</h2></header>
+  <div class="cols" style="grid-template-columns:560px 1fr">
+    <div class="col">
+      <div class="box def"><span class="onglet">Définition</span>
+        <p>a et b sont deux nombres entiers, avec b ≠ 0.</p>
+        <p>Le <b>quotient</b> de a par b est le nombre qui, multiplié par b, donne a. On l’écrit <span class="frac"><span>a</span><span>b</span></span>.</p>
+        <p style="text-align:center;font-size:25px;font-weight:700;margin-top:8px">b × <span class="frac"><span>a</span><span>b</span></span> = a &nbsp;&nbsp; et &nbsp;&nbsp; <span class="frac"><span>a</span><span>b</span></span> × b = a</p></div>
+      <div class="box ex" data-step="1"><span class="onglet">Exemples — à compléter</span>
+        <div class="grille-ex">
+          <span>5 × <span class="frac"><span>7</span><span>5</span></span> = <input class="trou" data-rep="7" data-rev="2"></span>
+          <span><span class="frac"><span>9</span><span>4</span></span> × 4 = <input class="trou" data-rep="9" data-rev="2"></span>
+          <span><span class="frac"><span>2</span><span>11</span></span> × <input class="trou" data-rep="11" data-rev="2"> = 2</span>
+        </div></div>
+    </div>
+    <div class="col">
+      <div class="fig" style="height:440px"><svg id="fig-quot" viewBox="0 0 640 440"></svg></div>
+      <div class="ctrl" style="justify-content:space-around">
+        <span class="compteurs">a = <button class="btn" id="qu-a-">−</button><b id="qu-a">7</b><button class="btn" id="qu-a+">+</button></span>
+        <span class="compteurs">b = <button class="btn" id="qu-b-">−</button><b id="qu-b">5</b><button class="btn" id="qu-b+">+</button></span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="slide" id="s-trou" data-titre="Compléter une égalité à trou">
+  <header><span class="chip">II · Le quotient</span><h2>Compléter une égalité à trou</h2></header>
+  <div class="cols" style="grid-template-columns:1fr 470px">
+    <div class="col">
+      <div class="box meth"><span class="onglet">Méthode — compléter une égalité à trou</span>
+        <ol><li>Je repère le nombre par lequel on multiplie (b) et le résultat (a).</li>
+          <li>Le nombre manquant est le quotient <span class="frac"><span>a</span><span>b</span></span>.</li>
+          <li>Si c’est possible, je l’écris plus simplement (nombre entier ou nombre décimal).</li></ol></div>
+      <div class="box ex" data-step="1"><span class="onglet">Exemples — à compléter</span>
+        <div class="grille-ex c4">
+          <span>6 × <input class="trou" data-rep="7" data-rev="2"> = 42</span>
+          <span>4 × <input class="trou" data-rep="3/4|0,75" data-rev="2"> = 3</span>
+          <span>3 × <input class="trou" data-rep="7/3" data-rev="2"> = 7</span>
+          <span><input class="trou" data-rep="2/9" data-rev="2"> × 9 = 2</span>
+        </div>
+        <p data-step="3" style="margin-top:12px">Pour 3 × … = 7, la fraction <span class="frac"><span>7</span><span>3</span></span> est la seule façon d’écrire le nombre exact : ce n’est pas un nombre décimal.</p></div>
+      <div class="box att" data-step="4"><span class="onglet">Attention</span>
+        <p>L’égalité 0 × … = 5 est impossible : un produit par 0 est toujours égal à 0. C’est pour cela que le dénominateur d’une fraction n’est jamais égal à 0.</p></div>
+    </div>
+    <div class="col">
+      <div class="box ask" style="margin-top:22px"><span class="onglet">Erreur fréquente</span>
+        <p>Pour 4 × … = 3, on n’écrit pas <span class="frac"><span>4</span><span>3</span></span> : on cherche le nombre qui, <b>multiplié par 4</b>, donne 3. C’est <span class="frac"><span>3</span><span>4</span></span>, le résultat en haut, le multiplicateur en bas.</p></div>
+      <div class="fig" style="height:280px"><svg id="fig-trou" viewBox="0 0 470 280"></svg></div>
+    </div>
+  </div>
+</section>
+
+<section class="slide" id="s-troujeu" data-titre="À toi : égalités à trou">
+  <header><span class="chip jaune">À toi</span><h2>Complète l’égalité</h2></header>
+  <div class="cols egal">
+    <div class="col">
+      <div class="question grand" id="tj-q"></div>
+      <div class="saisie">Nombre manquant : <input id="tj-in" autocomplete="off" placeholder="ex. 7/3"><button class="btn pri" id="tj-ok">Vérifier</button><button class="btn" id="tj-imp">C’est impossible</button></div>
+      <p class="note">Tu peux écrire une fraction avec la barre « / » (par exemple 7/3), un entier ou un nombre décimal.</p>
+      <div class="retour" id="tj-ret"></div>
+      <div class="rangee"><button class="btn" id="tj-autre">Autre égalité</button><span class="score" id="tj-score"></span></div>
+    </div>
+    <div class="col"><div class="fig" style="height:560px"><svg id="fig-tj" viewBox="0 0 560 560"></svg></div></div>
+  </div>
+</section>
+
+<!-- ============ III. DÉCOMPOSER ET ENCADRER ============ -->
+<section class="slide" id="s-mixte" data-titre="Nombre mixte">
+  <header><span class="chip">III · Décomposer et encadrer</span><h2>Nombre mixte</h2></header>
+  <div class="cols" style="grid-template-columns:600px 1fr">
+    <div class="col">
+      <div class="box def"><span class="onglet">Définition</span>
+        <p>Une fraction supérieure à 1 peut s’écrire comme la somme d’un nombre entier et d’une fraction inférieure à 1. On appelle cette écriture un <b>nombre mixte</b>.</p></div>
+      <div class="box meth" data-step="1"><span class="onglet">Méthode — écrire une fraction sous forme de nombre mixte</span>
+        <ol><li>Je pose la division euclidienne du numérateur par le dénominateur : 17 = 3 × 5 + 2.</li>
+          <li>Le quotient donne la partie entière, le reste donne le numérateur : <span class="frac"><span>17</span><span>5</span></span> = 3 + <span class="frac"><span>2</span><span>5</span></span>.</li></ol></div>
+      <div class="box ex" data-step="2"><span class="onglet">Exemples — à compléter</span>
+        <p>23 = 5 × 4 + 3 &nbsp;donc&nbsp; <span class="frac"><span>23</span><span>4</span></span> = <input class="trou" data-rep="5" data-rev="3"> + <span class="frac"><span><input class="trou" data-rep="3" data-rev="3"></span><span>4</span></span></p>
+        <p style="margin-top:8px">29 = 4 × 6 + 5 &nbsp;donc&nbsp; <span class="frac"><span>29</span><span>6</span></span> = <input class="trou" data-rep="4" data-rev="3"> + <span class="frac"><span><input class="trou" data-rep="5" data-rev="3"></span><span>6</span></span></p></div>
+    </div>
+    <div class="col">
+      <div class="fig" style="height:440px"><svg id="fig-mixte" viewBox="0 0 580 440"></svg></div>
+      <div class="ctrl" style="justify-content:space-around">
+        <span class="compteurs">a = <button class="btn" id="mx-a-">−</button><b id="mx-a">17</b><button class="btn" id="mx-a+">+</button></span>
+        <span class="compteurs">b = <button class="btn" id="mx-b-">−</button><b id="mx-b">5</b><button class="btn" id="mx-b+">+</button></span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="slide" id="s-encadre" data-titre="Encadrer une fraction ; demi-droite graduée">
+  <header><span class="chip">III · Décomposer et encadrer</span><h2>Encadrer une fraction par deux entiers</h2></header>
+  <div class="box prop"><span class="onglet">Propriété</span>
+    <p>Le nombre mixte permet d’encadrer une fraction entre deux nombres entiers consécutifs.
+      Par exemple, <span class="frac"><span>17</span><span>5</span></span> = 3 + <span class="frac"><span>2</span><span>5</span></span> et <span class="frac"><span>2</span><span>5</span></span> &lt; 1, donc 3 &lt; <span class="frac"><span>17</span><span>5</span></span> &lt; 4.</p></div>
+  <div class="box ex" data-step="1"><span class="onglet">Exemples — à compléter</span>
+    <div class="grille-ex">
+      <span><input class="trou" data-rep="5" data-rev="2"> &lt; <span class="frac"><span>23</span><span>4</span></span> &lt; <input class="trou" data-rep="6" data-rev="2"></span>
+      <span><input class="trou" data-rep="4" data-rev="2"> &lt; <span class="frac"><span>29</span><span>6</span></span> &lt; <input class="trou" data-rep="5" data-rev="2"></span>
+      <span><input class="trou" data-rep="2" data-rev="2"> &lt; <span class="frac"><span>7</span><span>3</span></span> &lt; <input class="trou" data-rep="3" data-rev="2"></span>
+    </div></div>
+  <div class="box ex" data-step="3"><span class="onglet">Sur une demi-droite graduée — à compléter</span>
+    <p>Lire l’abscisse du point A sous forme d’un nombre mixte, puis placer le point B d’abscisse <span class="frac"><span>8</span><span>5</span></span>.</p>
+    <svg id="fig-encadre" viewBox="0 0 1150 120" style="width:100%;height:120px;display:block"></svg>
+    <p data-step="4">A(2 + <span class="frac"><span><input class="trou" data-rep="3" data-rev="5"></span><span>5</span></span>), c’est-à-dire A(<span class="frac"><span><input class="trou" data-rep="13" data-rev="5"></span><span>5</span></span>). &nbsp;&nbsp;
+      <span data-step="6"><span class="frac"><span>8</span><span>5</span></span> = 1 + <span class="frac"><span><input class="trou" data-rep="3" data-rev="7"></span><span>5</span></span> : B est entre <input class="trou" data-rep="1" data-rev="7"> et <input class="trou" data-rep="2" data-rev="7">.</span></p></div>
+</section>
+
+<section class="slide" id="s-mxjeu" data-titre="À toi : nombre mixte et encadrement">
+  <header><span class="chip jaune">À toi</span><h2>Décompose, puis encadre</h2></header>
+  <div class="cols egal">
+    <div class="col">
+      <div class="question" id="mj-q" style="font-size:24px"></div>
+      <div class="saisie gros" id="mj-l1"></div>
+      <div class="saisie gros" id="mj-l2"></div>
+      <div class="rangee"><button class="btn pri" id="mj-ok">Vérifier</button><button class="btn" id="mj-autre">Autre fraction</button><span class="score" id="mj-score"></span></div>
+      <div class="retour" id="mj-ret"></div>
+    </div>
+    <div class="col"><div class="fig" style="height:560px"><svg id="fig-mj" viewBox="0 0 560 560"></svg></div></div>
+  </div>
+</section>
+
+<section class="slide" id="s-droite" data-titre="À toi : demi-droite graduée">
+  <header><span class="chip jaune">À toi</span><h2>Sur la demi-droite graduée</h2></header>
+  <div class="question" id="dr-q" style="font-size:24px"></div>
+  <div class="fig" style="height:200px;margin-top:14px"><svg id="fig-dr" viewBox="0 0 1180 200"></svg></div>
+  <div class="saisie" id="dr-saisie" style="margin-top:14px"></div>
+  <div class="retour" id="dr-ret" style="margin-top:12px"></div>
+  <div class="rangee" style="margin-top:10px"><button class="btn" id="dr-autre">Autre question</button><span class="score" id="dr-score"></span></div>
+</section>
+
+<!-- ============ IV. COMPARER ============ -->
+<section class="slide" id="s-comp1" data-titre="Même dénominateur ou même numérateur">
+  <header><span class="chip">IV · Comparer des fractions</span><h2>Même dénominateur ou même numérateur</h2></header>
+  <div class="cols" style="grid-template-columns:600px 1fr">
+    <div class="col">
+      <div class="box prop"><span class="onglet">Propriété</span>
+        <p>• Si deux fractions ont le <b>même dénominateur</b>, la plus grande est celle qui a le plus grand numérateur.</p>
+        <p>• Si deux fractions ont le <b>même numérateur</b>, la plus grande est celle qui a le plus petit dénominateur.</p></div>
+      <div class="box ex" data-step="1"><span class="onglet">Exemples — à compléter</span>
+        <div class="grille-ex c2">
+          <span><span class="frac"><span>7</span><span>9</span></span> <input class="trou" data-rep="&gt;" data-rev="2" style="width:2em"> <span class="frac"><span>4</span><span>9</span></span></span>
+          <span><span class="frac"><span>11</span><span>6</span></span> <input class="trou" data-rep="&lt;" data-rev="2" style="width:2em"> <span class="frac"><span>13</span><span>6</span></span></span>
+          <span><span class="frac"><span>3</span><span>5</span></span> <input class="trou" data-rep="&gt;" data-rev="2" style="width:2em"> <span class="frac"><span>3</span><span>8</span></span></span>
+          <span><span class="frac"><span>7</span><span>12</span></span> <input class="trou" data-rep="&lt;" data-rev="2" style="width:2em"> <span class="frac"><span>7</span><span>10</span></span></span>
+        </div></div>
+    </div>
+    <div class="col">
+      <div class="rangee"><button class="btn sel" id="c1-den">Même dénominateur</button><button class="btn" id="c1-num">Même numérateur</button></div>
+      <div class="fig" style="height:400px"><svg id="fig-c1" viewBox="0 0 580 400"></svg></div>
+      <div class="ctrl" style="justify-content:space-around" id="c1-ctrl"></div>
+    </div>
+  </div>
+</section>
+
+<section class="slide" id="s-comp2" data-titre="Comparer à 1 ou à 1/2">
+  <header><span class="chip">IV · Comparer des fractions</span><h2>Comparer une fraction à 1 ou à <span class="frac"><span>1</span><span>2</span></span></h2></header>
+  <div class="box prop"><span class="onglet">Propriété</span>
+    <p>• Une fraction est <b>inférieure à 1</b> si son numérateur est plus petit que son dénominateur, <b>égale à 1</b> s’ils sont égaux, <b>supérieure à 1</b> si son numérateur est plus grand.</p>
+    <p>• Une fraction est <b>inférieure à <span class="frac"><span>1</span><span>2</span></span></b> si le double de son numérateur est plus petit que son dénominateur, <b>supérieure à <span class="frac"><span>1</span><span>2</span></span></b> s’il est plus grand.</p></div>
+  <div class="box ex" data-step="1"><span class="onglet">Exemples — à compléter</span>
+    <p>a. <span class="frac"><span>7</span><span>8</span></span> et <span class="frac"><span>10</span><span>9</span></span> : &nbsp;<span class="frac"><span>7</span><span>8</span></span> <input class="trou" data-rep="&lt;" data-rev="2" style="width:2em"> 1 &nbsp;et&nbsp; <span class="frac"><span>10</span><span>9</span></span> <input class="trou" data-rep="&gt;" data-rev="2" style="width:2em"> 1 &nbsp;donc&nbsp; <span class="frac"><span>7</span><span>8</span></span> <input class="trou" data-rep="&lt;" data-rev="2" style="width:2em"> <span class="frac"><span>10</span><span>9</span></span>.</p>
+    <p data-step="3" style="margin-top:10px">b. <span class="frac"><span>5</span><span>12</span></span> et <span class="frac"><span>6</span><span>11</span></span> : &nbsp;5 × 2 = 10 et 10 &lt; 12, donc <span class="frac"><span>5</span><span>12</span></span> <input class="trou" data-rep="&lt;" data-rev="4" style="width:2em"> <span class="frac"><span>1</span><span>2</span></span> ; &nbsp;6 × 2 = 12 et 12 &gt; 11, donc <span class="frac"><span>6</span><span>11</span></span> <input class="trou" data-rep="&gt;" data-rev="4" style="width:2em"> <span class="frac"><span>1</span><span>2</span></span>.
+      &nbsp;Donc <span class="frac"><span>5</span><span>12</span></span> <input class="trou" data-rep="&lt;" data-rev="4" style="width:2em"> <span class="frac"><span>6</span><span>11</span></span>.</p></div>
+  <div class="fig" data-step="5" style="height:170px;margin-top:16px"><svg id="fig-c2" viewBox="0 0 1180 170"></svg></div>
+</section>
+
+<section class="slide" id="s-comp3" data-titre="Dénominateurs multiples ; ranger">
+  <header><span class="chip">IV · Comparer des fractions</span><h2>Dénominateurs multiples l’un de l’autre</h2></header>
+  <div class="cols" style="grid-template-columns:620px 1fr">
+    <div class="col">
+      <div class="box meth"><span class="onglet">Méthode — comparer deux fractions de dénominateurs multiples</span>
+        <ol><li>J’écris une des deux fractions avec le même dénominateur que l’autre (égalité de fractions).</li>
+          <li>Je compare les numérateurs.</li></ol></div>
+      <div class="box ex" data-step="1"><span class="onglet">Exemple — à compléter</span>
+        <p><span class="frac"><span>3</span><span>4</span></span> et <span class="frac"><span>7</span><span>12</span></span> : &nbsp;<span class="frac"><span>3</span><span>4</span></span> = <span class="frac"><span>3 × 3</span><span>4 × 3</span></span> = <span class="frac"><span><input class="trou" data-rep="9" data-rev="2"></span><span>12</span></span> &nbsp;et&nbsp; <span class="frac"><span>9</span><span>12</span></span> <input class="trou" data-rep="&gt;" data-rev="2" style="width:2em"> <span class="frac"><span>7</span><span>12</span></span> &nbsp;donc&nbsp; <span class="frac"><span>3</span><span>4</span></span> <input class="trou" data-rep="&gt;" data-rev="2" style="width:2em"> <span class="frac"><span>7</span><span>12</span></span>.</p></div>
+      <div class="box ask" data-step="3"><span class="onglet">Erreur fréquente</span>
+        <p>« 7 &gt; 3, donc <span class="frac"><span>7</span><span>12</span></span> &gt; <span class="frac"><span>3</span><span>4</span></span> » : faux ! On ne compare les numérateurs que si les dénominateurs sont <b>égaux</b>.</p></div>
+    </div>
+    <div class="col"><div class="fig" style="height:520px"><svg id="fig-c3" viewBox="0 0 520 520"></svg></div></div>
+  </div>
+</section>
+
+<section class="slide" id="s-ranger" data-titre="Ranger des nombres">
+  <header><span class="chip">IV · Comparer des fractions</span><h2>Ranger des nombres</h2></header>
+  <div class="box ex"><span class="onglet">Exemple — à toi de jouer</span>
+    <p>Ranger dans l’ordre croissant : &nbsp;1 ; &nbsp;<span class="frac"><span>5</span><span>3</span></span> ; &nbsp;<span class="frac"><span>7</span><span>6</span></span> ; &nbsp;<span class="frac"><span>99</span><span>100</span></span> ; &nbsp;1 + <span class="frac"><span>1</span><span>3</span></span>.</p>
+    <p class="note" style="margin-top:6px">Clique sur les nombres du plus petit au plus grand. Astuce : compare d’abord chacun à 1.</p></div>
+  <div class="cartes-r" id="rg-cartes" style="margin-top:16px"></div>
+  <div class="rang" id="rg-rang" style="margin-top:14px"></div>
+  <div class="retour" id="rg-ret" style="margin-top:12px"></div>
+  <div class="rangee" style="margin-top:8px"><button class="btn" id="rg-raz">Recommencer</button></div>
+  <div class="box prop" data-step="1" style="margin-top:22px;font-size:19px"><span class="onglet">La rédaction</span>
+    <p><span class="frac"><span>7</span><span>6</span></span> = 1 + <span class="frac"><span>1</span><span>6</span></span> ; &nbsp;<span class="frac"><span>5</span><span>3</span></span> = 1 + <span class="frac"><span>2</span><span>3</span></span> ; &nbsp;<span class="frac"><span>99</span><span>100</span></span> &lt; 1. &nbsp;Et <span class="frac"><span>1</span><span>6</span></span> &lt; <span class="frac"><span>1</span><span>3</span></span> &lt; <span class="frac"><span>2</span><span>3</span></span>. &nbsp;Donc : &nbsp;<b><span class="frac"><span>99</span><span>100</span></span> &lt; 1 &lt; <span class="frac"><span>7</span><span>6</span></span> &lt; 1 + <span class="frac"><span>1</span><span>3</span></span> &lt; <span class="frac"><span>5</span><span>3</span></span></b>.</p></div>
+</section>
+
+<section class="slide" id="s-compjeu" data-titre="À toi : comparer">
+  <header><span class="chip jaune">À toi</span><h2>Compare les deux fractions</h2></header>
+  <div class="cols egal">
+    <div class="col">
+      <div class="question grand" id="cj-q"></div>
+      <div class="choix signes" id="cj-choix"><button class="btn" data-v="&lt;">&lt;</button><button class="btn" data-v="=">=</button><button class="btn" data-v="&gt;">&gt;</button></div>
+      <div class="retour" id="cj-ret"></div>
+      <div class="rangee"><button class="btn" id="cj-autre">Autres fractions</button><span class="score" id="cj-score"></span></div>
+    </div>
+    <div class="col"><div class="fig" style="height:560px"><svg id="fig-cj" viewBox="0 0 560 560"></svg></div></div>
+  </div>
+</section>
+
+<!-- ============ V. MULTIPLIER ============ -->
+<section class="slide" id="s-mult" data-titre="Multiplier une fraction par un entier">
+  <header><span class="chip">V · Multiplier</span><h2>Multiplier une fraction par un nombre entier</h2></header>
+  <div class="cols" style="grid-template-columns:620px 1fr">
+    <div class="col">
+      <div class="box prop"><span class="onglet">Règle</span>
+        <p>Pour multiplier une fraction par un nombre entier, on multiplie le <b>numérateur</b> par ce nombre et on garde le <b>même dénominateur</b> :</p>
+        <p style="text-align:center;font-size:24px;font-weight:700;margin-top:6px">n × <span class="frac"><span>a</span><span>b</span></span> = <span class="frac"><span>n × a</span><span>b</span></span> &nbsp;&nbsp;et&nbsp;&nbsp; <span class="frac"><span>a</span><span>b</span></span> × n = n × <span class="frac"><span>a</span><span>b</span></span></p></div>
+      <div class="box ex" data-step="1"><span class="onglet">Exemples — à compléter</span>
+        <p>3 × <span class="frac"><span>2</span><span>7</span></span> = <span class="frac"><span>2</span><span>7</span></span> + <span class="frac"><span>2</span><span>7</span></span> + <span class="frac"><span>2</span><span>7</span></span> = <span class="frac"><span><input class="trou" data-rep="6" data-rev="2"></span><span>7</span></span></p>
+        <p style="margin-top:6px">4 × <span class="frac"><span>2</span><span>9</span></span> = <span class="frac"><span>4 × 2</span><span>9</span></span> = <span class="frac"><span><input class="trou" data-rep="8" data-rev="2"></span><span>9</span></span> &nbsp;&nbsp;&nbsp; <span class="frac"><span>3</span><span>10</span></span> × 7 = <span class="frac"><span><input class="trou" data-rep="21" data-rev="2"></span><span>10</span></span> = <input class="trou" data-rep="2,1" data-rev="2"></p>
+        <p style="margin-top:6px">5 × <span class="frac"><span>8</span><span>5</span></span> = <span class="frac"><span><input class="trou" data-rep="40" data-rev="2"></span><span>5</span></span> = <input class="trou" data-rep="8" data-rev="2"> : on retrouve que b × <span class="frac"><span>a</span><span>b</span></span> = a.</p></div>
+      <div class="box att" data-step="3"><span class="onglet">Attention</span>
+        <p>On ne multiplie pas le dénominateur : 4 × <span class="frac"><span>2</span><span>9</span></span> = <span class="frac"><span>8</span><span>9</span></span> et non pas <span class="frac"><span>8</span><span>36</span></span>.</p></div>
+    </div>
+    <div class="col">
+      <div class="fig" style="height:450px"><svg id="fig-mult" viewBox="0 0 560 450"></svg></div>
+      <div class="ctrl serre" style="justify-content:space-around">
+        <span class="compteurs">n = <button class="btn" id="mu-n-">−</button><b id="mu-n">3</b><button class="btn" id="mu-n+">+</button></span>
+        <span class="compteurs">a = <button class="btn" id="mu-a-">−</button><b id="mu-a">2</b><button class="btn" id="mu-a+">+</button></span>
+        <span class="compteurs">b = <button class="btn" id="mu-b-">−</button><b id="mu-b">7</b><button class="btn" id="mu-b+">+</button></span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="slide" id="s-multjeu" data-titre="À toi : multiplier">
+  <header><span class="chip jaune">À toi</span><h2>Calcule le produit</h2></header>
+  <div class="cols egal">
+    <div class="col">
+      <div class="question grand" id="mt-q"></div>
+      <div class="saisie">Résultat : <input id="mt-in" autocomplete="off" placeholder="ex. 8/9"><button class="btn pri" id="mt-ok">Vérifier</button></div>
+      <p class="note">Écris une fraction avec « / » (par exemple 8/9), ou un nombre entier ou décimal si c’est possible.</p>
+      <div class="retour" id="mt-ret"></div>
+      <div class="rangee"><button class="btn" id="mt-autre">Autre produit</button><span class="score" id="mt-score"></span></div>
+    </div>
+    <div class="col"><div class="fig" style="height:560px"><svg id="fig-mt" viewBox="0 0 560 560"></svg></div></div>
+  </div>
+</section>
+
+<!-- ============ BILAN ============ -->
+<section class="slide" id="s-bilan" data-titre="Ce qu’il faut retenir">
+  <header><span class="chip vert">Bilan</span><h2>Ce qu’il faut retenir</h2></header>
+  <div class="cartes">
+    <div class="carte" data-step="1"><h3>Division</h3><span class="frac"><span>a</span><span>b</span></span> = a ÷ b, avec b ≠ 0.<div class="calc"><span class="frac"><span>3</span><span>4</span></span> = 3 ÷ 4 = 0,75</div></div>
+    <div class="carte" data-step="2" style="border-top-color:var(--violet)"><h3>Quotient</h3><span class="frac"><span>a</span><span>b</span></span> est le nombre qui, multiplié par b, donne a.<div class="calc">3 × <span class="frac"><span>7</span><span>3</span></span> = 7</div></div>
+    <div class="carte" data-step="3" style="border-top-color:var(--orange)"><h3>Nombre mixte</h3>Division euclidienne : quotient + <span class="frac"><span>reste</span><span>b</span></span>.<div class="calc"><span class="frac"><span>17</span><span>5</span></span> = 3 + <span class="frac"><span>2</span><span>5</span></span>, donc 3 &lt; <span class="frac"><span>17</span><span>5</span></span> &lt; 4</div></div>
+    <div class="carte" data-step="4" style="border-top-color:var(--rouge)"><h3>Comparer</h3>Même dénominateur, même numérateur, à 1, à <span class="frac"><span>1</span><span>2</span></span>, ou même dénominateur d’abord.<div class="calc"><span class="frac"><span>3</span><span>5</span></span> &gt; <span class="frac"><span>3</span><span>8</span></span></div></div>
+    <div class="carte" data-step="5" style="border-top-color:var(--vert)"><h3>Multiplier</h3>On multiplie le numérateur, on garde le dénominateur.<div class="calc">4 × <span class="frac"><span>2</span><span>9</span></span> = <span class="frac"><span>8</span><span>9</span></span></div></div>
+  </div>
+  <div class="box prop" data-step="6" style="margin-top:30px"><span class="onglet">Le réflexe du chapitre</span>
+    <p class="fil">Une fraction est <b>un nombre</b> : le résultat exact d’une division. Je peux le placer sur une demi-droite, le comparer, le multiplier… comme les autres nombres.</p></div>
+  <div class="liens">
+    <a class="btn pri" href="../../../exerciseurs/fraction-quotient-6e/">S’entraîner avec l’exerciseur →</a>
+    <a class="btn" href="../../../pdf/6e/ch10-cours.pdf" target="_blank" rel="noopener">Le cours à imprimer (PDF)</a>
+  </div>
+</section>
+
+<canvas id="pen" width="1280" height="720"></canvas>
+<div id="bar">
+  <a class="tb" href="../../../niveau.html?n=6e" title="Revenir à la page Sixième">← Sixième</a>
+  <button class="tb" id="b-som" title="Sommaire (S)">☰</button>
+  <button class="tb" id="b-prev" title="Précédent (←)" aria-label="Précédent">◀</button>
+  <button class="tb" id="b-next" title="Suivant (→ ou espace)" aria-label="Suivant">▶</button>
+  <div id="dots"></div>
+  <span id="count"></span>
+  <button class="tb" id="b-pen" title="Stylo (P)" aria-label="Stylo">✎</button>
+  <button class="tb" id="b-clear" title="Effacer le dessin (X)" aria-label="Effacer le dessin">⌫</button>
+  <button class="tb" id="b-fs" title="Plein écran (F)" aria-label="Plein écran">⛶</button>
+  <button class="tb" id="b-help" title="Aide (H)" aria-label="Aide">?</button>
+</div>
+<div class="panneau" id="sommaire"><b>Sommaire</b><ol></ol></div>
+<div class="panneau" id="aide">
+  <kbd>→</kbd> ou <kbd>Espace</kbd> : étape suivante · <kbd>←</kbd> : étape précédente<br>
+  Tu peux aussi cliquer sur la diapo pour avancer.<br>
+  Cases en pointillés : tape ta réponse puis <kbd>Entrée</kbd> pour vérifier.<br>
+  <kbd>P</kbd> stylo · <kbd>X</kbd> effacer le dessin · <kbd>S</kbd> sommaire<br>
+  <kbd>F</kbd> plein écran · <kbd>B</kbd> écran noir
+</div>
+</div></div>
+<div id="black"></div>
+
+<script src="../../moteur-cours.js?v=2026-11-26e"></script>
+<script src="fq.js?v=2026-12-05d"></script>
+</body>
+</html>
