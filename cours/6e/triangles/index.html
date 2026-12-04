@@ -1,0 +1,424 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Triangles — Cours interactif</title>
+<link rel="icon" type="image/svg+xml" href="../../../favicon.svg">
+<link rel="stylesheet" href="../../cours.css?v=2026-11-26e">
+<style>
+  .retour { font-size: 18px; line-height: 1.4; min-height: 70px; background: #fff; border-radius: 12px; padding: 10px 14px; border: 2px dashed #c9d3df; }
+  .retour.ok { border: 2px solid var(--vert); background: var(--vert-clair); }
+  .retour.ko { border: 2px solid var(--rouge); background: var(--rouge-clair); }
+  .retour .btn { font-size: 15px; padding: 5px 10px; margin-top: 6px; }
+  .col .retour.compact { min-height: 58px; font-size: 16px; padding: 8px 12px; }
+  .rangee { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
+  .rangee .btn { font-size: 16px; padding: 9px 13px; }
+  .question { font-size: 21px; line-height: 1.4; background: #fff; border-radius: 12px; padding: 12px 16px; border-left: 6px solid var(--jaune); }
+  .saisie { display: flex; align-items: center; gap: 10px; font-size: 22px; font-weight: 700; flex-wrap: wrap; }
+  .saisie input { font: 700 24px "Fira Sans", sans-serif; width: 120px; text-align: center; padding: 6px; border: 2px solid #9fb3cc; border-radius: 9px; }
+  .choix { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
+  .choix.c1 { grid-template-columns: 1fr; }
+  .choix .btn { font-size: 19px; padding: 12px 8px; }
+  .choix .btn.sel { background: var(--bleu); color: #fff; }
+  .choix .btn.bon { background: var(--vert); color: #fff; }
+  .choix .btn.mauvais { background: var(--rouge); color: #fff; }
+  .choix .btn.bon:disabled, .choix .btn.mauvais:disabled { opacity: 1; }
+  .score { font-size: 17px; color: var(--doux); font-weight: 700; }
+  .etapes { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 4px; font-size: 16px; line-height: 1.3; counter-reset: e; }
+  .etapes li { counter-increment: e; background: #fff; border: 2px solid var(--bord); border-radius: 10px; padding: 4px 9px 4px 40px; position: relative; color: var(--doux); }
+  .etapes li::before { content: counter(e); position: absolute; left: 8px; top: 3px; width: 23px; height: 23px; border-radius: 50%; background: #c9d3df; color: #fff; font-weight: 700; text-align: center; line-height: 23px; font-size: 13px; }
+  .etapes li.cur { border-color: var(--bleu); color: var(--texte); background: var(--bleu-clair); font-weight: 500; }
+  .etapes li.cur::before { background: var(--bleu); }
+  .etapes li.ok { border-color: var(--vert); color: var(--texte); background: var(--vert-clair); }
+  .etapes li.ok::before { content: "✓"; background: var(--vert); }
+  .enonce { font-size: 18px; line-height: 1.35; }
+  .box.compact { font-size: 16px; padding: 9px 14px; margin-top: 20px; }
+  .box.compact ol { padding-left: 22px; }
+  .trois { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+  .trois .carte { font-size: 18px; border-top-color: var(--bleu); }
+  .trois svg { display: block; width: 100%; height: 190px; }
+  .codes { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; text-align: center; font-size: 17px; font-weight: 700; }
+  .codes svg { display: block; width: 100%; height: 100px; }
+  .grille-ex { display: grid; grid-template-columns: 1fr 1fr; gap: 16px 30px; }
+  .grille-ex .box { margin-top: 22px; font-size: 18px; }
+  .chaine { display: grid; grid-template-columns: auto 40px auto 40px auto; align-items: center; gap: 8px 4px; font-size: 19px; font-weight: 500; }
+  .chaine .bulle { background: #fff; border: 2px solid var(--bord); border-radius: 12px; padding: 8px 12px; text-align: center; }
+  .chaine .fl { font-size: 28px; color: var(--violet); text-align: center; }
+  .cartes .carte { font-size: 16px; }
+  .cartes.c4 { grid-template-columns: repeat(4, 1fr); }
+</style>
+</head>
+<body>
+<div id="tourne">Tourne ton téléphone pour voir le cours en grand.</div>
+<div id="viewport"><div id="stage">
+
+<!-- ============ TITRE ============ -->
+<section class="slide titre" id="s-titre" data-titre="Une question pour commencer">
+  <div class="kicker">Chapitre 9</div>
+  <h1>Triangles</h1>
+  <p class="sous">Vocabulaire · Constructions · Triangles particuliers · Angles · Cercle circonscrit</p>
+  <div class="question">Lina veut construire un triangle dont les angles mesurent <b>90°</b>, <b>60°</b> et <b>50°</b>.<br>Elle n’y arrive pas. Est-ce sa faute ?</div>
+  <p data-step="1" style="font-size:22px;margin-top:22px;opacity:.9;max-width:600px">Garde ta réponse en tête : tu auras la clé dans la partie « Somme des angles d’un triangle ».</p>
+  <svg id="fig-titre" viewBox="0 0 520 440" style="position:absolute;right:50px;top:150px;width:520px;height:440px" aria-hidden="true"></svg>
+</section>
+
+<!-- ============ VOCABULAIRE ============ -->
+<section class="slide" id="s-vocab" data-titre="Le triangle : vocabulaire">
+  <header><span class="chip">I · Vocabulaire et codage</span><h2>Le triangle : vocabulaire</h2></header>
+  <div class="cols">
+    <div class="col">
+      <div class="box def"><span class="onglet">Définition</span>
+        <p>Trois points A, B et C non alignés forment le triangle ABC.</p>
+        <p data-step="1">• A, B, C sont ses <b class="c-rouge">sommets</b> ; [AB], [BC], [AC] sont ses <b class="c-bleu">côtés</b> ;</p>
+        <p data-step="2">• <span class="ang">BAC</span>, <span class="ang">ABC</span> et <span class="ang">ACB</span> (ou Â, B̂, Ĉ) sont ses <b class="c-orange">angles</b>.</p>
+        <p data-step="3">Le côté [BC] est le <b class="c-violet">côté opposé</b> au sommet A.</p></div>
+      <div class="box ex" data-step="4"><span class="onglet">À compléter</span>
+        <p>Dans le triangle ABC, le côté opposé au sommet B est <input class="trou" data-rep="[AC]|AC|[CA]|CA" data-rev="5">, et le sommet opposé au côté [AB] est <input class="trou" data-rep="C" data-rev="5">.</p></div>
+    </div>
+    <div class="col"><div class="fig" style="height:580px"><svg id="fig-vocab" viewBox="0 0 620 580"></svg></div></div>
+  </div>
+</section>
+
+<!-- ============ À TOI : VOCABULAIRE ============ -->
+<section class="slide" id="s-vocjeu" data-titre="À toi : côté opposé, sommet opposé">
+  <header><span class="chip jaune">À toi</span><h2>Clique au bon endroit</h2></header>
+  <div class="cols jeu">
+    <div class="col">
+      <div class="question" id="voc-q"></div>
+      <div class="retour" id="voc-ret"></div>
+      <div class="rangee"><button class="btn" id="voc-new">Autre question</button><span class="score" id="voc-score"></span></div>
+      <p class="note">Clique sur un côté (le segment) ou sur un sommet (le point).</p>
+    </div>
+    <div class="col"><div class="fig" style="height:580px"><svg id="fig-voc" viewBox="0 0 620 580"></svg></div></div>
+  </div>
+</section>
+
+<!-- ============ CODAGE ============ -->
+<section class="slide" id="s-codage" data-titre="Coder une figure">
+  <header><span class="chip">I · Vocabulaire et codage</span><h2>Le codage</h2></header>
+  <div class="cols jeu">
+    <div class="col">
+      <div class="box def"><span class="onglet">Codage</span>
+        <div class="codes"><div><svg id="code-1" viewBox="0 0 160 100"></svg>longueurs égales</div><div><svg id="code-2" viewBox="0 0 160 100"></svg>angle droit</div><div><svg id="code-3" viewBox="0 0 160 100"></svg>angles égaux</div></div></div>
+      <div class="box ex"><span class="onglet">Exemple — à compléter</span>
+        <p>Trace à main levée et code le triangle MNP rectangle en N tel que MN = NP = 3 cm.</p>
+        <p class="note" style="margin-top:6px">Clique sur un côté pour ajouter des traits (1, 2, puis aucun), sur un sommet pour mettre ou enlever l’angle droit.</p></div>
+      <div class="rangee"><button class="btn pri" id="cod-ok">Vérifier</button><button class="btn" id="cod-raz">Tout effacer</button><button class="btn" id="cod-sol">Voir la solution</button></div>
+      <div class="retour" id="cod-ret"></div>
+    </div>
+    <div class="col"><div class="fig" style="height:580px"><svg id="fig-cod" viewBox="0 0 620 580"></svg></div></div>
+  </div>
+</section>
+
+<!-- ============ CAS 1 : TROIS CÔTÉS ============ -->
+<section class="slide" id="s-cas1" data-titre="Construire : les trois côtés">
+  <header><span class="chip">II · Construire un triangle</span><h2>1. Connaissant les trois côtés (rappel)</h2></header>
+  <div class="cols jeu" style="grid-template-columns:460px 1fr">
+    <div class="col" style="gap:8px">
+      <div class="box meth compact"><span class="onglet">Méthode : AB = 6 cm, AC = 4 cm et BC = 5 cm</span>
+        <ol><li>Je trace une figure à main levée codée, puis le segment [AB] de 6 cm.</li>
+        <li>Je trace un arc de cercle de centre A et de rayon 4 cm, puis un arc de cercle de centre B et de rayon 5 cm.</li>
+        <li>C est à l’intersection des deux arcs : je trace [AC] et [BC].</li></ol></div>
+      <p class="etape-titre note" style="font-style:normal;font-weight:700;color:var(--texte)">À toi, au compas :</p>
+      <ol class="etapes" id="c1-etapes"></ol>
+      <div class="retour compact" id="c1-ret"></div>
+      <div class="rangee"><button class="btn" id="c1-gom">Gommer</button><button class="btn" id="c1-raz">Recommencer</button><button class="btn" id="c1-sol">Voir la solution</button></div>
+    </div>
+    <div class="col"><div class="fig" style="height:580px"><svg id="fig-c1" viewBox="0 0 700 580"></svg></div></div>
+  </div>
+</section>
+
+<!-- ============ CAS 2 : DEUX CÔTÉS ET L'ANGLE COMPRIS ============ -->
+<section class="slide" id="s-cas2" data-titre="Construire : deux côtés et l’angle compris">
+  <header><span class="chip">II · Construire un triangle</span><h2>2. Deux côtés et l’angle compris (nouveau)</h2></header>
+  <div class="cols jeu" style="grid-template-columns:460px 1fr">
+    <div class="col" style="gap:8px">
+      <div class="box meth compact"><span class="onglet">Méthode : DE = 5 cm, DF = 3,5 cm, <span class="ang">EDF</span> = 50°</span>
+        <ol><li>Je trace le segment [DE] de 5 cm.</li>
+        <li>Au rapporteur, je trace en D un angle de 50°.</li>
+        <li>Je place F à 3,5 cm de D, puis je trace [EF].</li></ol></div>
+      <p class="note">L’angle <span class="ang">EDF</span> est <b>compris</b> entre les côtés [DE] et [DF] : son sommet D est l’extrémité commune des deux côtés.</p>
+      <ol class="etapes" id="c2-etapes"></ol>
+      <div class="retour compact" id="c2-ret"></div>
+      <div class="rangee"><button class="btn" id="c2-raz">Recommencer</button><button class="btn" id="c2-sol">Voir la solution</button></div>
+    </div>
+    <div class="col"><div class="fig" style="height:580px"><svg id="fig-c2" viewBox="0 0 700 580"></svg></div></div>
+  </div>
+</section>
+
+<!-- ============ CAS 3 : UN CÔTÉ ET SES DEUX ANGLES ============ -->
+<section class="slide" id="s-cas3" data-titre="Construire : un côté et ses deux angles">
+  <header><span class="chip">II · Construire un triangle</span><h2>3. Un côté et ses deux angles (rappel)</h2></header>
+  <div class="cols jeu" style="grid-template-columns:460px 1fr">
+    <div class="col" style="gap:8px">
+      <div class="box meth compact"><span class="onglet">Méthode : RS = 5 cm, <span class="ang">SRT</span> = 40°, <span class="ang">RST</span> = 65°</span>
+        <ol><li>Je trace le segment [RS] de 5 cm.</li>
+        <li>Au rapporteur, je trace en R un angle de 40°, puis en S un angle de 65°.</li>
+        <li>T est l’intersection des deux côtés tracés.</li></ol></div>
+      <p class="note">En S, le 0 posé sur [SR) est celui de la graduation <b class="c-rouge">rouge</b> (intérieure) : c’est elle qu’on suit.</p>
+      <ol class="etapes" id="c3-etapes"></ol>
+      <div class="retour compact" id="c3-ret"></div>
+      <div class="rangee"><button class="btn" id="c3-raz">Recommencer</button><button class="btn" id="c3-sol">Voir la solution</button></div>
+    </div>
+    <div class="col"><div class="fig" style="height:580px"><svg id="fig-c3" viewBox="0 0 700 580"></svg></div></div>
+  </div>
+</section>
+
+<!-- ============ À TOI : QUEL CAS ? ============ -->
+<section class="slide" id="s-quelcas" data-titre="À toi : quelle méthode ?">
+  <header><span class="chip jaune">À toi</span><h2>Quelle méthode de construction ?</h2></header>
+  <div class="cols egal jeu">
+    <div class="col">
+      <div class="question" id="qc-q"></div>
+      <div class="choix c1" id="qc-choix">
+        <button class="btn" data-c="1">Les trois côtés : règle et compas</button>
+        <button class="btn" data-c="2">Deux côtés et l’angle compris : règle et rapporteur</button>
+        <button class="btn" data-c="3">Un côté et ses deux angles : règle et rapporteur</button>
+      </div>
+      <div class="rangee"><button class="btn" id="qc-new">Autre triangle</button><span class="score" id="qc-score"></span></div>
+    </div>
+    <div class="col"><div class="retour" id="qc-ret" style="min-height:160px;margin-top:4px"></div>
+      <div class="fig" style="height:300px"><svg id="fig-qc" viewBox="0 0 600 300"></svg></div></div>
+  </div>
+</section>
+
+<!-- ============ TRIANGLES PARTICULIERS ============ -->
+<section class="slide" id="s-def" data-titre="Triangles particuliers : définitions">
+  <header><span class="chip">III · Triangles particuliers</span><h2>Définitions</h2></header>
+  <div class="trois">
+    <div class="carte"><h3 class="c-bleu">Triangle rectangle</h3><p>Un triangle rectangle est un triangle qui a <b>un angle droit</b>.</p><svg id="def-1" viewBox="0 0 340 190"></svg><p class="note" style="text-align:center">ABC est rectangle en A.</p></div>
+    <div class="carte" data-step="1" style="border-top-color:var(--orange)"><h3 class="c-orange">Triangle isocèle</h3><p>Un triangle isocèle est un triangle qui a <b>deux côtés de même longueur</b>.</p><svg id="def-2" viewBox="0 0 340 190"></svg><p class="note" style="text-align:center">ABC est isocèle en A : A est le sommet principal, [BC] est la base.</p></div>
+    <div class="carte" data-step="2" style="border-top-color:var(--vert)"><h3 class="c-vert">Triangle équilatéral</h3><p>Un triangle équilatéral est un triangle qui a <b>trois côtés de même longueur</b>.</p><svg id="def-3" viewBox="0 0 340 190"></svg><p class="note" style="text-align:center">EFG est équilatéral.</p></div>
+  </div>
+  <div class="box att" data-step="3" style="margin-top:30px"><span class="onglet">Remarques</span>
+    <p>Un triangle équilatéral est isocèle (en chacun de ses sommets) ; un triangle peut être à la fois rectangle et isocèle.</p></div>
+</section>
+
+<!-- ============ À TOI : NATURE ============ -->
+<section class="slide" id="s-nature" data-titre="À toi : la nature du triangle">
+  <header><span class="chip jaune">À toi</span><h2>Quelle est la nature de ce triangle ?</h2></header>
+  <div class="cols egal jeu">
+    <div class="col">
+      <p class="texte">Lis le <b>codage</b> et les mesures (le dessin peut être à main levée). Coche tout ce qui convient, puis vérifie.</p>
+      <div class="choix" id="na-choix">
+        <button class="btn" data-n="rect">rectangle</button><button class="btn" data-n="iso">isocèle</button>
+        <button class="btn" data-n="equi">équilatéral</button><button class="btn" data-n="quel">aucun des trois</button>
+      </div>
+      <div class="rangee"><button class="btn pri" id="na-ok">Vérifier</button><button class="btn" id="na-new">Autre triangle</button><span class="score" id="na-score"></span></div>
+      <div class="retour" id="na-ret"></div>
+    </div>
+    <div class="col"><div class="fig" style="height:560px"><svg id="fig-na" viewBox="0 0 600 560"></svg></div></div>
+  </div>
+</section>
+
+<!-- ============ PROPRIÉTÉS DES ANGLES ============ -->
+<section class="slide" id="s-propang" data-titre="Angles des triangles particuliers">
+  <header><span class="chip">III · Triangles particuliers</span><h2>Propriétés des angles</h2></header>
+  <div class="cols">
+    <div class="col">
+      <div class="box prop" style="font-size:19px"><span class="onglet">Propriété</span>
+        <p>• Si un triangle est isocèle, alors ses deux angles à la base sont égaux.<br>Réciproquement, si un triangle a deux angles égaux, alors il est isocèle.</p>
+        <p data-step="1">• Si un triangle est équilatéral, alors ses trois angles sont égaux.<br>Réciproquement, si un triangle a trois angles égaux, alors il est équilatéral.</p></div>
+    </div>
+    <div class="col"><div class="fig" style="height:250px"><svg id="fig-propang" viewBox="0 0 640 250"></svg></div></div>
+  </div>
+  <div class="grille-ex" style="position:absolute;left:50px;right:50px;top:400px" data-step="2">
+    <div class="box ex"><span class="onglet">Exemple a — à compléter</span>
+      <p>Dans le triangle KLM, K̂ = M̂ = 70°. Quelle est la nature du triangle KLM ?</p>
+      <p>Le triangle KLM a deux angles égaux, donc il est <input class="trou" data-rep="isocèle|isocele" data-rev="3"> en <input class="trou" data-rep="L" data-rev="3">.</p></div>
+    <div class="box ex"><span class="onglet">Exemple b — à compléter</span>
+      <p>Le triangle EFG est isocèle en E et <span class="ang">EFG</span> = 52°. Que peut-on dire de l’angle <span class="ang">EGF</span> ?</p>
+      <p>Les angles à la base d’un triangle isocèle sont égaux, donc <span class="ang">EGF</span> = <input class="trou" data-rep="52" data-rev="4">°.</p></div>
+  </div>
+</section>
+
+<!-- ============ ÉQUILATÉRAL AU COMPAS ============ -->
+<section class="slide" id="s-equi" data-titre="Construire un triangle équilatéral">
+  <header><span class="chip orange">Exemple — à compléter</span><h2>Construis le triangle EFG équilatéral de côté 4 cm</h2></header>
+  <div class="cols jeu" style="grid-template-columns:450px 1fr">
+    <div class="col" style="gap:10px">
+      <p class="enonce">Construis le triangle EFG équilatéral de côté 4 cm, puis code-le.</p>
+      <div class="box meth compact"><span class="onglet">Mes étapes</span>
+        <ol><li>Je trace [EF] de 4 cm.</li><li>Je trace deux arcs de rayon 4 cm, de centres E et F : ils se coupent en G.</li></ol></div>
+      <ol class="etapes" id="eq-etapes"></ol>
+      <div class="retour compact" id="eq-ret"></div>
+      <div class="rangee"><button class="btn" id="eq-gom">Gommer</button><button class="btn" id="eq-raz">Recommencer</button><button class="btn" id="eq-sol">Voir la solution</button></div>
+    </div>
+    <div class="col"><div class="fig" style="height:580px"><svg id="fig-eq" viewBox="0 0 700 580"></svg></div></div>
+  </div>
+</section>
+
+<!-- ============ SOMME DES ANGLES ============ -->
+<section class="slide" id="s-somme" data-titre="Somme des angles d’un triangle">
+  <header><span class="chip">IV · Somme des angles</span><h2>Somme des angles d’un triangle</h2></header>
+  <div class="cols jeu">
+    <div class="col">
+      <p class="texte">Déplace les sommets du triangle (points rouges) et regarde la somme des trois angles.</p>
+      <div class="lecture" id="som-lec" style="font-size:26px;background:#fff;border-radius:12px;padding:10px"></div>
+      <div class="box prop" data-step="2"><span class="onglet">Propriété</span>
+        <p>Dans un triangle, la somme des mesures des trois angles est égale à 180° : Â + B̂ + Ĉ = 180°.</p>
+        <p style="font-size:17px">On l’a constaté en accolant trois triangles identiques (activité A2) : leurs trois angles forment un angle plat. On admet ce résultat.</p></div>
+      <div class="box att" data-step="3"><span class="onglet">Conséquence</span>
+        <p>Dans un triangle rectangle, la somme des deux angles aigus est égale à 90°.</p></div>
+    </div>
+    <div class="col">
+      <div class="fig" style="height:530px"><svg id="fig-somme" viewBox="0 0 620 530"></svg></div>
+      <p class="note" data-step="1">Les trois angles, recopiés les uns à côté des autres en C, forment un angle plat : 180°.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CALCULER UN ANGLE ============ -->
+<section class="slide" id="s-calc" data-titre="Calculer un angle">
+  <header><span class="chip">IV · Somme des angles</span><h2>Calculer un angle</h2></header>
+  <div class="box meth" style="font-size:18px"><span class="onglet">Méthode : calculer un angle</span>
+    <p>Je repère ce que je sais (deux angles, un angle droit, un triangle isocèle…), puis j’utilise la somme des angles. Une phrase courte suffit : l’important est de dire quelle propriété j’utilise.</p>
+    <p style="margin-top:4px"><b>Je sais :</b> Â = 48° et B̂ = 75° → <i>somme des angles = 180°</i> → <b>Donc</b> Ĉ = 180° − 48° − 75° = 57°</p></div>
+  <div class="grille-ex" style="gap:0 24px">
+    <div class="box ex" data-step="1" style="font-size:17px"><span class="onglet">a — à compléter</span>
+      <p>Le triangle RST est rectangle en S et <span class="ang">SRT</span> = 35°. Calcule <span class="ang">RTS</span>.</p>
+      <p><span class="ang">RST</span> = <input class="trou" data-rep="90" data-rev="2">°, donc <span class="ang">RTS</span> = 180° − 90° − 35° = <input class="trou" data-rep="55" data-rev="2">°.</p></div>
+    <div class="box ex" data-step="1" style="font-size:17px"><span class="onglet">b — à compléter</span>
+      <p>Le triangle EFG est isocèle en E et <span class="ang">FEG</span> = 40°. Calcule <span class="ang">EFG</span> et <span class="ang">EGF</span>.</p>
+      <p>Les angles à la base sont égaux, donc <span class="ang">EFG</span> = <span class="ang">EGF</span> = (180° − 40°) ÷ 2 = <input class="trou" data-rep="70" data-rev="3">°.</p></div>
+    <div class="box ex" data-step="1" style="font-size:17px"><span class="onglet">c — à compléter</span>
+      <p>Le triangle IJK est isocèle en I et <span class="ang">IJK</span> = 65°. Calcule <span class="ang">JIK</span>.</p>
+      <p><span class="ang">IJK</span> = <span class="ang">IKJ</span> = 65° (angles à la base), donc <span class="ang">JIK</span> = 180° − 65° − 65° = <input class="trou" data-rep="50" data-rev="4">°.</p></div>
+    <div class="box ex" data-step="1" style="font-size:17px"><span class="onglet">d — à compléter</span>
+      <p>Explique pourquoi chaque angle d’un triangle équilatéral mesure 60°.</p>
+      <p>Ses 3 angles sont égaux et leur somme est 180°, donc chacun mesure 180° ÷ 3 = <input class="trou" data-rep="60" data-rev="5">°.</p></div>
+  </div>
+  <div class="concl" data-step="6" style="margin-top:12px;font-size:18px">Et Lina ? 90° + 60° + 50° = 200° : ce n’est pas 180°. Ce triangle n’existe pas, ce n’est pas sa faute !</div>
+</section>
+
+<!-- ============ À TOI : CALCULER ============ -->
+<section class="slide" id="s-calcjeu" data-titre="À toi : calcule l’angle">
+  <header><span class="chip jaune">À toi</span><h2>Calcule l’angle demandé</h2></header>
+  <div class="cols egal jeu">
+    <div class="col">
+      <div class="question" id="ca-q"></div>
+      <div class="saisie"><span id="ca-inc"></span> = <input id="ca-in" inputmode="numeric" autocomplete="off"> ° <button class="btn pri" id="ca-ok">Vérifier</button><button class="btn" id="ca-new">Autre triangle</button></div>
+      <div class="retour" id="ca-ret"></div>
+      <p class="score" id="ca-score"></p>
+    </div>
+    <div class="col"><div class="fig" style="height:520px"><svg id="fig-ca" viewBox="0 0 600 520"></svg></div></div>
+  </div>
+</section>
+
+<!-- ============ QUAND IL MANQUE UN ANGLE ============ -->
+<section class="slide" id="s-manque" data-titre="Construire quand il manque un angle">
+  <header><span class="chip orange">À compléter</span><h2>Construire quand il manque un angle</h2></header>
+  <div class="cols jeu" style="grid-template-columns:470px 1fr">
+    <div class="col" style="gap:8px">
+      <p class="enonce">Construis le triangle ABC isocèle en A tel que <b>BC = 5 cm</b> et <span class="ang">BAC</span> = <b>80°</b>.</p>
+      <div class="box ex compact" style="font-size:17px"><span class="onglet">1. Je calcule les angles qui manquent</span>
+        <p>ABC est isocèle en A, donc <span class="ang">ABC</span> = <span class="ang">ACB</span>.</p>
+        <p><span class="ang">ABC</span> = (180° − 80°) ÷ 2 = <input class="trou" data-rep="50" data-rev="1">°.</p></div>
+      <p class="note" style="font-size:16px">2. Je trace une figure à main levée codée. 3. Je construis en vraie grandeur : c’est la méthode « un côté et ses deux angles ».</p>
+      <ol class="etapes" id="mq-etapes"></ol>
+      <div class="retour compact" id="mq-ret"></div>
+      <div class="rangee"><button class="btn" id="mq-raz">Recommencer</button><button class="btn" id="mq-sol">Voir la solution</button></div>
+    </div>
+    <div class="col"><div class="fig" style="height:580px"><svg id="fig-mq" viewBox="0 0 700 580"></svg></div></div>
+  </div>
+</section>
+
+<!-- ============ MÉDIATRICES ============ -->
+<section class="slide" id="s-medi" data-titre="Médiatrices et cercle circonscrit">
+  <header><span class="chip">V · Cercle circonscrit</span><h2>Pourquoi les médiatrices se coupent en un point ?</h2></header>
+  <p class="texte"><b>Rappel :</b> la médiatrice d’un segment est la droite perpendiculaire à ce segment en son milieu. C’est l’ensemble des points situés à égale distance des extrémités du segment.</p>
+  <p class="texte" style="margin-top:12px">O est le point d’intersection des médiatrices de [AB] et de [AC]. Complète le schéma.</p>
+  <div class="chaine" style="margin-top:16px">
+    <div class="bulle">O est sur la médiatrice de [AB]</div><div class="fl">→</div><div class="bulle">OA = <input class="trou" data-rep="OB|BO" data-rev="1"></div><div></div><div></div>
+    <div></div><div></div><div></div><div class="fl" data-step="3">→</div><div class="bulle" data-step="3" style="grid-row:span 1">OB = OC</div>
+    <div class="bulle" data-step="2">O est sur la médiatrice de [AC]</div><div class="fl" data-step="2">→</div><div class="bulle" data-step="2">OA = <input class="trou" data-rep="OC|CO" data-rev="2"></div><div></div><div></div>
+  </div>
+  <div class="concl" data-step="4" style="margin-top:16px">OB = OC, donc O est sur la médiatrice de [BC] : les trois médiatrices passent par O.</div>
+  <p class="note" data-step="4" style="margin-top:8px">Les deux premières flèches utilisent la propriété de la médiatrice ; la dernière utilise sa réciproque.</p>
+</section>
+
+<!-- ============ CERCLE CIRCONSCRIT ============ -->
+<section class="slide" id="s-circ" data-titre="Le cercle circonscrit">
+  <header><span class="chip">V · Cercle circonscrit</span><h2>Le cercle circonscrit</h2></header>
+  <div class="cols jeu">
+    <div class="col">
+      <div class="box prop" style="font-size:18px"><span class="onglet">Propriété</span>
+        <p>Les trois médiatrices des côtés d’un triangle sont concourantes : elles se coupent en un même point O, qui est à la même distance des trois sommets : OA = OB = OC.</p></div>
+      <div class="box def" data-step="1" style="font-size:18px"><span class="onglet">Définition</span>
+        <p>Le cercle de centre O qui passe par les trois sommets est le <b>cercle circonscrit</b> au triangle.</p></div>
+      <div class="box meth" data-step="2" style="font-size:18px"><span class="onglet">Méthode : construire le cercle circonscrit</span>
+        <ol><li>Je trace les médiatrices de deux côtés.</li><li>Leur point d’intersection O est le centre du cercle.</li><li>Je trace le cercle de centre O qui passe par A.</li></ol></div>
+      <p class="note">Déplace A, B ou C : les médiatrices restent concourantes.</p>
+    </div>
+    <div class="col">
+      <div class="fig" style="height:530px"><svg id="fig-circ" viewBox="0 0 620 530" style="touch-action:none"></svg></div>
+      <p class="texte" id="circ-lec" style="text-align:center;font-weight:700;margin-top:8px"></p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ ATELIER CERCLE CIRCONSCRIT ============ -->
+<section class="slide" id="s-circat" data-titre="Exemple : le cercle circonscrit à RST">
+  <header><span class="chip orange">Exemple — à compléter</span><h2>Le cercle circonscrit au triangle RST</h2></header>
+  <div class="cols jeu" style="grid-template-columns:460px 1fr">
+    <div class="col" style="gap:8px">
+      <p class="enonce">Construis le cercle circonscrit à RST (laisse les traits de construction) ; O est son centre.</p>
+      <ol class="etapes" id="ci-etapes" style="font-size:15px"></ol>
+      <div class="retour compact" id="ci-ret"></div>
+      <div class="rangee"><button class="btn" id="ci-gom">Gommer</button><button class="btn" id="ci-raz">Recommencer</button><button class="btn" id="ci-sol">Voir la solution</button></div>
+      <p class="texte" style="font-size:19px">Je mesure le rayon : OR ≈ <input class="trou" data-rep="2,3" data-rev="1"> cm</p>
+    </div>
+    <div class="col"><div class="fig" style="height:580px"><svg id="fig-ci" viewBox="0 0 700 580"></svg></div></div>
+  </div>
+</section>
+
+<!-- ============ BILAN ============ -->
+<section class="slide" id="s-bilan" data-titre="Ce qu’il faut retenir">
+  <header><span class="chip vert">Bilan</span><h2>Ce qu’il faut retenir</h2></header>
+  <div class="cartes">
+    <div class="carte" data-step="1"><h3>Vocabulaire</h3>Sommets, côtés, angles. [BC] est le côté <b>opposé</b> au sommet A.</div>
+    <div class="carte" data-step="2" style="border-top-color:var(--violet)"><h3>Construire</h3>3 côtés : compas. 2 côtés et l’angle compris, ou 1 côté et 2 angles : rapporteur.</div>
+    <div class="carte" data-step="3" style="border-top-color:var(--orange)"><h3>Particuliers</h3>Rectangle : un angle droit. Isocèle : 2 côtés égaux, 2 angles à la base égaux. Équilatéral : 3 côtés, 3 angles de 60°.</div>
+    <div class="carte" data-step="4" style="border-top-color:var(--rouge)"><h3>Somme</h3>Â + B̂ + Ĉ = 180°.<div class="calc" style="font-weight:700;color:var(--bleu-fonce);margin-top:8px">180° − 48° − 75° = 57°</div></div>
+    <div class="carte" data-step="5" style="border-top-color:var(--vert)"><h3>Cercle circonscrit</h3>Centre : l’intersection des médiatrices. Il passe par les trois sommets.</div>
+  </div>
+  <div class="box prop" data-step="6" style="margin-top:30px"><span class="onglet">Le réflexe du chapitre</span>
+    <p>Avant de construire, une <b>figure à main levée codée</b>, avec toutes les mesures. Avant de calculer un angle, je dis <b>quelle propriété</b> j’utilise.</p></div>
+  <div class="liens">
+    <a class="btn pri" href="../../../exerciseurs/triangles-6e/">S’entraîner avec l’exerciseur →</a>
+    <a class="btn" href="../../../pdf/6e/ch9-cours.pdf" target="_blank" rel="noopener">Le cours à imprimer (PDF)</a>
+  </div>
+</section>
+
+<canvas id="pen" width="1280" height="720"></canvas>
+<div id="bar">
+  <a class="tb" href="../../../niveau.html?n=6e" title="Revenir à la page Sixième">← Sixième</a>
+  <button class="tb" id="b-som" title="Sommaire (S)">☰</button>
+  <button class="tb" id="b-prev" title="Précédent (←)" aria-label="Précédent">◀</button>
+  <button class="tb" id="b-next" title="Suivant (→ ou espace)" aria-label="Suivant">▶</button>
+  <div id="dots"></div>
+  <span id="count"></span>
+  <button class="tb" id="b-pen" title="Stylo (P)" aria-label="Stylo">✎</button>
+  <button class="tb" id="b-clear" title="Effacer le dessin (X)" aria-label="Effacer le dessin">⌫</button>
+  <button class="tb" id="b-fs" title="Plein écran (F)" aria-label="Plein écran">⛶</button>
+  <button class="tb" id="b-help" title="Aide (H)" aria-label="Aide">?</button>
+</div>
+<div class="panneau" id="sommaire"><b>Sommaire</b><ol></ol></div>
+<div class="panneau" id="aide">
+  <kbd>→</kbd> ou <kbd>Espace</kbd> : étape suivante · <kbd>←</kbd> : étape précédente<br>
+  Tu peux aussi cliquer sur la diapo pour avancer.<br>
+  Cases en pointillés : tape ta réponse puis <kbd>Entrée</kbd> pour vérifier.<br>
+  Compas : pointe pour le déplacer, mine pour l’écartement, poignée ↻ pour tracer.<br>
+  Rapporteur : fais tourner la demi-droite violette, puis relâche.<br>
+  <kbd>P</kbd> stylo · <kbd>X</kbd> effacer le dessin · <kbd>S</kbd> sommaire<br>
+  <kbd>F</kbd> plein écran · <kbd>B</kbd> écran noir
+</div>
+</div></div>
+<div id="black"></div>
+
+<script src="../../moteur-cours.js?v=2026-11-26e"></script>
+<script src="../../constructions.js?v=2026-12-04c"></script>
+<script src="triangles.js?v=2026-12-04c"></script>
+</body>
+</html>

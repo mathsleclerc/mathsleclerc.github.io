@@ -201,7 +201,8 @@ const NIVEAUX = {
       {
         titre: "Chapitre 9 — Triangles",
         ressources: [
-          { type: "cours",     titre: "Cours — Triangles",                                     fichier: "pdf/6e/ch9-cours.pdf" },
+          { type: "cours",     titre: "Cours interactif — Triangles",                          lien: "cours/6e/triangles/" },
+          { type: "cours",     titre: "Cours — Triangles",                                     fichier: "pdf/6e/ch9-cours.pdf", detail: "Le même cours en PDF, à imprimer" },
           { type: "exercices", titre: "Feuille d'exercices n°1 : Vocabulaire et codage",       fichier: "pdf/6e/ch9-exercices-1.pdf" },
           { type: "exercices", titre: "Feuille d'exercices n°2 : Construire avec trois longueurs", fichier: "pdf/6e/ch9-exercices-2.pdf" },
           { type: "exercices", titre: "Feuille d'exercices n°3 : Construire avec des angles",  fichier: "pdf/6e/ch9-exercices-3.pdf" },
