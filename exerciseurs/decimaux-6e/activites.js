@@ -1,17 +1,20 @@
 /* =====================================================================
    EXERCISEUR « NOMBRES DÉCIMAUX » — 6e, chapitre 6
 
+   Les activités sont rangées comme les 7 feuilles d'exercices du chapitre.
    Jusqu'aux millièmes. Pour éviter les erreurs de calcul de l'ordinateur,
    les nombres sont manipulés en millièmes entiers (3,25 → 3250) et ne
-   sont convertis qu'à l'affichage. On parle d'arrondi ; graphiques dans
-   le premier quadrant, sans nombres négatifs.
+   sont convertis qu'à l'affichage. On parle d'arrondi (pas de troncature).
+   Correction case par case : q.solutions (voir moteur.js).
    ===================================================================== */
 
-const D1 = "Différentes représentations";
-const D2 = "Comparer, ranger, demi-droite graduée";
-const D3 = "Encadrer et intercaler";
-const D4 = "Valeurs approchées et arrondis";
-const D5 = "Graphique cartésien";
+const F1 = "Feuille 1 — Valeur des chiffres et décompositions";
+const F2 = "Feuille 2 — Fractions décimales et écriture à virgule";
+const F3 = "Feuille 3 — Pourcentage et nombre mixte";
+const F4 = "Feuille 4 — Décimaux sur une demi-droite graduée";
+const F5 = "Feuille 5 — Comparer, ranger, encadrer, intercaler";
+const F6 = "Feuille 6 — Arrondir un nombre décimal";
+const F7 = "Feuille 7 — Problèmes bilan";
 
 /* ---------- Écriture des nombres (en millièmes) ---------- */
 const d = m => ecrireNombre(Math.round(m) / 1000);                  // 3250 → « 3,25 »
@@ -113,71 +116,29 @@ function droite({ n = 10, debut, pas, etiquettes, point = null, lettre = "A", cl
   return res;
 }
 
-/* ---------- Repère cartésien (premier quadrant) ----------
-   xmax, ymax : bornes ; pasX, pasY : graduations ; tout en unités réelles */
-function repere({ xmax = 6, ymax = 5, pasX = 1, pasY = 1, nomX = "", nomY = "", etiqX = pasX, etiqY = pasY, largeur = 420, hauteur = 330, fin = 0 }) {
-  const g0 = { x: 52, y: hauteur - 42 }, lx = largeur - 80, ly = hauteur - 70;
-  const X = v => g0.x + v / xmax * lx, Y = v => g0.y - v / ymax * ly;
-  const s = svg("svg", { viewBox: `0 0 ${largeur} ${hauteur}`, width: largeur, height: hauteur, class: "repere", role: "img", "aria-label": "Repère" });
-  const pasGrille = fin || Math.min(pasX, pasY);
-  for (let v = 0; v <= xmax + 1e-9; v += fin || pasX) s.append(svg("line", { x1: X(v), y1: Y(0), x2: X(v), y2: Y(ymax), class: "grille" }));
-  for (let v = 0; v <= ymax + 1e-9; v += fin || pasY) s.append(svg("line", { x1: X(0), y1: Y(v), x2: X(xmax), y2: Y(v), class: "grille" }));
-  s.append(svg("line", { x1: X(0), y1: Y(0), x2: X(xmax) + 14, y2: Y(0), class: "axe-rep" }),
-    svg("line", { x1: X(0), y1: Y(0), x2: X(0), y2: Y(ymax) - 14, class: "axe-rep" }),
-    svg("path", { d: `M${X(xmax) + 18},${Y(0)} l-10,-5 v10 z`, class: "fleche-rep" }),
-    svg("path", { d: `M${X(0)},${Y(ymax) - 18} l-5,10 h10 z`, class: "fleche-rep" }));
-  for (let v = 0; v <= xmax + 1e-9; v += etiqX) s.append(svg("text", { x: X(v), y: Y(0) + 20, class: "rep-etiq" }, ecrireNombre(Math.round(v * 100) / 100)));
-  for (let v = etiqY; v <= ymax + 1e-9; v += etiqY) s.append(svg("text", { x: X(0) - 8, y: Y(v) + 5, class: "rep-etiq gauche" }, ecrireNombre(Math.round(v * 100) / 100)));
-  if (nomX) s.append(svg("text", { x: X(xmax) + 6, y: Y(0) - 10, class: "rep-nom droite-nom" }, nomX));
-  if (nomY) s.append(svg("text", { x: X(0) + 8, y: Y(ymax) - 8, class: "rep-nom" }, nomY));
-  return { svg: s, X, Y, pasGrille };
-}
-function pointRepere(r, x, y, nom, classe = "rep-point") {
-  const g = svg("g", { class: classe },
-    svg("line", { x1: r.X(x) - 6, y1: r.Y(y) - 6, x2: r.X(x) + 6, y2: r.Y(y) + 6 }),
-    svg("line", { x1: r.X(x) - 6, y1: r.Y(y) + 6, x2: r.X(x) + 6, y2: r.Y(y) - 6 }),
-    svg("text", { x: r.X(x) + 10, y: r.Y(y) - 8 }, nom));
-  r.svg.append(g);
-  return g;
-}
-
-/* Données de graphiques de la vie courante */
-function donneesGraphique() {
-  return choisir([
-    () => { const base = alea(8, 12); const t = [0, 2, 5, 8, 10, 11, 9, 6, 3].map(v => base + v);
-      return { titre: "Température relevée dans la journée", xs: [8, 9, 10, 11, 12, 13, 14, 15, 16], ys: t, nomX: "heure (h)", nomY: "température (°C)", uX: "h", uY: "°C", xmin: 8, pasX: 1, ymax: base + 14, pasY: 2,
-        question: (x, y) => [`Quelle température fait-il à ${x} h ?`, y, "°C"], inverse: (x, y) => [`À quelle heure la température est-elle de ${y} °C pour la première fois ?`, x, "h"] }; },
-    () => { const t = [50, 54, 58, 61, 64, 66, 68, 70, 72]; return { titre: "Taille d'un bébé selon son âge", xs: [0, 1, 2, 3, 4, 5, 6, 7, 8], ys: t, nomX: "âge (mois)", nomY: "taille (cm)", uX: "mois", uY: "cm", xmin: 0, pasX: 1, ymax: 80, pasY: 10, origineY: 40,
-        question: (x, y) => [`Quelle est la taille du bébé à ${x} mois ?`, y, "cm"], inverse: (x, y) => [`À quel âge le bébé mesure-t-il ${y} cm ?`, x, "mois"] }; },
-    () => { const t = [5, 20, 35, 50, 62, 74, 84, 92, 100]; return { titre: "Recharge d'un téléphone", xs: [0, 10, 20, 30, 40, 50, 60, 70, 80], ys: t, nomX: "durée (min)", nomY: "charge (%)", uX: "min", uY: "%", xmin: 0, pasX: 10, ymax: 100, pasY: 10,
-        question: (x, y) => [`Quelle est la charge après ${x} minutes ?`, y, "%"], inverse: (x, y) => [`Au bout de combien de minutes la charge atteint-elle ${y} % ?`, x, "min"] }; }
-  ])();
-}
-/* Graphique en ligne brisée : axes gradués avec les grandeurs et leurs unités */
-function graphique(D, { largeur = 440, hauteur = 320, petit = false } = {}) {
-  const x0 = D.xmin, n = D.xs.length - 1, y0 = D.origineY || 0;
-  const g0 = { x: petit ? 34 : 56, y: hauteur - (petit ? 24 : 44) }, lx = largeur - g0.x - (petit ? 12 : 40), ly = g0.y - (petit ? 12 : 36);
-  const X = v => g0.x + (v - x0) / (D.xs[n] - x0) * lx, Y = v => g0.y - (v - y0) / (D.ymax - y0) * ly;
-  const s = svg("svg", { viewBox: `0 0 ${largeur} ${hauteur}`, width: largeur, height: hauteur, class: "repere graphique" + (petit ? " petit" : ""), role: "img", "aria-label": D.titre });
-  for (const v of D.xs) s.append(svg("line", { x1: X(v), y1: Y(y0), x2: X(v), y2: Y(D.ymax), class: "grille" }));
-  for (let v = y0; v <= D.ymax; v += D.pasY) s.append(svg("line", { x1: X(x0), y1: Y(v), x2: X(D.xs[n]), y2: Y(v), class: "grille" }));
-  s.append(svg("line", { x1: X(x0), y1: Y(y0), x2: X(D.xs[n]) + 8, y2: Y(y0), class: "axe-rep" }), svg("line", { x1: X(x0), y1: Y(y0), x2: X(x0), y2: Y(D.ymax) - 8, class: "axe-rep" }));
-  if (!petit) {
-    for (const v of D.xs) s.append(svg("text", { x: X(v), y: Y(y0) + 18, class: "rep-etiq" }, String(v)));
-    for (let v = y0; v <= D.ymax; v += D.pasY) s.append(svg("text", { x: X(x0) - 8, y: Y(v) + 5, class: "rep-etiq gauche" }, String(v)));
-    s.append(svg("text", { x: X(D.xs[n]), y: Y(y0) + 36, class: "rep-nom droite-nom" }, D.nomX), svg("text", { x: X(x0) + 6, y: Y(D.ymax) - 16, class: "rep-nom" }, D.nomY));
-  }
-  s.append(svg("polyline", { points: D.xs.map((v, i) => `${X(v)},${Y(D.ys[i])}`).join(" "), class: "courbe" }));
-  D.xs.forEach((v, i) => s.append(svg("circle", { cx: X(v), cy: Y(D.ys[i]), r: petit ? 2.5 : 4, class: "courbe-point" })));
-  return { svg: s, X, Y };
+/* Plusieurs étiquettes à sélectionner */
+function selection(liste) {
+  const choisies = new Set();
+  let actif = true;
+  const boutons = liste.map((t, i) => {
+    const b = el("button", { type: "button", class: "btn etiquette-choix", "aria-pressed": "false" });
+    b.innerHTML = t;
+    b.addEventListener("click", () => {
+      if (!actif) return;
+      if (choisies.has(i)) choisies.delete(i); else choisies.add(i);
+      b.setAttribute("aria-pressed", String(choisies.has(i)));
+    });
+    return b;
+  });
+  return { noeud: el("div", { class: "etiquettes" }, ...boutons), choisies, boutons, bloquer: () => { actif = false; } };
 }
 
 const ACTIVITES = [
 
-  /* ================= Différentes représentations ================= */
+  /* ================= Feuille 1 ================= */
 
   {
-    groupe: D1,
+    groupe: F1,
     id: "tableau-numeration",
     titre: "Le tableau de numération",
     description: "Trouver le chiffre d'un rang, de part et d'autre de la virgule.",
@@ -208,7 +169,7 @@ const ACTIVITES = [
   },
 
   {
-    groupe: D1,
+    groupe: F1,
     id: "chiffre-ou-nombre",
     titre: "Chiffre ou nombre de… ?",
     description: "Le chiffre des dixièmes n'est pas le nombre de dixièmes.",
@@ -221,6 +182,7 @@ const ACTIVITES = [
       return {
         consigne: `Dans le nombre <strong>${d(m)}</strong>, quel est le ${veutChiffre ? "chiffre des" : "nombre de"} ${RANGS[r]} ?`,
         ligne: "[n]",
+        solutions: [attendu],
         verifier(v) {
           const res = verifierNombre(v[0], attendu);
           if (res.etat === "faux" && lireNombre(v[0]) === (veutChiffre ? n : c)) res.message = veutChiffre
@@ -235,7 +197,7 @@ const ACTIVITES = [
   },
 
   {
-    groupe: D1,
+    groupe: F1,
     id: "ecrire-en-chiffres",
     titre: "Écrire en chiffres",
     description: "12 unités et 7 centièmes, 305 millièmes…",
@@ -253,6 +215,7 @@ const ACTIVITES = [
       return {
         consigne: `Écris ce nombre avec une virgule :<br><em>« ${texte} »</em>`,
         ligne: "[d]",
+        solutions: [m / 1000],
         verifier(v) {
           const x = enMilliemes(v[0]);
           if (isNaN(x)) return { etat: "incomplet", message: "Écris un nombre." };
@@ -265,42 +228,7 @@ const ACTIVITES = [
   },
 
   {
-    groupe: D1,
-    id: "virgule-fraction",
-    titre: "Virgule et fraction décimale",
-    description: "4,39 = 439/100 et 327/100 = 3,27.",
-    generer() {
-      const k = alea(1, 3), den = 10 ** k;
-      let partie;
-      do partie = alea(1, den - 1); while (partie % 10 === 0); // le dernier chiffre après la virgule n'est pas un zéro
-      const v = (Math.random() < 0.25 ? 0 : alea(1, 40) * 1000) + partie * 10 ** (3 - k);
-      const num = v / 10 ** (3 - k);
-      if (Math.random() < 0.5) {
-        return {
-          consigne: "Écris ce nombre sous la forme d'une fraction décimale.",
-          ligne: `${d(v)} = [f]`,
-          verifier(x) {
-            const n = lireEntier(x[0].num), q = lireEntier(x[0].den);
-            if (isNaN(n) || isNaN(q)) return { etat: "incomplet", message: "Complète le numérateur et le dénominateur." };
-            if (!/^10*$/.test(String(q))) return { etat: "faux", message: "Une fraction décimale a pour dénominateur 10, 100, 1 000…" };
-            return Math.abs(n / q * 1000 - v) < 1e-6 ? { etat: "juste" } : { etat: "faux" };
-          },
-          indice: `Le dernier chiffre est celui des ${RANGS[-k]} : le dénominateur est ${ecrireNombre(den)}.`,
-          correction: `${d(v)} = ${ecrireNombre(num)} ${RANGS[-k]} = ${frac(ecrireNombre(num), ecrireNombre(den))}.`
-        };
-      }
-      return {
-        consigne: "Écris ce nombre avec une virgule.",
-        ligne: `${frac(ecrireNombre(num), ecrireNombre(den))} = [d]`,
-        verifier: x => verifierNombre(x[0], v / 1000),
-        indice: `${ecrireNombre(den)} au dénominateur : le chiffre des unités de ${ecrireNombre(num)} devient le chiffre des ${RANGS[-k]}.`,
-        correction: `${frac(ecrireNombre(num), ecrireNombre(den))} = ${ecrireNombre(num)} ${RANGS[-k]} = ${d(v)}.`
-      };
-    }
-  },
-
-  {
-    groupe: D1,
+    groupe: F1,
     id: "decompositions",
     titre: "Décompositions",
     description: "63,58 = 60 + 3 + 0,5 + 0,08, ou avec des fractions décimales.",
@@ -313,6 +241,7 @@ const ACTIVITES = [
         return {
           consigne: "Complète la décomposition additive.",
           ligne: `${d(m)} = ` + rangs.map(r => trous.includes(r) ? "[d]" : d(terme(r))).join(" + "),
+          solutions: rangs.filter(r => trous.includes(r)).map(r => terme(r) / 1000),
           verifier(v) {
             const x = v.map(enMilliemes);
             if (x.some(isNaN)) return { etat: "incomplet", message: "Complète toutes les cases." };
@@ -327,6 +256,7 @@ const ACTIVITES = [
       return {
         consigne: "Complète avec une fraction décimale.",
         ligne: `${d(m)} = ${ecrireNombre(e)} + [f/1000]`,
+        solutions: [{ num: f, den: 1000 }],
         verifier: v => verifierNombre(v[0].num, f),
         indice: "La partie décimale, écrite en millièmes.",
         correction: `${d(m)} = ${ecrireNombre(e)} + ${frac(f, "1 000")} (${f} millièmes).`
@@ -335,116 +265,7 @@ const ACTIVITES = [
   },
 
   {
-    groupe: D1,
-    id: "nombre-mixte",
-    titre: "Nombre mixte",
-    description: "3,4 = 3 + 4/10 ; 2 + 3/4 = 2,75.",
-    generer() {
-      const cas = choisir(["vers-mixte", "vers-mixte", "vers-decimal", "simples"]);
-      if (cas === "vers-mixte") {
-        const k = alea(1, 2), den = 10 ** k, e = alea(1, 20), n = k === 1 ? alea(1, 9) : alea(1, 99);
-        const m = e * 1000 + n * 10 ** (3 - k);
-        return {
-          consigne: "Écris ce nombre comme la somme d'un entier et d'une fraction décimale inférieure à 1.",
-          ligne: `${d(m)} = [n] + [f/${den}]`,
-          verifier(v) {
-            const a = lireEntier(v[0]), b = lireEntier(v[1].num);
-            if (isNaN(a) || isNaN(b)) return { etat: "incomplet", message: "Complète les deux cases." };
-            return a === e && b === n ? { etat: "juste" } : { etat: "faux" };
-          },
-          indice: "La partie entière est avant la virgule ; la partie décimale s'écrit en dixièmes ou en centièmes.",
-          correction: `${d(m)} = ${e} + ${frac(n, den)}.`
-        };
-      }
-      if (cas === "vers-decimal") {
-        const e = alea(1, 20), k = alea(1, 3), den = 10 ** k, n = alea(1, den - 1);
-        const m = e * 1000 + n * 10 ** (3 - k);
-        return {
-          consigne: "Écris ce nombre avec une virgule.",
-          ligne: `${e} + ${frac(n, ecrireNombre(den))} = [d]`,
-          verifier: v => verifierNombre(v[0], m / 1000),
-          indice: `${frac(n, ecrireNombre(den))} = ${ecrireNombre(n)} ${RANGS[-k]}.`,
-          correction: `${e} + ${frac(n, ecrireNombre(den))} = ${d(m)}.`
-        };
-      }
-      const [a, b, val] = choisir([[1, 2, 500], [1, 4, 250], [3, 4, 750], [1, 5, 200], [2, 5, 400], [3, 5, 600], [4, 5, 800]]);
-      const e = alea(1, 15);
-      return {
-        consigne: "Écris ce nombre avec une virgule.",
-        ligne: `${e} + ${frac(a, b)} = [d]`,
-        verifier: v => verifierNombre(v[0], e + val / 1000),
-        indice: `Écris d'abord ${frac(a, b)} avec le dénominateur 10 ou 100.`,
-        correction: `${frac(a, b)} = ${d(val)}, donc ${e} + ${frac(a, b)} = ${d(e * 1000 + val)}.`
-      };
-    }
-  },
-
-  {
-    groupe: D1,
-    id: "pourcentages",
-    titre: "Décimaux, fractions et pourcentages",
-    description: "0,25 = 25 % = 1/4 ; 0,07 = 7 %.",
-    generer() {
-      const cas = choisir(["relier", "vers-pourcent", "vers-decimal", "fraction"]);
-      const usuels = [[500, "50 %", frac(1, 2)], [250, "25 %", frac(1, 4)], [750, "75 %", frac(3, 4)], [100, "10 %", frac(1, 10)], [200, "20 %", frac(1, 5)], [1000, "100 %", "1"]];
-      if (cas === "relier") {
-        const choix = melanger([...usuels]).slice(0, 5);
-        const r = relier(choix.map(([m]) => ({ html: d(m), cle: m })), choix.map(([m, p]) => ({ html: p, cle: m })));
-        return {
-          consigne: "Relie chaque nombre décimal au pourcentage égal.",
-          figure: r.noeud,
-          verifier: r.verifier,
-          indice: "Un pourcentage, c'est un nombre de centièmes : 25 % = 25 centièmes = 0,25.",
-          correction: choix.map(([m, p, f]) => `${d(m)} = ${p} = ${f}`).join(" ; ") + ".",
-          surCorrection: r.corriger,
-          bloquer: r.bloquer
-        };
-      }
-      if (cas === "vers-pourcent") {
-        const t = choisir([alea(1, 9), alea(11, 99), alea(11, 99), 120, 150]);
-        return {
-          consigne: "Écris ce nombre sous forme d'un pourcentage.",
-          ligne: `${d(t * 10)} = [n] %`,
-          verifier(v) {
-            const r = verifierNombre(v[0], t);
-            if (r.etat === "faux" && t < 10 && lireNombre(v[0]) === t * 10) r.message = `${d(t * 10)}, c'est ${t} centième${t > 1 ? "s" : ""}, donc ${t} %.`;
-            return r;
-          },
-          indice: "Un pourcentage est un nombre de centièmes.",
-          correction: `${d(t * 10)} = ${frac(t, 100)} = ${t} %.`
-        };
-      }
-      if (cas === "vers-decimal") {
-        const t = choisir([alea(1, 9), alea(11, 99), alea(11, 99)]);
-        return {
-          consigne: "Écris ce pourcentage avec une virgule.",
-          ligne: `${t} % = [d]`,
-          verifier(v) {
-            const r = verifierNombre(v[0], t / 100);
-            if (r.etat === "faux" && t < 10 && lireNombre(v[0]) === t / 10) r.message = `${t} % = ${t} centièmes = ${d(t * 10)}, et non ${t} dixièmes.`;
-            return r;
-          },
-          indice: `${t} % = ${frac(t, 100)}.`,
-          correction: `${t} % = ${frac(t, 100)} = ${d(t * 10)}.`
-        };
-      }
-      const [m, p, f] = choisir(usuels.slice(0, 5));
-      return {
-        consigne: "Complète.",
-        ligne: `${f} = [d] = [n] %`,
-        verifier(v) {
-          const a = lireNombre(v[0]), b = lireNombre(v[1]);
-          if (isNaN(a) || isNaN(b)) return { etat: "incomplet", message: "Complète les deux cases." };
-          return Math.round(a * 1000) === m && b === m / 10 ? { etat: "juste" } : { etat: "faux" };
-        },
-        indice: "Écris d'abord la fraction avec le dénominateur 100.",
-        correction: `${f} = ${frac(m / 10, 100)} = ${d(m)} = ${p}.`
-      };
-    }
-  },
-
-  {
-    groupe: D1,
+    groupe: F1,
     id: "bon-zero",
     titre: "Où mettre les zéros ?",
     description: "3,40 = 3,4 mais 3,04 ≠ 3,4.",
@@ -470,10 +291,334 @@ const ACTIVITES = [
     }
   },
 
-  /* ================= Comparer, ranger, demi-droite ================= */
+  /* ================= Feuille 2 ================= */
 
   {
-    groupe: D2,
+    groupe: F2,
+    id: "virgule-fraction",
+    titre: "Virgule et fraction décimale",
+    description: "4,39 = 439/100 et 327/100 = 3,27.",
+    generer() {
+      const k = alea(1, 3), den = 10 ** k;
+      let partie;
+      do partie = alea(1, den - 1); while (partie % 10 === 0); // le dernier chiffre après la virgule n'est pas un zéro
+      const v = (Math.random() < 0.25 ? 0 : alea(1, 40) * 1000) + partie * 10 ** (3 - k);
+      const num = v / 10 ** (3 - k);
+      if (Math.random() < 0.5) {
+        return {
+          consigne: "Écris ce nombre sous la forme d'une fraction décimale.",
+          ligne: `${d(v)} = [f]`,
+          solutions: [{ num, den }],
+          verifier(x) {
+            const n = lireEntier(x[0].num), q = lireEntier(x[0].den);
+            if (isNaN(n) || isNaN(q)) return { etat: "incomplet", message: "Complète le numérateur et le dénominateur." };
+            if (!/^10*$/.test(String(q))) return { etat: "faux", message: "Une fraction décimale a pour dénominateur 10, 100, 1 000…" };
+            return Math.abs(n / q * 1000 - v) < 1e-6 ? { etat: "juste" } : { etat: "faux" };
+          },
+          indice: `Le dernier chiffre est celui des ${RANGS[-k]} : le dénominateur est ${ecrireNombre(den)}.`,
+          correction: `${d(v)} = ${ecrireNombre(num)} ${RANGS[-k]} = ${frac(ecrireNombre(num), ecrireNombre(den))}.`
+        };
+      }
+      return {
+        consigne: "Écris ce nombre avec une virgule.",
+        ligne: `${frac(ecrireNombre(num), ecrireNombre(den))} = [d]`,
+        solutions: [v / 1000],
+        verifier: x => verifierNombre(x[0], v / 1000),
+        indice: `${ecrireNombre(den)} au dénominateur : le chiffre des unités de ${ecrireNombre(num)} devient le chiffre des ${RANGS[-k]}.`,
+        correction: `${frac(ecrireNombre(num), ecrireNombre(den))} = ${ecrireNombre(num)} ${RANGS[-k]} = ${d(v)}.`
+      };
+    }
+  },
+
+  {
+    groupe: F2,
+    id: "fraction-decimale-ou-pas",
+    titre: "Fraction décimale ou pas ?",
+    description: "Son dénominateur doit être 10, 100, 1 000…",
+    generer() {
+      const bonnes = melanger([[alea(1, 9), 10], [alea(11, 99), 100], [alea(101, 999), 1000], [alea(11, 99), 10], [alea(1, 9), 100]]).slice(0, alea(2, 4));
+      const pieges = melanger([[alea(1, 9), 20], [10, alea(3, 9)], [alea(1, 4), 5], [100, alea(3, 9)], [alea(1, 9), 50], [alea(1, 3) * 2 + 1, 2]]).slice(0, 6 - bonnes.length);
+      const items = melanger([...bonnes.map(f => ({ f, ok: true })), ...pieges.map(f => ({ f, ok: false }))]);
+      const sel = selection(items.map(({ f }) => frac(ecrireNombre(f[0]), ecrireNombre(f[1]))));
+      const bons = items.map((it, i) => it.ok ? i : -1).filter(i => i >= 0);
+      return {
+        consigne: "Clique sur <strong>toutes</strong> les fractions décimales, puis valide.",
+        figure: sel.noeud,
+        verifier() {
+          if (!sel.choisies.size) return { etat: "incomplet", message: "Clique sur au moins une fraction." };
+          const intrus = [...sel.choisies].filter(i => !items[i].ok);
+          if (intrus.length) return { etat: "faux", message: `${frac(ecrireNombre(items[intrus[0]].f[0]), ecrireNombre(items[intrus[0]].f[1]))} n'est pas une fraction décimale : regarde son dénominateur.` };
+          return sel.choisies.size === bons.length ? { etat: "juste" } : { etat: "faux", message: "Il en manque." };
+        },
+        indice: "Ne regarde que le dénominateur : 10, 100, 1 000… Le numérateur peut être n'importe quel entier.",
+        correction: `Les fractions décimales sont ${bons.map(i => frac(ecrireNombre(items[i].f[0]), ecrireNombre(items[i].f[1]))).join(" ; ")} : leur dénominateur est 10, 100 ou 1 000.`,
+        surCorrection() { sel.boutons.forEach((b, i) => b.classList.toggle("bonne", items[i].ok)); },
+        bloquer: sel.bloquer
+      };
+    }
+  },
+
+  {
+    groupe: F2,
+    id: "egalites-fractions",
+    titre: "Dixièmes, centièmes, millièmes",
+    description: "0,5 = 5/10 = 50/100 ; 3/10 = 30/100 = 300/1 000.",
+    generer() {
+      const cas = choisir(["virgule-10", "virgule-100", "fraction"]);
+      if (cas === "virgule-10") {
+        const m = (Math.random() < 0.5 ? 0 : alea(1, 9) * 1000) + alea(1, 9) * 100; // 0,5 ou 2,4
+        return {
+          consigne: "Complète les égalités.",
+          ligne: `${d(m)} = [f/10] = [f/100]`,
+          solutions: [{ num: m / 100, den: 10 }, { num: m / 10, den: 100 }],
+          verifier(v) {
+            const a = lireEntier(v[0].num), b = lireEntier(v[1].num);
+            if (isNaN(a) || isNaN(b)) return { etat: "incomplet", message: "Complète les deux numérateurs." };
+            return a === m / 100 && b === m / 10 ? { etat: "juste" } : { etat: "faux" };
+          },
+          indice: `${d(m)}, c'est combien de dixièmes ? Et 1 dixième = 10 centièmes.`,
+          correction: `${d(m)} = ${m / 100} dixièmes = ${m / 10} centièmes, donc ${d(m)} = ${frac(m / 100, 10)} = ${frac(m / 10, 100)}.`
+        };
+      }
+      if (cas === "virgule-100") {
+        const m = alea(0, 9) * 1000 + alea(1, 99) * 10;
+        return {
+          consigne: "Complète les égalités.",
+          ligne: `${d(m)} = [f/100] = [f/1000]`,
+          solutions: [{ num: m / 10, den: 100 }, { num: m, den: 1000 }],
+          verifier(v) {
+            const a = lireEntier(v[0].num), b = lireEntier(v[1].num);
+            if (isNaN(a) || isNaN(b)) return { etat: "incomplet", message: "Complète les deux numérateurs." };
+            return a === m / 10 && b === m ? { etat: "juste" } : { etat: "faux" };
+          },
+          indice: `${d(m)}, c'est combien de centièmes ? Et 1 centième = 10 millièmes.`,
+          correction: `${d(m)} = ${ecrireNombre(m / 10)} centièmes = ${ecrireNombre(m)} millièmes, donc ${d(m)} = ${frac(ecrireNombre(m / 10), 100)} = ${frac(ecrireNombre(m), "1 000")}.`
+        };
+      }
+      const a = alea(1, 9);
+      return {
+        consigne: "Complète les égalités.",
+        ligne: `${frac(a, 10)} = [f/100] = [f/1000]`,
+        solutions: [{ num: a * 10, den: 100 }, { num: a * 100, den: 1000 }],
+        verifier(v) {
+          const x = lireEntier(v[0].num), y = lireEntier(v[1].num);
+          if (isNaN(x) || isNaN(y)) return { etat: "incomplet", message: "Complète les deux numérateurs." };
+          return x === a * 10 && y === a * 100 ? { etat: "juste" } : { etat: "faux" };
+        },
+        indice: "1 dixième = 10 centièmes = 100 millièmes.",
+        correction: `${a} dixième${a > 1 ? "s" : ""} = ${a * 10} centièmes = ${a * 100} millièmes : ${frac(a, 10)} = ${frac(a * 10, 100)} = ${frac(a * 100, "1 000")} = ${d(a * 100)}.`
+      };
+    }
+  },
+
+  /* ================= Feuille 3 ================= */
+
+  {
+    groupe: F3,
+    id: "nombre-mixte",
+    titre: "Nombre mixte",
+    description: "3,4 = 3 + 4/10 ; 2 + 3/4 = 2,75.",
+    generer() {
+      const cas = choisir(["vers-mixte", "vers-mixte", "vers-decimal", "simples"]);
+      if (cas === "vers-mixte") {
+        const k = alea(1, 2), den = 10 ** k, e = alea(1, 20), n = k === 1 ? alea(1, 9) : alea(1, 99);
+        const m = e * 1000 + n * 10 ** (3 - k);
+        return {
+          consigne: "Écris ce nombre comme la somme d'un entier et d'une fraction décimale inférieure à 1.",
+          ligne: `${d(m)} = [n] + [f/${den}]`,
+          solutions: [e, { num: n, den }],
+          verifier(v) {
+            const a = lireEntier(v[0]), b = lireEntier(v[1].num);
+            if (isNaN(a) || isNaN(b)) return { etat: "incomplet", message: "Complète les deux cases." };
+            return a === e && b === n ? { etat: "juste" } : { etat: "faux" };
+          },
+          indice: "La partie entière est avant la virgule ; la partie décimale s'écrit en dixièmes ou en centièmes.",
+          correction: `${d(m)} = ${e} + ${frac(n, den)}.`
+        };
+      }
+      if (cas === "vers-decimal") {
+        const e = alea(1, 20), k = alea(1, 3), den = 10 ** k, n = alea(1, den - 1);
+        const m = e * 1000 + n * 10 ** (3 - k);
+        return {
+          consigne: "Écris ce nombre avec une virgule.",
+          ligne: `${e} + ${frac(n, ecrireNombre(den))} = [d]`,
+          solutions: [m / 1000],
+          verifier: v => verifierNombre(v[0], m / 1000),
+          indice: `${frac(n, ecrireNombre(den))} = ${ecrireNombre(n)} ${RANGS[-k]}.`,
+          correction: `${e} + ${frac(n, ecrireNombre(den))} = ${d(m)}.`
+        };
+      }
+      const [a, b, val] = choisir([[1, 2, 500], [1, 4, 250], [3, 4, 750], [1, 5, 200], [2, 5, 400], [3, 5, 600], [4, 5, 800]]);
+      const e = alea(1, 15);
+      return {
+        consigne: "Écris ce nombre avec une virgule.",
+        ligne: `${e} + ${frac(a, b)} = [d]`,
+        solutions: [(e * 1000 + val) / 1000],
+        verifier: v => verifierNombre(v[0], e + val / 1000),
+        indice: `Écris d'abord ${frac(a, b)} avec le dénominateur 10 ou 100.`,
+        correction: `${frac(a, b)} = ${d(val)}, donc ${e} + ${frac(a, b)} = ${d(e * 1000 + val)}.`
+      };
+    }
+  },
+
+  {
+    groupe: F3,
+    id: "pourcentages",
+    titre: "Décimaux, fractions et pourcentages",
+    description: "0,25 = 25 % = 1/4 ; 0,07 = 7 %.",
+    generer() {
+      const cas = choisir(["relier", "vers-pourcent", "vers-decimal", "fraction"]);
+      const usuels = [[500, "50 %", frac(1, 2)], [250, "25 %", frac(1, 4)], [750, "75 %", frac(3, 4)], [100, "10 %", frac(1, 10)], [200, "20 %", frac(1, 5)], [1000, "100 %", "1"]];
+      if (cas === "relier") {
+        const choix = melanger([...usuels]).slice(0, 5);
+        const r = relier(choix.map(([m]) => ({ html: d(m), cle: m })), choix.map(([m, p]) => ({ html: p, cle: m })));
+        return {
+          consigne: "Relie chaque nombre décimal au pourcentage égal.",
+          figure: r.noeud,
+          verifier: r.verifier,
+          indice: "Un pourcentage, c'est un nombre de centièmes : 25 % = 25 centièmes = 0,25.",
+          correction: choix.map(([m, p, f]) => `${d(m)} = ${p} = ${f}`).join(" ; ") + ".",
+          surCorrection: r.corriger,
+          bloquer: r.bloquer
+        };
+      }
+      if (cas === "vers-pourcent") {
+        const t = choisir([alea(1, 9), alea(11, 99), alea(11, 99), 120, 150]);
+        return {
+          consigne: "Écris ce nombre sous forme d'un pourcentage.",
+          ligne: `${d(t * 10)} = [n] %`,
+          solutions: [t],
+          verifier(v) {
+            const r = verifierNombre(v[0], t);
+            if (r.etat === "faux" && t < 10 && lireNombre(v[0]) === t * 10) r.message = `${d(t * 10)}, c'est ${t} centième${t > 1 ? "s" : ""}, donc ${t} %.`;
+            return r;
+          },
+          indice: "Un pourcentage est un nombre de centièmes.",
+          correction: `${d(t * 10)} = ${frac(t, 100)} = ${t} %.`
+        };
+      }
+      if (cas === "vers-decimal") {
+        const t = choisir([alea(1, 9), alea(11, 99), alea(11, 99)]);
+        return {
+          consigne: "Écris ce pourcentage avec une virgule.",
+          ligne: `${t} % = [d]`,
+          solutions: [t / 100],
+          verifier(v) {
+            const r = verifierNombre(v[0], t / 100);
+            if (r.etat === "faux" && t < 10 && lireNombre(v[0]) === t / 10) r.message = `${t} % = ${t} centièmes = ${d(t * 10)}, et non ${t} dixièmes.`;
+            return r;
+          },
+          indice: `${t} % = ${frac(t, 100)}.`,
+          correction: `${t} % = ${frac(t, 100)} = ${d(t * 10)}.`
+        };
+      }
+      const [m, p, f] = choisir(usuels.slice(0, 5));
+      return {
+        consigne: "Complète.",
+        ligne: `${f} = [d] = [n] %`,
+        solutions: [m / 1000, m / 10],
+        verifier(v) {
+          const a = lireNombre(v[0]), b = lireNombre(v[1]);
+          if (isNaN(a) || isNaN(b)) return { etat: "incomplet", message: "Complète les deux cases." };
+          return Math.round(a * 1000) === m && b === m / 10 ? { etat: "juste" } : { etat: "faux" };
+        },
+        indice: "Écris d'abord la fraction avec le dénominateur 100.",
+        correction: `${f} = ${frac(m / 10, 100)} = ${d(m)} = ${p}.`
+      };
+    }
+  },
+
+  /* ================= Feuille 4 ================= */
+
+  {
+    groupe: F4,
+    id: "lire-abscisse",
+    titre: "Lire une abscisse",
+    description: "Demi-droite graduée au dixième ou au centième.",
+    generer() {
+      const pas = choisir([100, 100, 10, 50, 20]); // 0,1 ; 0,01 ; 0,05 ; 0,02
+      const debut = pas === 10 ? alea(10, 99) * 100 : pas === 100 ? alea(0, 12) * 1000 : alea(1, 9) * 1000;
+      const lettre = choisir("ABCDEFGHKM".split(""));
+      const t = choisir([1, 2, 3, 4, 6, 7, 8, 9]);
+      const dr = droite({ debut, pas, etiquettes: [0, 10], point: t, lettre, principales: 5 });
+      const v = debut + t * pas;
+      return {
+        consigne: `Quelle est l'abscisse du point ${lettre} ?`,
+        figure: dr.svg,
+        ligne: `${lettre}&thinsp;( [d] )`,
+        solutions: [v / 1000],
+        verifier(x) {
+          const r = verifierNombre(x[0], v / 1000);
+          if (r.etat === "faux" && lireNombre(x[0]) === t) r.message = "Tu as compté les graduations : il faut les multiplier par la valeur d'une graduation.";
+          return r;
+        },
+        indice: `Entre ${d(debut)} et ${d(debut + 10 * pas)}, il y a 10 intervalles : une graduation vaut ${d(10 * pas)} ÷ 10.`,
+        correction: `Une graduation vaut ${d(pas)}. ${lettre} est à ${t} graduation${t > 1 ? "s" : ""} de ${d(debut)} : ${d(debut)} + ${t} × ${d(pas)} = ${d(v)}.`
+      };
+    }
+  },
+
+  {
+    groupe: F4,
+    id: "placer-point",
+    titre: "Placer un point",
+    description: "Cliquer sur la demi-droite pour placer W(5,65).",
+    generer() {
+      const pas = choisir([100, 10, 50]);
+      const debut = pas === 10 ? alea(10, 99) * 100 : alea(0, 12) * 1000;
+      const lettre = choisir("RSTUVW".split(""));
+      const t = choisir([1, 2, 3, 4, 6, 7, 8, 9]);
+      const dr = droite({ debut, pas, etiquettes: [0, 10], lettre, clic: true, principales: 5 });
+      const v = debut + t * pas;
+      return {
+        consigne: `Place le point ${lettre}(${d(v)}) en cliquant sur la demi-droite graduée, puis valide.`,
+        figure: dr.svg,
+        verifier() {
+          if (dr.position == null) return { etat: "incomplet", message: "Clique sur la demi-droite pour placer le point." };
+          return dr.position === t ? { etat: "juste" } : { etat: "faux", message: `Ton point a pour abscisse ${d(debut + dr.position * pas)}.` };
+        },
+        indice: `Une graduation vaut ${d(pas)}.`,
+        correction: `${d(v)} = ${d(debut)} + ${t} × ${d(pas)} : le point est à ${t} graduation${t > 1 ? "s" : ""} de ${d(debut)} (en vert).`,
+        surCorrection: () => dr.marquer(t, "pt correct", lettre),
+        bloquer() { dr.actif = false; }
+      };
+    }
+  },
+
+  {
+    groupe: F4,
+    id: "zoom",
+    titre: "Le zoom",
+    description: "Zoomer entre deux graduations pour placer un point au centième.",
+    generer() {
+      const e = alea(1, 12), a = alea(0, 9), b = alea(1, 9);
+      const v = e * 1000 + a * 100 + b * 10;
+      const lettre = choisir("RSTUVW".split(""));
+      // Demi-droite du haut : de e à e + 1, en dixièmes ; celle du bas : zoom entre e,a et e,(a+1), en centièmes
+      const haut = droite({ debut: e * 1000, pas: 100, etiquettes: [0, 10], principales: 5 });
+      haut.svg.append(svg("rect", { x: haut.X(a), y: haut.y - 14, width: haut.X(a + 1) - haut.X(a), height: 28, class: "zoom-cadre" }));
+      const bas = droite({ debut: e * 1000 + a * 100, pas: 10, etiquettes: [0, 10], lettre, clic: true, principales: 5 });
+      const lien = svg("svg", { viewBox: "0 0 504 40", width: 504, height: 40, class: "zoom-lien" },
+        svg("line", { x1: haut.X(a), y1: 0, x2: bas.X(0), y2: 40 }), svg("line", { x1: haut.X(a + 1), y1: 0, x2: bas.X(10), y2: 40 }));
+      return {
+        consigne: `On zoome sur la partie encadrée. Place le point ${lettre}(${d(v)}) sur la demi-droite du bas.`,
+        figure: el("div", { class: "zoom" }, haut.svg, lien, bas.svg),
+        verifier() {
+          if (bas.position == null) return { etat: "incomplet", message: "Clique sur la demi-droite du bas." };
+          return bas.position === b ? { etat: "juste" } : { etat: "faux", message: `Ton point a pour abscisse ${d(e * 1000 + a * 100 + bas.position * 10)}.` };
+        },
+        indice: `Sur la demi-droite du bas, on va de ${d(e * 1000 + a * 100)} à ${d(e * 1000 + (a + 1) * 100)} : une graduation vaut 0,01.`,
+        correction: `${d(v)} est entre ${d(e * 1000 + a * 100)} et ${d(e * 1000 + (a + 1) * 100)}, à ${b} centième${b > 1 ? "s" : ""} de ${d(e * 1000 + a * 100)} (en vert).`,
+        surCorrection: () => bas.marquer(b, "pt correct", lettre),
+        bloquer() { bas.actif = false; }
+      };
+    }
+  },
+
+  /* ================= Feuille 5 ================= */
+
+  {
+    groupe: F5,
     id: "comparer",
     titre: "Comparer",
     description: "7,26 et 7,3 ; 5,41 et 5,409 ; 3,50 et 3,5…",
@@ -512,7 +657,7 @@ const ACTIVITES = [
   },
 
   {
-    groupe: D2,
+    groupe: F5,
     id: "ranger",
     titre: "Ranger",
     description: "Ordre croissant ou décroissant, en cliquant sur les nombres.",
@@ -553,93 +698,7 @@ const ACTIVITES = [
   },
 
   {
-    groupe: D2,
-    id: "lire-abscisse",
-    titre: "Lire une abscisse",
-    description: "Demi-droite graduée au dixième ou au centième.",
-    generer() {
-      const pas = choisir([100, 100, 10, 50, 20]); // 0,1 ; 0,01 ; 0,05 ; 0,02
-      const debut = pas === 10 ? alea(10, 99) * 100 : pas === 100 ? alea(0, 12) * 1000 : alea(1, 9) * 1000;
-      const lettre = choisir("ABCDEFGHKM".split(""));
-      const t = choisir([1, 2, 3, 4, 6, 7, 8, 9]);
-      const dr = droite({ debut, pas, etiquettes: [0, 10], point: t, lettre, principales: 5 });
-      const v = debut + t * pas;
-      return {
-        consigne: `Quelle est l'abscisse du point ${lettre} ?`,
-        figure: dr.svg,
-        ligne: `${lettre}&thinsp;( [d] )`,
-        verifier(x) {
-          const r = verifierNombre(x[0], v / 1000);
-          if (r.etat === "faux" && lireNombre(x[0]) === t) r.message = "Tu as compté les graduations : il faut les multiplier par la valeur d'une graduation.";
-          return r;
-        },
-        indice: `Entre ${d(debut)} et ${d(debut + 10 * pas)}, il y a 10 intervalles : une graduation vaut ${d(10 * pas)} ÷ 10.`,
-        correction: `Une graduation vaut ${d(pas)}. ${lettre} est à ${t} graduation${t > 1 ? "s" : ""} de ${d(debut)} : ${d(debut)} + ${t} × ${d(pas)} = ${d(v)}.`
-      };
-    }
-  },
-
-  {
-    groupe: D2,
-    id: "placer-point",
-    titre: "Placer un point",
-    description: "Cliquer sur la demi-droite pour placer W(5,65).",
-    generer() {
-      const pas = choisir([100, 10, 50]);
-      const debut = pas === 10 ? alea(10, 99) * 100 : alea(0, 12) * 1000;
-      const lettre = choisir("RSTUVW".split(""));
-      const t = choisir([1, 2, 3, 4, 6, 7, 8, 9]);
-      const dr = droite({ debut, pas, etiquettes: [0, 10], lettre, clic: true, principales: 5 });
-      const v = debut + t * pas;
-      return {
-        consigne: `Place le point ${lettre}(${d(v)}) en cliquant sur la demi-droite graduée, puis valide.`,
-        figure: dr.svg,
-        verifier() {
-          if (dr.position == null) return { etat: "incomplet", message: "Clique sur la demi-droite pour placer le point." };
-          return dr.position === t ? { etat: "juste" } : { etat: "faux", message: `Ton point a pour abscisse ${d(debut + dr.position * pas)}.` };
-        },
-        indice: `Une graduation vaut ${d(pas)}.`,
-        correction: `${d(v)} = ${d(debut)} + ${t} × ${d(pas)} : le point est à ${t} graduation${t > 1 ? "s" : ""} de ${d(debut)} (en vert).`,
-        surCorrection: () => dr.marquer(t, "pt correct", lettre),
-        bloquer() { dr.actif = false; }
-      };
-    }
-  },
-
-  {
-    groupe: D2,
-    id: "zoom",
-    titre: "Le zoom",
-    description: "Zoomer entre deux graduations pour placer un point au centième.",
-    generer() {
-      const e = alea(1, 12), a = alea(0, 9), b = alea(1, 9);
-      const v = e * 1000 + a * 100 + b * 10;
-      const lettre = choisir("RSTUVW".split(""));
-      // Demi-droite du haut : de e à e + 1, en dixièmes ; celle du bas : zoom entre e,a et e,(a+1), en centièmes
-      const haut = droite({ debut: e * 1000, pas: 100, etiquettes: [0, 10], principales: 5 });
-      haut.svg.append(svg("rect", { x: haut.X(a), y: haut.y - 14, width: haut.X(a + 1) - haut.X(a), height: 28, class: "zoom-cadre" }));
-      const bas = droite({ debut: e * 1000 + a * 100, pas: 10, etiquettes: [0, 10], lettre, clic: true, principales: 5 });
-      const lien = svg("svg", { viewBox: "0 0 504 40", width: 504, height: 40, class: "zoom-lien" },
-        svg("line", { x1: haut.X(a), y1: 0, x2: bas.X(0), y2: 40 }), svg("line", { x1: haut.X(a + 1), y1: 0, x2: bas.X(10), y2: 40 }));
-      return {
-        consigne: `On zoome sur la partie encadrée. Place le point ${lettre}(${d(v)}) sur la demi-droite du bas.`,
-        figure: el("div", { class: "zoom" }, haut.svg, lien, bas.svg),
-        verifier() {
-          if (bas.position == null) return { etat: "incomplet", message: "Clique sur la demi-droite du bas." };
-          return bas.position === b ? { etat: "juste" } : { etat: "faux", message: `Ton point a pour abscisse ${d(e * 1000 + a * 100 + bas.position * 10)}.` };
-        },
-        indice: `Sur la demi-droite du bas, on va de ${d(e * 1000 + a * 100)} à ${d(e * 1000 + (a + 1) * 100)} : une graduation vaut 0,01.`,
-        correction: `${d(v)} est entre ${d(e * 1000 + a * 100)} et ${d(e * 1000 + (a + 1) * 100)}, à ${b} centième${b > 1 ? "s" : ""} de ${d(e * 1000 + a * 100)} (en vert).`,
-        surCorrection: () => bas.marquer(b, "pt correct", lettre),
-        bloquer() { bas.actif = false; }
-      };
-    }
-  },
-
-  /* ================= Encadrer et intercaler ================= */
-
-  {
-    groupe: D3,
+    groupe: F5,
     id: "encadrer",
     titre: "Encadrer",
     description: "À l'unité, au dixième, au centième.",
@@ -651,6 +710,7 @@ const ACTIVITES = [
       return {
         consigne: `Encadre ${d(m)} ${nom}.`,
         ligne: `[d] ${inf} ${d(m)} ${inf} [d]`,
+        solutions: [bas / 1000, haut / 1000],
         verifier(v) {
           const x = v.map(enMilliemes);
           if (x.some(isNaN)) return { etat: "incomplet", message: "Complète les deux cases." };
@@ -665,7 +725,7 @@ const ACTIVITES = [
   },
 
   {
-    groupe: D3,
+    groupe: F5,
     id: "intercaler",
     titre: "Intercaler",
     description: "Trouver un nombre entre 4,5 et 4,6, entre 9,99 et 10…",
@@ -693,7 +753,7 @@ const ACTIVITES = [
   },
 
   {
-    groupe: D3,
+    groupe: F5,
     id: "combien-de-nombres",
     titre: "Combien de nombres entre les deux ?",
     description: "Entre deux décimaux, on peut toujours intercaler.",
@@ -715,10 +775,10 @@ const ACTIVITES = [
     }
   },
 
-  /* ================= Arrondis ================= */
+  /* ================= Feuille 6 ================= */
 
   {
-    groupe: D4,
+    groupe: F6,
     id: "arrondir",
     titre: "Arrondir",
     description: "À l'unité, au dixième, au centième.",
@@ -735,6 +795,7 @@ const ACTIVITES = [
       return {
         consigne: `Arrondis ${d(m)} ${nom}.`,
         ligne: "[d]",
+        solutions: [r / 1000],
         verifier(v) {
           const x = enMilliemes(v[0]);
           if (isNaN(x)) return { etat: "incomplet", message: "Écris un nombre." };
@@ -750,7 +811,7 @@ const ACTIVITES = [
   },
 
   {
-    groupe: D4,
+    groupe: F6,
     id: "arrondi-demi-droite",
     titre: "L'arrondi sur la demi-droite",
     description: "L'arrondi, c'est la graduation la plus proche.",
@@ -781,7 +842,7 @@ const ACTIVITES = [
   },
 
   {
-    groupe: D4,
+    groupe: F6,
     id: "arrondi-vie-courante",
     titre: "Arrondir dans la vie courante",
     description: "Prix au centime, temps au dixième, distances à l'unité…",
@@ -796,6 +857,7 @@ const ACTIVITES = [
       return {
         consigne: texte,
         ligne: `[d] ${unite}`,
+        solutions: [p === 10 ? { v: r / 1000, texte: dFixe(r, 2) } : r / 1000],
         verifier(v) {
           const x = enMilliemes(v[0]);
           if (isNaN(x)) return { etat: "incomplet", message: "Écris un nombre." };
@@ -807,136 +869,111 @@ const ACTIVITES = [
     }
   },
 
-  /* ================= Graphique cartésien ================= */
+  /* ================= Feuille 7 ================= */
 
   {
-    groupe: D5,
-    id: "lire-coordonnees",
-    titre: "Lire les coordonnées d'un point",
-    description: "Abscisse, puis ordonnée.",
+    groupe: F7,
+    id: "ecritures-differentes",
+    titre: "Fraction, pourcentage ou virgule ?",
+    description: "Pour comparer, on écrit tout de la même façon.",
     generer() {
-      const demi = Math.random() < 0.5;
-      const r = repere({ xmax: 6, ymax: 5, pasX: 1, pasY: 1, fin: demi ? 0.5 : 0 });
-      const noms = tirerLettres(3);
-      const pts = [];
-      while (pts.length < 3) {
-        const x = alea(demi ? 1 : 1, demi ? 11 : 6) / (demi ? 2 : 1), y = alea(1, demi ? 9 : 5) / (demi ? 2 : 1);
-        if (pts.every(p => p.x !== x || p.y !== y)) pts.push({ x, y });
-      }
-      pts.forEach((p, i) => pointRepere(r, p.x, p.y, noms[i]));
-      const k = alea(0, 2), P = pts[k];
+      // Trois proportions proches, en centièmes : une fraction, un pourcentage, un décimal
+      const fractions = [[1, 2], [1, 4], [3, 4], [1, 5], [2, 5], [3, 5], [4, 5], [3, 10], [7, 10], [9, 20], [11, 20], [13, 20], [7, 25], [12, 25]];
+      let f, p, c;
+      do {
+        f = choisir(fractions);
+        const vf = 100 * f[0] / f[1];
+        p = vf + choisir([-1, 1]) * alea(1, 12);
+        c = vf + choisir([-1, 1]) * alea(1, 12);
+      } while (p <= 0 || c <= 0 || p >= 100 || c >= 100 || p === c || new Set([100 * f[0] / f[1], p, c]).size < 3);
+      const vf = 100 * f[0] / f[1];
+      const formes = melanger([
+        { html: `${frac(f[0], f[1])} des élèves`, v: vf },
+        { html: `${p} % des élèves`, v: p },
+        { html: `${d(c * 10)} des élèves`, v: c, virgule: true }
+      ]);
+      const noms = ["Classe A", "Classe B", "Classe C"];
+      const max = formes.reduce((k, x, i) => x.v > formes[k].v ? i : k, 0);
       return {
-        consigne: `Quelles sont les coordonnées du point ${noms[k]} ?`,
-        figure: r.svg,
-        ligne: `${noms[k]}&thinsp;( [d] ; [d] )`,
-        verifier(v) {
+        consigne: `On a demandé aux élèves de trois classes s'ils prennent un petit-déjeuner. Réponse « oui » :<br>${formes.map((x, i) => `${noms[i]} : <strong>${x.html}</strong>`).join(" ; ")}.<br>Écris les trois proportions avec une virgule, puis clique sur la classe qui a la <strong>plus grande</strong> proportion.`,
+        ligne: noms.map(n => `${n.replace("Classe ", "")} : [d]`).join(" &nbsp; "),
+        choix: noms,
+        solutions: formes.map(x => x.v / 100),
+        solutionChoix: max,
+        verifier(v, ch) {
           const x = v.map(lireNombre);
-          if (x.some(isNaN)) return { etat: "incomplet", message: "Complète l'abscisse et l'ordonnée." };
-          if (x[0] === P.x && x[1] === P.y) return { etat: "juste" };
-          if (x[0] === P.y && x[1] === P.x) return { etat: "faux", message: "Tu as inversé : on écrit d'abord l'abscisse (axe horizontal), puis l'ordonnée (axe vertical)." };
-          return { etat: "faux" };
+          if (x.some(isNaN)) return { etat: "incomplet", message: "Écris d'abord les trois proportions avec une virgule." };
+          const fausses = formes.map((f, i) => Math.abs(x[i] - f.v / 100) < 1e-9 ? 0 : i + 1).filter(Boolean);
+          if (fausses.length) return { etat: "faux", message: `Revois l'écriture à virgule de la classe ${fausses.map(i => "ABC"[i - 1]).join(" et de la classe ")}.` };
+          return ch === noms[max] ? { etat: "juste" } : { etat: "faux", message: "Tes écritures sont justes : compare-les maintenant rang par rang." };
         },
-        indice: `On lit d'abord l'abscisse sur l'axe horizontal, puis l'ordonnée sur l'axe vertical.${demi ? " Attention : il y a deux carreaux par unité." : ""}`,
-        correction: `${noms[k]}(${ecrireNombre(P.x)} ; ${ecrireNombre(P.y)}) : abscisse ${ecrireNombre(P.x)} (horizontal), ordonnée ${ecrireNombre(P.y)} (vertical).`
+        indice: `Un pourcentage est un nombre de centièmes. Pour la fraction, cherche une fraction égale de dénominateur 100.`,
+        correction: formes.map((x, i) => `${noms[i]} : ${x.virgule ? "" : x.html.replace(" des élèves", "") + " = "}${d(x.v * 10)}`).join(" ; ") + `. La plus grande proportion est celle de la classe ${"ABC"[max]} (${d(formes[max].v * 10)}).`
       };
     }
   },
 
   {
-    groupe: D5,
-    id: "placer-repere",
-    titre: "Placer un point dans un repère",
-    description: "Cliquer pour placer A(2,5 ; 4).",
+    groupe: F7,
+    id: "qui-a-raison",
+    titre: "Qui a raison ?",
+    description: "Arrondir, ce n'est pas couper le nombre.",
     generer() {
-      const demi = Math.random() < 0.6;
-      const r = repere({ xmax: 6, ymax: 5, pasX: 1, pasY: 1, fin: demi ? 0.5 : 0 });
-      r.svg.classList.add("geo-clic");
-      const nom = choisir(tirerLettres(4));
-      const P = { x: alea(1, demi ? 11 : 6) / (demi ? 2 : 1), y: alea(1, demi ? 9 : 5) / (demi ? 2 : 1) };
-      let choisi = null, marque = null, actif = true;
-      r.svg.addEventListener("pointerdown", e => {
-        if (!actif) return;
-        const p = r.svg.createSVGPoint();
-        p.x = e.clientX; p.y = e.clientY;
-        const q = p.matrixTransform(r.svg.getScreenCTM().inverse());
-        const pasG = demi ? 0.5 : 1;
-        const vx = Math.round((q.x - r.X(0)) / (r.X(pasG) - r.X(0))) * pasG, vy = Math.round((r.Y(0) - q.y) / (r.Y(0) - r.Y(pasG))) * pasG;
-        if (vx < 0 || vy < 0 || vx > 6 || vy > 5) return;
-        choisi = { x: vx, y: vy };
-        marque?.remove();
-        marque = pointRepere(r, vx, vy, nom, "rep-point eleve");
-      });
+      const [contexte, unite, p, nom] = choisir([
+        ["Un bébé pèse", "kg", 100, "au dixième"],
+        ["Un colis pèse", "kg", 100, "au dixième"],
+        ["Au saut en longueur, Inès a sauté", "m", 100, "au dixième"],
+        ["Au 100 m, Adam a couru en", "s", 100, "au dixième"],
+        ["Un trajet mesure", "km", 1000, "à l'unité"]
+      ]);
+      let m;
+      do m = (p === 1000 ? alea(2, 40) * 1000 + alea(500, 999) : alea(2, 14) * 1000 + alea(0, 9) * 100 + alea(50, 99)); while (m % 10 === 0);
+      const coupe = Math.floor(m / p) * p, arrondi = coupe + p; // le chiffre suivant est ≥ 5 : les deux diffèrent
+      const [a, b] = melanger(["Léo", "Mia"]);
+      const dit = melanger([{ qui: a, v: arrondi, ok: true }, { qui: b, v: coupe, ok: false }]);
+      const suivant = p === 1000 ? "dixièmes" : "centièmes";
       return {
-        consigne: `Place le point ${nom}(${ecrireNombre(P.x)} ; ${ecrireNombre(P.y)}) en cliquant dans le repère, puis valide.`,
-        figure: r.svg,
-        verifier() {
-          if (!choisi) return { etat: "incomplet", message: "Clique dans le repère pour placer le point." };
-          if (choisi.x === P.x && choisi.y === P.y) return { etat: "juste" };
-          if (choisi.x === P.y && choisi.y === P.x) return { etat: "faux", message: "Tu as inversé l'abscisse et l'ordonnée." };
-          return { etat: "faux", message: `Ton point a pour coordonnées (${ecrireNombre(choisi.x)} ; ${ecrireNombre(choisi.y)}).` };
-        },
-        indice: "L'abscisse (le 1er nombre) se lit sur l'axe horizontal ; l'ordonnée (le 2e) sur l'axe vertical.",
-        correction: `On avance de ${ecrireNombre(P.x)} vers la droite, puis on monte de ${ecrireNombre(P.y)} (en vert).`,
-        surCorrection() { pointRepere(r, P.x, P.y, nom, "rep-point correct"); },
-        bloquer() { actif = false; }
+        consigne: `${contexte} <strong>${d(m)} ${unite}</strong>.<br>${dit.map(x => `${x.qui} dit : « environ ${d(x.v)} ${unite} ».`).join("<br>")}<br>Qui donne l'arrondi ${nom} ?`,
+        choix: [a, b],
+        solutionChoix: a,
+        verifier: (v, ch) => ({ etat: ch === a ? "juste" : "faux", message: ch === b ? `${b} a seulement coupé le nombre après le rang demandé.` : "" }),
+        indice: `Regarde le chiffre des ${suivant}.`,
+        correction: `${d(coupe)} &lt; ${d(m)} &lt; ${d(arrondi)}. Le chiffre des ${suivant} est ${chiffreDe(m, p === 1000 ? -1 : -2)} : il est supérieur ou égal à 5, donc l'arrondi ${nom} est ${d(arrondi)} ${unite}. ${a} a raison ; ${b} a seulement coupé le nombre.`
       };
     }
   },
 
   {
-    groupe: D5,
-    id: "lire-graphique",
-    titre: "Lire un graphique",
-    description: "Température, taille, recharge : lire une valeur.",
+    groupe: F7,
+    id: "enigme",
+    titre: "Qui suis-je ?",
+    description: "Retrouver un nombre décimal à l'aide d'indices.",
     generer() {
-      const D = donneesGraphique();
-      const g = graphique(D);
-      const i = alea(1, D.xs.length - 2);
-      const inverse = Math.random() < 0.4;
-      // Lecture inverse seulement si la valeur n'est atteinte qu'une fois
-      const unique = D.ys.indexOf(D.ys[i]) === D.ys.lastIndexOf(D.ys[i]);
-      const [question, reponse, unite] = inverse && unique ? D.inverse(D.xs[i], D.ys[i]) : D.question(D.xs[i], D.ys[i]);
-      return {
-        consigne: `${D.titre}. ${question}`,
-        figure: g.svg,
-        ligne: `[d] ${unite}`,
-        verifier(v) {
-          const r = verifierNombre(v[0], reponse);
-          if (r.etat === "faux" && (lireNombre(v[0]) === D.xs[i] || lireNombre(v[0]) === D.ys[i])) r.message = "Tu as lu sur le mauvais axe.";
-          return r;
-        },
-        indice: inverse ? `Pars de ${D.ys[i]} sur l'axe vertical, va jusqu'à la courbe, puis descends lire sur l'axe horizontal.` : `Pars de ${D.xs[i]} sur l'axe horizontal, monte jusqu'à la courbe, puis lis sur l'axe vertical.`,
-        correction: `Au point de la courbe d'abscisse ${D.xs[i]} ${D.uX}, l'ordonnée est ${D.ys[i]} ${D.uY}.`,
-        surCorrection() {
-          g.svg.append(svg("path", { d: `M${g.X(D.xs[i])},${g.Y(D.origineY || 0)} V${g.Y(D.ys[i])} H${g.X(D.xmin)}`, class: "lecture" }));
-        }
-      };
-    }
-  },
-
-  {
-    groupe: D5,
-    id: "quel-graphique",
-    titre: "Du tableau au graphique",
-    description: "Choisir le graphique qui correspond à un tableau de valeurs.",
-    generer() {
-      const D = donneesGraphique();
-      const n = 5;
-      const idx = [0, 2, 4, 6, 8];
-      const base = { ...D, xs: idx.map(i => D.xs[i]), ys: idx.map(i => D.ys[i]) };
-      const permuts = [[0, 1, 2, 3, 4], [0, 2, 1, 3, 4], [0, 1, 2, 4, 3]];
-      const options = melanger(permuts.map((p, k) => ({ k, D: { ...base, ys: p.map(i => base.ys[i]) } })));
-      const tab = `<table class="tab-effectifs"><tr><th>${cap(D.nomX)}</th>${base.xs.map(x => `<td>${x}</td>`).join("")}</tr><tr><th>${cap(D.nomY)}</th>${base.ys.map(y => `<td>${y}</td>`).join("")}</tr></table>`;
-      const cadre = el("div");
-      cadre.innerHTML = `<p class="diag-titre">${D.titre}</p>` + tab;
-      return {
-        consigne: "Quel graphique représente ce tableau ? Clique dessus.",
-        figure: cadre,
-        choix: options.map(o => graphique(o.D, { largeur: 190, hauteur: 140, petit: true }).svg),
-        verifier: (v, c) => ({ etat: options[c].k === 0 ? "juste" : "faux", message: options[c]?.k !== 0 ? "Compare les points un par un avec les colonnes du tableau." : "" }),
-        indice: "Chaque colonne du tableau donne un point : l'abscisse en haut, l'ordonnée en bas.",
-        correction: "Le bon graphique place chaque point du tableau : " + base.xs.map((x, i) => `(${x} ; ${base.ys[i]})`).join(", ") + "."
-      };
+      // Nombre e,th (deux chiffres après la virgule, h ≠ 0). On tire des indices jusqu'à ce qu'un seul nombre convienne.
+      const arr = (t, h) => t * 10 + h >= 95 ? null : t + (h >= 5 ? 1 : 0); // arrondi au dixième (chiffre des dixièmes), sans retenue sur l'unité
+      for (;;) {
+        const e = alea(1, 20), t = alea(1, 9), h = alea(1, 9);
+        if (arr(t, h) == null) continue;
+        const rel = choisir([
+          t > h ? { texte: `Mon chiffre des dixièmes est égal à mon chiffre des centièmes plus ${t - h}.`, ok: (x, y) => x === y + (t - h) } : null,
+          h > t ? { texte: `Mon chiffre des centièmes est égal à mon chiffre des dixièmes plus ${h - t}.`, ok: (x, y) => y === x + (h - t) } : null,
+          t === 2 * h ? { texte: "Mon chiffre des dixièmes est le double de mon chiffre des centièmes.", ok: (x, y) => x === 2 * y } : null,
+          h === 2 * t ? { texte: "Mon chiffre des centièmes est le double de mon chiffre des dixièmes.", ok: (x, y) => y === 2 * x } : null,
+          { texte: `La somme de mes deux chiffres après la virgule est ${t + h}.`, ok: (x, y) => x + y === t + h }
+        ].filter(Boolean));
+        const candidats = [];
+        for (let x = 0; x <= 9; x++) for (let y = 1; y <= 9; y++) if (rel.ok(x, y) && arr(x, y) === arr(t, h)) candidats.push([x, y]);
+        if (candidats.length !== 1) continue;
+        const m = e * 1000 + t * 100 + h * 10, R = e * 1000 + arr(t, h) * 100;
+        return {
+          consigne: `<strong>Qui suis-je ?</strong><br>• J'ai deux chiffres après la virgule et ma partie entière est ${e}.<br>• ${rel.texte}<br>• Mon arrondi au dixième est ${dFixe(R, 1)}.`,
+          ligne: "Je suis [d]",
+          solutions: [m / 1000],
+          verifier: v => verifierNombre(v[0], m / 1000),
+          indice: `Les nombres dont l'arrondi au dixième est ${dFixe(R, 1)} sont compris entre ${dFixe(R - 50, 2)} et ${dFixe(R + 40, 2)}. Teste-les avec l'autre indice.`,
+          correction: `Les nombres à deux chiffres après la virgule dont l'arrondi au dixième est ${dFixe(R, 1)} vont de ${dFixe(R - 50, 2)} à ${dFixe(R + 40, 2)}. Un seul vérifie l'autre indice : ${d(m)}.`
+        };
+      }
     }
   }
 
