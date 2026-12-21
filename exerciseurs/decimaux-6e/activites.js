@@ -6,6 +6,8 @@
    les nombres sont manipulés en millièmes entiers (3,25 → 3250) et ne
    sont convertis qu'à l'affichage. On parle d'arrondi (pas de troncature).
    Correction case par case : q.solutions (voir moteur.js).
+
+   PARCOURS (en bas du fichier) : le test « Je me teste » en 16 questions.
    ===================================================================== */
 
 const F1 = "Feuille 1 — Valeur des chiffres et décompositions";
@@ -978,3 +980,28 @@ const ACTIVITES = [
   }
 
 ];
+
+/* ---------- « Je me teste » : une question par compétence, un seul essai, puis un bilan ---------- */
+const PARCOURS = {
+  id: "je-me-teste",
+  titre: "Je me teste",
+  description: "16 questions sur tout le chapitre, un seul essai, puis un bilan de ce qui est à revoir.",
+  etapes: [
+    { competence: "Le rang d'un chiffre", activites: ["tableau-numeration", "chiffre-ou-nombre"] },
+    { competence: "Écrire un nombre décimal en chiffres", activites: ["ecrire-en-chiffres"] },
+    { competence: "Décomposer un nombre décimal", activites: ["decompositions"] },
+    { competence: "Les zéros utiles et inutiles", activites: ["bon-zero"] },
+    { competence: "Reconnaître une fraction décimale", activites: ["fraction-decimale-ou-pas"] },
+    { competence: "Passer de la fraction décimale à la virgule", activites: ["virgule-fraction", "egalites-fractions"] },
+    { competence: "Le nombre mixte", activites: ["nombre-mixte"] },
+    { competence: "Décimaux et pourcentages", activites: ["pourcentages"] },
+    { competence: "Lire une abscisse", activites: ["lire-abscisse"] },
+    { competence: "Placer un point sur une demi-droite graduée", activites: ["placer-point", "zoom"] },
+    { competence: "Comparer deux nombres décimaux", activites: ["comparer"] },
+    { competence: "Ranger des nombres décimaux", activites: ["ranger"] },
+    { competence: "Encadrer un nombre décimal", activites: ["encadrer"] },
+    { competence: "Intercaler un nombre décimal", activites: ["intercaler", "combien-de-nombres"] },
+    { competence: "Arrondir un nombre décimal", activites: ["arrondir", "arrondi-demi-droite", "arrondi-vie-courante"] },
+    { competence: "Résoudre un problème", activites: ["ecritures-differentes", "qui-a-raison", "enigme"] }
+  ]
+};
