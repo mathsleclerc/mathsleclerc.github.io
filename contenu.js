@@ -57,7 +57,8 @@ const NIVEAUX = {
     nom: "Sixième",
     activites: [
       { type: "activite", titre: "Résolution de problèmes — Équivalences", lien: "activites/6e/equivalences/" },
-      { type: "activite", titre: "Les triominos des écritures décimales", lien: "activites/6e/triominos/" }
+      { type: "activite", titre: "Les triominos des écritures décimales", lien: "activites/6e/triominos/" },
+      { type: "activite", titre: "Enquête au musée : jeu d'évasion sur les nombres décimaux", lien: "activites/6e/musee-decimaux/" }
     ],
     chapitres: [
       {
@@ -164,6 +165,7 @@ const NIVEAUX = {
           { type: "exercices", titre: "Feuille d'exercices n°5 : Comparer, ranger, encadrer, intercaler", fichier: "pdf/6e/ch6-exercices-5.pdf" },
           { type: "exercices", titre: "Feuille d'exercices n°6 : Arrondir un nombre décimal",     fichier: "pdf/6e/ch6-exercices-6.pdf" },
           { type: "exercices", titre: "Feuille d'exercices n°7 : Problèmes bilan",                fichier: "pdf/6e/ch6-exercices-7.pdf" },
+          { type: "activite", titre: "Enquête au musée : jeu d'évasion sur les nombres décimaux", lien: "activites/6e/musee-decimaux/", detail: "Révise tout le chapitre en résolvant une enquête" },
           { type: "test", titre: "Je me teste — Nombres décimaux", lien: "exerciseurs/decimaux-6e/#je-me-teste", detail: "16 questions sur tout le chapitre, puis ton bilan" },
           { type: "exerciseur", titre: "Exerciseur — S'entraîner sur les nombres décimaux", lien: "exerciseurs/decimaux-6e/" }
         ]

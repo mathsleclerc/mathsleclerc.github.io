@@ -1,0 +1,135 @@
+/* Enquête au musée — le bandeau, les couleurs et la police restent ceux du site.
+   Seule la zone de jeu prend l'ambiance « dossier d'enquête » (papier kraft, tampons). */
+
+.musee {
+  --kraft: #f4ead7;
+  --kraft-bord: #d9c59f;
+  --encre: #7a2e1d;
+  max-width: 980px; margin: 0 auto; padding: 18px 16px 40px;
+}
+@media (prefers-color-scheme: dark) {
+  .musee { --kraft: #2a2418; --kraft-bord: #5a4a2c; --encre: #e08a6d; }
+}
+.grand-ecran .musee { font-size: 1.2rem; max-width: 1200px; }
+
+/* ----- Dossier d'accueil et de fin ----- */
+.dossier {
+  background: var(--kraft); border: 1px solid var(--kraft-bord); border-radius: 12px;
+  padding: 22px 24px 26px; position: relative;
+}
+.dossier h2 { margin: 6px 0 12px; font-size: 1.5rem; }
+.tampon-haut {
+  display: inline-block; margin: 0; padding: 3px 10px; border: 2px solid var(--encre); color: var(--encre);
+  border-radius: 4px; font-weight: 700; font-size: .8rem; letter-spacing: .06em; text-transform: uppercase; transform: rotate(-2deg);
+}
+.galerie-suspects { display: grid; grid-template-columns: repeat(7, 1fr); gap: 8px; margin: 18px 0; }
+.mini-suspect { margin: 0; text-align: center; }
+.mini-suspect figcaption { font-weight: 700; font-size: .9rem; line-height: 1.2; }
+.mini-suspect small { display: block; font-weight: 400; color: var(--texte-doux); font-size: .75rem; }
+.reprendre { background: var(--carte); border: 1px solid var(--bord); border-radius: 10px; padding: 12px 16px; margin: 14px 0; text-align: center; }
+.reprendre p { margin: 0 0 10px; }
+.options { margin: 14px 0 18px; background: var(--carte); border: 1px solid var(--bord); border-radius: 10px; padding: 10px 16px; }
+.options summary { cursor: pointer; font-weight: 500; }
+.option-ligne { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; margin: 12px 0 4px; }
+.option-ligne label { font-weight: 500; }
+.option-ligne small { flex-basis: 100%; color: var(--texte-doux); }
+.option-ligne select { font: inherit; padding: 6px 8px; border-radius: 8px; border: 1px solid var(--bord); background: var(--carte); color: var(--texte); }
+.btn.gros { font-size: 1.15rem; padding: 12px 26px; }
+.btn.petit { padding: 4px 10px; font-size: .85rem; }
+
+/* ----- Barre, plan ----- */
+.barre-jeu { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-bottom: 10px; }
+.barre-jeu .btn { margin-left: auto; }
+.chrono { font-variant-numeric: tabular-nums; }
+.chrono.urgent { color: var(--video); }
+.plan { width: 100%; height: auto; display: block; margin-bottom: 14px; }
+.plan-mur { fill: var(--carte); stroke: var(--bord); stroke-width: 2; }
+.plan-salle rect { fill: var(--fond); stroke: var(--bord); stroke-width: 2; }
+.plan-salle text { text-anchor: middle; font-family: inherit; fill: var(--texte-doux); }
+.plan-num { font-size: 20px; font-weight: 700; }
+.plan-nom { font-size: 13px; }
+.plan-etat { font-size: 14px; }
+.plan-salle.faite rect { fill: color-mix(in srgb, var(--corrige) 14%, var(--carte)); stroke: var(--corrige); }
+.plan-salle.faite .plan-etat { fill: var(--corrige); font-weight: 700; }
+.plan-salle.en-cours rect { fill: var(--bleu-clair); stroke: var(--bleu); stroke-width: 3; }
+.plan-salle.en-cours text { fill: var(--bleu); }
+.plan-salle.fermee { opacity: .55; }
+.plan-porte { fill: var(--bord); }
+.plan-porte.ouverte { fill: var(--corrige); }
+
+/* ----- Salle ----- */
+.salle { background: var(--carte); border: 1px solid var(--bord); border-radius: 12px; overflow: hidden; }
+.salle-tete { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 6px 14px; padding: 14px 20px 0; }
+.salle-tete h2 { margin: 0; font-size: 1.3rem; }
+.num-salle { color: var(--exercices); font-weight: 700; margin-right: .2em; }
+.lien-revoir { font-size: .9rem; }
+.recit { margin: 8px 20px 0; padding: 10px 14px; background: var(--kraft); border-left: 4px solid var(--encre); border-radius: 0 8px 8px 0; font-style: italic; }
+.zone-salle { padding: 6px 20px 22px; }
+.etape-salle { margin: 14px 0 0; font-weight: 700; color: var(--texte-doux); font-size: .9rem; text-transform: uppercase; letter-spacing: .04em; }
+.epreuve .etiquette { margin-top: 6px; }
+.indice .etiquette { color: var(--encre); }
+.aide-clic { text-align: center; color: var(--texte-doux); margin: 4px 0 8px; }
+.petite-note { color: var(--texte-doux); font-size: .9rem; margin: 8px 0 0; }
+
+/* ----- Tableau des suspects ----- */
+.tableau-enquete { margin-top: 18px; }
+.tableau-enquete h2 { font-size: 1.1rem; margin: 0 0 10px; }
+.tableau-enquete h2 small { font-weight: 400; color: var(--texte-doux); }
+.suspects { display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 10px; }
+.suspect {
+  position: relative; display: flex; gap: 10px; align-items: center; text-align: left;
+  background: var(--carte); border: 2px solid var(--bord); border-radius: 12px; padding: 8px 10px;
+  font: inherit; color: var(--texte); overflow: hidden;
+}
+.suspect .avatar { flex: none; }
+.suspect-texte { display: flex; flex-direction: column; line-height: 1.25; min-width: 0; }
+.suspect-texte small { color: var(--texte-doux); }
+.donnee { margin-top: 4px; font-size: .95rem; }
+.donnee .frac { font-size: .95em; }
+.suspect.cliquable { cursor: pointer; border-color: var(--bleu); }
+.suspect.cliquable:hover, .suspect.cliquable:focus-visible { background: var(--bleu-clair); outline: none; box-shadow: 0 0 0 3px color-mix(in srgb, var(--bleu) 30%, transparent); }
+.suspect.innocente .avatar, .suspect.innocente .suspect-texte { opacity: .45; filter: grayscale(1); }
+.tampon {
+  position: absolute; right: 8px; top: 50%; transform: translateY(-50%) rotate(-12deg);
+  border: 3px solid var(--corrige); color: var(--corrige); border-radius: 6px; padding: 1px 8px;
+  font-weight: 700; text-transform: uppercase; letter-spacing: .05em; font-size: .85rem; background: color-mix(in srgb, var(--carte) 80%, transparent);
+}
+.tampon.rouge { border-color: var(--video); color: var(--video); font-size: 1rem; }
+.suspect.coupable { border-color: var(--video); }
+.secoue { animation: secoue .4s; }
+@keyframes secoue { 25% { transform: translateX(-6px); } 50% { transform: translateX(6px); } 75% { transform: translateX(-3px); } }
+
+/* ----- Fin ----- */
+.coupable-final { display: flex; gap: 16px; align-items: center; margin: 10px 0; }
+.coupable-final p { margin: 0; font-size: 1.1rem; }
+.etoiles { font-size: 2.2rem; color: #e0a800; margin: 6px 0; letter-spacing: .1em; }
+.date-bilan { color: var(--texte-doux); font-size: .9rem; }
+.bilan-final h3 { margin: 20px 0 6px; }
+.bilan-final .bilan { list-style: none; padding: 0; margin: 10px 0 18px; display: grid; gap: 6px; }
+.bilan-final .bilan li { display: flex; align-items: center; gap: 10px; background: var(--carte); border: 1px solid var(--bord); border-left: 4px solid var(--corrige); border-radius: 8px; padding: 8px 12px; }
+.bilan-final .bilan li.ko { border-left-color: var(--video); }
+.bilan-final .marque { font-weight: 700; width: 1.2em; text-align: center; }
+.bilan-final li.ok .marque, .ok-texte { color: var(--corrige); }
+.bilan-final li.ko .marque { color: var(--video); }
+.bilan-final .comp { flex: 1; display: flex; flex-direction: column; }
+.bilan-final .comp small { color: var(--texte-doux); }
+.ok-texte { font-size: .85rem; }
+
+@media (max-width: 620px) {
+  .galerie-suspects { grid-template-columns: repeat(4, 1fr); }
+  .suspects { grid-template-columns: 1fr 1fr; }
+  .suspect { flex-direction: column; text-align: center; align-items: center; padding: 8px 6px; }
+  .suspect-texte { align-items: center; }
+  .tampon { top: 34px; right: 50%; transform: translate(50%, -50%) rotate(-12deg); }
+  .plan-nom { font-size: 0; }
+  .zone-salle, .salle-tete { padding-left: 12px; padding-right: 12px; }
+  .recit { margin: 8px 12px 0; }
+  .dossier { padding: 18px 14px 22px; }
+}
+@media (prefers-reduced-motion: reduce) { .secoue { animation: none; } }
+
+@media print {
+  .bandeau, #pied, .pas-imprime { display: none !important; }
+  .dossier { background: none; border: none; }
+  .bilan-final .btn { display: none; }
+}
