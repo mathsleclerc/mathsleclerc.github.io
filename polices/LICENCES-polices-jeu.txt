@@ -1,0 +1,8 @@
+Polices utilisées par le jeu « Enquête au musée » (activites/6e/musee-decimaux) :
+
+- Playfair Display — Copyright 2017 The Playfair Display Project Authors (Claus Eggers Sørensen).
+  SIL Open Font License 1.1 (voir OFL.txt).
+- Special Elite — Copyright Astigmatic (AOETI).
+  Apache License 2.0 : https://www.apache.org/licenses/LICENSE-2.0
+
+Fichiers récupérés depuis Google Fonts (sous-ensemble latin) et hébergés ici.

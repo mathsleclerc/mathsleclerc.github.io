@@ -20,40 +20,28 @@
 
   /* ---------- Les suspects ---------- */
   const SUSPECTS = [
-    { id: "A", prenom: "Ana", nom: "Ana Ferreira", role: "restauratrice", fem: true, fond: "#f6e3dc", habit: "#b4533c", peau: "#e9bb9b", cheveux: "long", teinte: "#4a2b1d" },
-    { id: "B", prenom: "Bastien", nom: "Bastien Morel", role: "gardien de nuit", fond: "#dde6f3", habit: "#27466e", peau: "#f1c9a8", cheveux: "casquette", teinte: "#1d2c44" },
-    { id: "C", prenom: "Chloé", nom: "Chloé Martin", role: "guide du musée", fem: true, fond: "#e6f1e4", habit: "#3f7f4a", peau: "#f3cfb3", cheveux: "chignon", teinte: "#b06a2c", lunettes: true },
-    { id: "D", prenom: "Driss", nom: "Driss Benali", role: "électricien", fond: "#fbecd3", habit: "#d08a1e", peau: "#c98f63", cheveux: "court", teinte: "#1b1410" },
-    { id: "E", prenom: "Élise", nom: "Élise Chen", role: "conservatrice", fem: true, fond: "#ece3f4", habit: "#6b4b9a", peau: "#f0d2b6", cheveux: "carre", teinte: "#151515", lunettes: true },
-    { id: "F", prenom: "Félix", nom: "Félix Durand", role: "livreur", fond: "#dff1f1", habit: "#0f7b7b", peau: "#8d5a3b", cheveux: "boucles", teinte: "#1a0f0a" },
-    { id: "G", prenom: "Gabin", nom: "Gabin Roux", role: "photographe", fond: "#f3e7d9", habit: "#5c5048", peau: "#f4d3bd", cheveux: "chauve", teinte: "#8a6a50", lunettes: true }
+    { id: "A", prenom: "Ana", nom: "Ana Ferreira", role: "restauratrice", fem: true, replique: "Enfin ! J'ai un tableau à finir de restaurer, moi.", fond: "#f6e3dc", habit: "#b4533c", peau: "#e9bb9b", cheveux: "long", teinte: "#4a2b1d" },
+    { id: "B", prenom: "Bastien", nom: "Bastien Morel", role: "gardien de nuit", replique: "Je vous l'avais dit : je fais ma ronde, moi, je ne vole pas !", fond: "#dde6f3", habit: "#27466e", peau: "#f1c9a8", cheveux: "casquette", teinte: "#1d2c44" },
+    { id: "C", prenom: "Chloé", nom: "Chloé Martin", role: "guide du musée", fem: true, replique: "Merci ! Quelle histoire je vais raconter à mes visiteurs…", fond: "#e6f1e4", habit: "#3f7f4a", peau: "#f3cfb3", cheveux: "chignon", teinte: "#b06a2c", lunettes: true },
+    { id: "D", prenom: "Driss", nom: "Driss Benali", role: "électricien", replique: "Ouf ! Je retourne réparer les plombs du deuxième étage.", fond: "#fbecd3", habit: "#d08a1e", peau: "#c98f63", cheveux: "court", teinte: "#1b1410" },
+    { id: "E", prenom: "Élise", nom: "Élise Chen", role: "conservatrice", fem: true, replique: "Évidemment ! Je protège ce diamant depuis dix ans.", fond: "#ece3f4", habit: "#6b4b9a", peau: "#f0d2b6", cheveux: "carre", teinte: "#151515", lunettes: true },
+    { id: "F", prenom: "Félix", nom: "Félix Durand", role: "livreur", replique: "Parfait, il me reste trois colis à livrer, moi !", fond: "#dff1f1", habit: "#0f7b7b", peau: "#8d5a3b", cheveux: "boucles", teinte: "#1a0f0a" },
+    { id: "G", prenom: "Gabin", nom: "Gabin Roux", role: "photographe", replique: "Clic ! Je garde une photo de ce grand moment.", fond: "#f3e7d9", habit: "#5c5048", peau: "#f4d3bd", cheveux: "chauve", teinte: "#8a6a50", lunettes: true }
   ];
   const suspect = id => SUSPECTS.find(s => s.id === id);
 
-  function avatar(s, taille = 64) {
-    const h = s.teinte;
-    const cheveux = {
-      long: `<path d="M17 33c0-12 6-19 15-19s15 7 15 19v14h-5V33H22v14h-5z" fill="${h}"/>`,
-      casquette: `<path d="M18 27c0-9 6-13 14-13s14 4 14 13z" fill="${s.habit}"/><path d="M40 26h11c1 0 1 2 0 2H40z" fill="${s.habit}"/>`,
-      chignon: `<circle cx="32" cy="11" r="5" fill="${h}"/><path d="M19 29c0-9 6-14 13-14s13 5 13 14c-4-5-9-7-13-7s-9 2-13 7z" fill="${h}"/>`,
-      court: `<path d="M20 27c0-8 5-12 12-12s12 4 12 12c-3-3-7-5-12-5s-9 2-12 5z" fill="${h}"/>`,
-      carre: `<path d="M18 38V28c0-9 6-13 14-13s14 4 14 13v10h-4V28c-3-3-6-4-10-4s-7 1-10 4v10z" fill="${h}"/>`,
-      boucles: [[22, 22], [27, 17], [33, 15], [39, 17], [43, 22], [20, 28], [44, 28]].map(([x, y]) => `<circle cx="${x}" cy="${y}" r="5" fill="${h}"/>`).join(""),
-      chauve: `<path d="M20 31c0-2 1-3 2-3v5zM44 31c0-2-1-3-2-3v5z" fill="${h}"/>`
-    }[s.cheveux];
-    const lunettes = s.lunettes ? `<g fill="none" stroke="#2b2b2b" stroke-width="1.6"><circle cx="27" cy="31" r="4"/><circle cx="37" cy="31" r="4"/><path d="M31 31h2"/></g>` : "";
-    return `<svg class="avatar" viewBox="0 0 64 64" width="${taille}" height="${taille}" aria-hidden="true">
-      <circle cx="32" cy="32" r="32" fill="${s.fond}"/>
-      <path d="M10 64c1-12 10-18 22-18s21 6 22 18z" fill="${s.habit}"/>
-      <rect x="28" y="40" width="8" height="8" fill="${s.peau}"/>
-      ${s.cheveux === "long" ? cheveux : ""}
-      <circle cx="32" cy="31" r="12" fill="${s.peau}"/>
-      ${s.cheveux === "long" ? `<path d="M20 28c1-7 6-11 12-11s11 4 12 11c-4-3-8-4-12-4s-8 1-12 4z" fill="${h}"/>` : cheveux}
-      <circle cx="27.5" cy="31" r="1.4" fill="#2b2b2b"/><circle cx="36.5" cy="31" r="1.4" fill="#2b2b2b"/>
-      <path d="M28.5 37c2 1.6 5 1.6 7 0" fill="none" stroke="#7a3e2e" stroke-width="1.4" stroke-linecap="round"/>
-      ${lunettes}
-    </svg>`;
-  }
+  const portrait = (s, revele, taille) => SCENES.portrait(s, { revele, taille });
+
+  /* ---------- La commissaire parle ---------- */
+  const VIRGULE = "Commissaire Virgule";
+  let boite = null;                     // boîte de dialogue de l'écran affiché
+  const parle = (qui, texte) => boite?.dire(qui, texte);
+  const REACTIONS = {
+    juste: ["Bien vu, détective.", "Parfait. On avance.", "Exactement ce que je pensais.", "Excellent. Le voleur n'a qu'à bien se tenir.", "Du beau travail."],
+    faux: ["Hmm… regarde encore.", "Pas si vite. Vérifie ta réponse.", "Presque. Lis le coup de pouce, sur la fiche."],
+    correction: "Ce n'est pas grave. Lis bien la correction : on recommence avec une autre.",
+    coupDePouce: "Un coup de pouce ? Regarde la fiche."
+  };
 
   /* ---------- Hasard fixé par un code de partie ---------- */
   const hasardNormal = Math.random;
@@ -247,19 +235,25 @@
   /* ---------- Les salles ---------- */
   const SALLES = [
     { nom: "L'accueil", court: "Accueil", feuille: 1, pool: ["tableau-numeration", "chiffre-ou-nombre", "ecrire-en-chiffres", "decompositions", "bon-zero"], indice: indiceBadges,
-      intro: "Le gardien de l'accueil a conservé la pointeuse de la nuit. Pour qu'il te laisse la consulter, prouve-lui que tu sais lire un nombre décimal." },
+      intro: "Bienvenue au musée, détective. Le gardien a gardé la pointeuse de la nuit : il te la montre si tu sais lire un nombre décimal.",
+      voixIndice: "La pointeuse a parlé ! Lis l'indice, puis montre-moi qui prenait un café à 22 h 14." },
     { nom: "Les archives", court: "Archives", feuille: 2, pool: ["virgule-fraction", "fraction-decimale-ou-pas", "egalites-fractions"], indice: indiceArchives,
-      intro: "L'archiviste note tout… mais avec des fractions décimales. Montre-lui que tu parles sa langue." },
+      intro: "Les archives. L'archiviste note tout… mais avec des fractions décimales. Montre-lui que tu parles sa langue.",
+      voixIndice: "Voilà son registre. Un seul carton vaut le bon nombre : qui le consultait ?" },
     { nom: "Le laboratoire", court: "Labo", feuille: 3, pool: ["nombre-mixte", "pourcentages"], indice: indicePoussiere,
-      intro: "La police scientifique a analysé les chaussures des suspects. Ses résultats sont écrits de toutes les façons : fractions, pourcentages, virgules…" },
+      intro: "Le labo de la police scientifique. Les résultats sont écrits de toutes les façons : fractions, pourcentages, virgules… Ne te laisse pas piéger.",
+      voixIndice: "Les résultats sont arrivés. Qui a le moins de poussière de verre sous ses semelles ?" },
     { nom: "La salle des caméras", court: "Caméras", feuille: 4, pool: ["lire-abscisse", "placer-point", "zoom"], indice: indiceCamera,
-      intro: "Les images du couloir sont repérées sur une demi-droite graduée, en mètres depuis l'entrée. Entraîne-toi à la lire." },
+      intro: "La salle des caméras. Les images du couloir sont repérées sur une demi-droite graduée, en mètres depuis l'entrée. Lis bien chaque graduation.",
+      voixIndice: "J'ai l'image de la caméra. Trouve d'abord combien vaut une graduation." },
     { nom: "La galerie des statues", court: "Galerie", feuille: 5, pool: ["comparer", "ranger", "encadrer", "intercaler", "combien-de-nombres"], indice: indiceStatue,
-      intro: "Un témoin a aperçu le voleur dans la galerie, près de la statue du gladiateur. Pour l'interroger, il faut savoir comparer." },
+      intro: "La galerie des statues. Un témoin a vu le voleur près du gladiateur. Pour l'interroger, il faut savoir comparer.",
+      voixIndice: "Le témoin est formel. Compare chaque taille à celle de la statue, chiffre par chiffre." },
     { nom: "Le quai de livraison", court: "Quai", feuille: 6, pool: ["arrondir", "arrondi-demi-droite", "arrondi-vie-courante"], indice: indiceBalance,
-      intro: "Sur le quai de livraison, la balance n'affiche que des masses arrondies. Attention : arrondir, ce n'est pas couper !" },
+      intro: "Le quai de livraison. La balance n'affiche que des masses arrondies. Attention : arrondir, ce n'est pas couper !",
+      voixIndice: "La balance arrondit au dixième. Quel colis s'affiche à la bonne masse ?" },
     { nom: "La salle du diamant", court: "Diamant", feuille: 7, pool: ["ecritures-differentes", "qui-a-raison", "enigme"], final: true,
-      intro: "Il ne reste qu'un suspect. Le diamant n'est plus dans sa vitrine : il est caché quelque part. Une dernière épreuve avant de passer aux aveux…" }
+      intro: "La salle du diamant. La vitrine est vide, et il ne reste qu'un suspect. Une dernière épreuve avant les aveux…" }
   ];
   const EPREUVES_PAR_SALLE = 2;
   // Ce que l'indice de chaque salle fait travailler (pour le bilan) et l'activité où s'entraîner
@@ -328,15 +322,18 @@
       el("option", { value: "30" }, "30 minutes"),
       el("option", { value: "45" }, "45 minutes"));
     const grand = el("input", { type: "checkbox", id: "grand" });
+    boite = null;
     app.append(
-      el("section", { class: "dossier" },
+      el("section", { class: "scene ecran-titre" }, SCENES.facade()),
+      el("section", { class: "papier dossier" },
         el("p", { class: "tampon-haut" }, "Affaire n° 22-14 · Confidentiel"),
         html("h2", {}, "L'Étoile des sables a disparu"),
         html("p", {}, "Cette nuit, à <strong>22 h 14</strong>, l'Étoile des sables, le plus gros diamant du musée, a disparu de sa vitrine. Les portes étaient fermées : le voleur est forcément l'une des <strong>sept personnes</strong> encore dans le musée."),
         html("p", {}, "La commissaire Virgule te confie l'enquête. Traverse les salles une à une : dans chacune, réussis les épreuves pour obtenir un <strong>indice</strong>, puis sers-toi de tes maths pour <strong>innocenter un suspect</strong>. Le dernier restant sera le coupable… mais il faudra encore retrouver le diamant."),
+        el("h3", { class: "titre-suspects" }, "Les sept suspects"),
         el("div", { class: "galerie-suspects" }, ...SUSPECTS.map(s => {
           const f = el("figure", { class: "mini-suspect" });
-          f.innerHTML = avatar(s, 56) + `<figcaption>${s.prenom}<small>${s.role}</small></figcaption>`;
+          f.innerHTML = portrait(s, false, 76) + `<figcaption>${s.prenom}<small>${s.role}</small></figcaption>`;
           return f;
         })),
         sauvegarde && sauvegarde.phase !== "fini" ? el("div", { class: "reprendre" },
@@ -386,7 +383,7 @@
       const actif = cliquable && !elimine;
       const carte = el(actif ? "button" : "div", { class: "suspect" + (elimine ? " innocente" : "") + (actif ? " cliquable" : "") + (etat.arrete && s.id === etat.coupable ? " coupable" : ""),
         ...(actif ? { type: "button", onclick: () => surClic(s.id, carte) } : {}), "data-id": s.id });
-      carte.innerHTML = avatar(s, 52) +
+      carte.innerHTML = portrait(s, !!elimine || (etat.arrete && s.id === etat.coupable), 60) +
         `<span class="suspect-texte"><strong>${s.nom}</strong><small>${s.role}</small>${donnee ? `<span class="donnee">${donnee}</span>` : ""}</span>` +
         (elimine ? `<span class="tampon">Innocent${s.fem ? "e" : ""}</span>` : "") +
         (etat.arrete && s.id === etat.coupable ? `<span class="tampon rouge">Coupable</span>` : "");
@@ -412,7 +409,7 @@
     return el("div", { class: "barre-jeu" },
       el("span", { class: "pastille" }, etat.minuteur ? "⏳ Reste " : "⏱ ", chrono),
       el("span", { class: "pastille" }, "Erreurs : ", compteurs.erreurs = el("strong", {}, String(etat.erreurs + etat.erreursEnquete))),
-      el("span", { class: "pastille" }, "Indices : ", compteurs.indices = el("strong", {}, String(etat.indices))),
+      el("span", { class: "pastille" }, "Coups de pouce : ", compteurs.indices = el("strong", {}, String(etat.indices))),
       etat.code ? el("span", { class: "pastille" }, "Partie ", el("strong", {}, etat.code)) : null,
       el("button", { class: "btn discret petit", type: "button", onclick: () => {
         if (confirm("Abandonner cette enquête et revenir à l'accueil ?")) { localStorage.removeItem(CLE); etat = null; fixerHasard(""); afficher(); }
@@ -422,47 +419,56 @@
   /* ---------- Une salle ---------- */
   function partie() {
     const salle = SALLES[etat.salle];
+    const decor = el("div", { class: "scene-cadre" });
+    boite = SCENES.dialogue();
+    const scene = el("section", { class: "scene" }, decor,
+      el("p", { class: "scene-titre" }, el("span", {}, `Salle ${etat.salle + 1}`), ` · ${salle.nom}`),
+      boite.el);
+    const montrer = (opts = {}) => decor.replaceChildren(SCENES.salle(etat.salle, opts));
+    const onglet = el("p", { class: "onglet" });
     const zone = el("div", { class: "zone-salle" });
-    app.append(barre(), plan(),
-      el("section", { class: "salle" },
-        el("div", { class: "salle-tete" },
-          el("h2", {}, el("span", { class: "num-salle" }, `Salle ${etat.salle + 1}`), " ", salle.nom),
-          el("a", { class: "lien-revoir", href: EXO + "#" + salle.pool[0], target: "_blank", rel: "noopener" }, `Revoir : feuille ${salle.feuille} ↗`)),
-        html("p", { class: "recit" }, salle.intro),
+    app.append(barre(), plan(), scene,
+      el("section", { class: "papier fiche-salle" }, onglet,
+        el("a", { class: "lien-revoir", href: EXO + "#" + salle.pool[0], target: "_blank", rel: "noopener" }, `Revoir : feuille ${salle.feuille} ↗`),
         zone));
     const suspectsZone = el("div");
     app.append(suspectsZone);
     const majSuspects = (cliquable, surClic) => suspectsZone.replaceChildren(tableauSuspects(cliquable, surClic));
+    const ecran = { salle, scene, montrer, onglet, zone, majSuspects };
 
     const nb = salle.final ? 1 : EPREUVES_PAR_SALLE;
     if (etat.phase === "epreuve") {
+      montrer(salle.final ? { perso: suspect(etat.coupable) } : {});
+      parle(VIRGULE, etat.faites === 0 ? salle.intro : "Encore une épreuve, et l'indice est à toi.");
       majSuspects(false);
       const deja = etat.notions.filter(n => n.salle === etat.salle).map(n => n.act);
       const restantes = salle.pool.filter(id => !deja.includes(id));
       const id = choisir(restantes.length ? restantes : salle.pool);
-      zone.append(el("p", { class: "etape-salle" }, `Épreuve ${etat.faites + 1} sur ${nb}`));
+      onglet.textContent = `Épreuve ${etat.faites + 1} sur ${nb}`;
       poserEpreuve(zone, id, ok => {
         etat.notions.push({ salle: etat.salle, act: id, ok });
         etat.faites++;
         if (etat.faites >= nb) { etat.phase = salle.final ? "arrestation" : "indice"; etat.indice = null; }
         enregistrer();
         afficher();
+        app.querySelector(etat.phase === "epreuve" ? ".fiche-salle" : ".scene")?.scrollIntoView({ behavior: DEFILEMENT, block: "start" });
       });
-    } else if (etat.phase === "indice") phaseIndice(salle, zone, majSuspects);
-    else if (etat.phase === "arrestation") phaseArrestation(zone, majSuspects);
-    else if (etat.phase === "cadenas") phaseCadenas(zone, majSuspects);
+    } else if (etat.phase === "indice") phaseIndice(ecran);
+    else if (etat.phase === "arrestation") phaseArrestation(ecran);
+    else if (etat.phase === "cadenas") phaseCadenas(ecran);
   }
 
-  function phaseIndice(salle, zone, majSuspects) {
+  function phaseIndice({ salle, scene, montrer, onglet, zone, majSuspects }) {
     const restants = SUSPECTS.map(s => s.id).filter(id => !etat.elimines.some(e => e.id === id));
     const innocent = etat.ordre[etat.salle];
     if (!etat.indice) { etat.indice = salle.indice(restants, innocent, etat); enregistrer(); }
     const ind = etat.indice;
+    montrer();
+    onglet.textContent = "🔎 Indice débloqué";
+    parle(VIRGULE, salle.voixIndice);
     const retour = el("div", { class: "retour-eleve", "aria-live": "polite" });
     const message = (classe, titre, texte) => retour.replaceChildren(html("div", { class: "message " + classe }, `<strong class="titre">${titre}</strong> ${texte}`));
-    zone.append(el("div", { class: "indice" },
-      el("p", { class: "etiquette" }, "🔎 Indice débloqué"),
-      html("p", { class: "consigne" }, ind.texte)));
+    zone.append(el("div", { class: "indice" }, html("p", { class: "consigne rapport" }, ind.texte)));
     if (ind.type === "camera") {
       const dr = droite({ debut: ind.debut, pas: ind.pas, etiquettes: [0, 10], principales: 5 });
       for (const [id, k] of Object.entries(ind.positions)) dr.marquer(k, "pt", id);
@@ -477,16 +483,23 @@
         etat.elimines.push({ id, salle: etat.salle });
         const [nom, lien] = NOTIONS_INDICES[etat.salle];
         etat.notions.push({ salle: etat.salle, act: lien, nom, ok: premierClic });
+        const s = suspect(id);
         carte.classList.add("innocente");
-        message("juste", `${suspect(id).prenom} est innocent${suspect(id).fem ? "e" : ""} !`, explication(ind, id, etat));
-        const suivant = el("button", { class: "btn principal", type: "button", onclick: () => {
-          etat.salle++; etat.faites = 0; etat.phase = "epreuve"; etat.indice = null; enregistrer(); afficher(); window.scrollTo(0, 0);
-        } }, etat.salle + 1 < SALLES.length - 1 ? `Salle suivante : ${SALLES[etat.salle + 1].nom} →` : "Entrer dans la salle du diamant →");
-        retour.append(el("div", { class: "actions" }, suivant));
+        message("juste", `${s.prenom} est innocent${s.fem ? "e" : ""} !`, explication(ind, id, etat));
+        const allerPlusLoin = () => {
+          etat.salle++; etat.faites = 0; etat.phase = "epreuve"; etat.indice = null; enregistrer(); afficher();
+          app.querySelector(".scene")?.scrollIntoView({ behavior: DEFILEMENT, block: "start" });
+        };
+        const texteSuite = etat.salle + 1 < SALLES.length - 1 ? `Salle suivante : ${SALLES[etat.salle + 1].nom} →` : "Entrer dans la salle du diamant →";
+        retour.append(el("div", { class: "actions" }, el("button", { class: "btn principal", type: "button", onclick: allerPlusLoin }, texteSuite)));
         enregistrer();
         majSuspects(false);
+        montrer({ perso: s, revele: true, tampon: s.fem ? "innocente" : "innocent" });
+        parle(s.nom, s.replique);
+        const suivant = el("button", { class: "btn principal dialogue-bouton", type: "button", onclick: allerPlusLoin }, texteSuite);
+        boite.bouton(suivant);
+        scene.scrollIntoView({ behavior: DEFILEMENT, block: "start" });
         suivant.focus({ preventScroll: true });
-        retour.scrollIntoView({ behavior: DEFILEMENT, block: "nearest" });
       } else {
         etat.erreursEnquete++;
         premierClic = false;
@@ -494,16 +507,19 @@
         carte.classList.add("secoue");
         setTimeout(() => carte.classList.remove("secoue"), 500);
         message("faux", "Ce n'est pas le bon suspect.", explication(ind, id, etat));
+        parle(VIRGULE, `${suspect(id).prenom} ? Non, ça ne colle pas. Relis bien l'indice.`);
         retour.scrollIntoView({ behavior: DEFILEMENT, block: "nearest" });
       }
     });
   }
 
-  function phaseArrestation(zone, majSuspects) {
+  function phaseArrestation({ montrer, onglet, zone, majSuspects }) {
+    montrer({ perso: suspect(etat.coupable) });
+    onglet.textContent = "🚨 L'arrestation";
+    parle(VIRGULE, "Six innocents… Il n'en reste qu'un. Montre-moi le coupable.");
     const retour = el("div", { class: "retour-eleve", "aria-live": "polite" });
     zone.append(el("div", { class: "indice" },
-      el("p", { class: "etiquette" }, "🚨 L'arrestation"),
-      html("p", { class: "consigne" }, "Six suspects ont été innocentés. Désigne le coupable à la commissaire Virgule : clique sur sa carte.")), retour);
+      html("p", { class: "consigne rapport" }, "Six suspects ont été innocentés. Désigne le coupable à la commissaire Virgule : clique sur sa fiche.")), retour);
     majSuspects(true, id => {
       if (id !== etat.coupable) return;
       etat.arrete = true; etat.phase = "cadenas"; enregistrer();
@@ -511,9 +527,12 @@
     });
   }
 
-  function phaseCadenas(zone, majSuspects) {
+  function phaseCadenas({ montrer, onglet, zone, majSuspects }) {
     majSuspects(false);
     const c = suspect(etat.coupable), b = etat.badges[etat.coupable];
+    montrer({ perso: c, revele: true, tampon: "coupable" });
+    onglet.textContent = "🔐 Le casier";
+    parle(c.nom, "D'accord, d'accord… Le diamant est dans mon casier. Mais le code, vous ne le trouverez jamais !");
     const code = Math.floor((b + 5) / 10) * 10;
     const q = {
       consigne: "",
@@ -531,19 +550,18 @@
       correction: `${dFixe(Math.floor(b / 10) * 10, 2)} &lt; ${mm(b)} &lt; ${dFixe(Math.floor(b / 10) * 10 + 10, 2)}. Le chiffre des millièmes est ${b % 10} : l'arrondi au centième est ${dFixe(code, 2)}.`
     };
     zone.append(el("div", { class: "indice cadenas" },
-      el("p", { class: "etiquette" }, "🔐 Le casier"),
-      html("p", { class: "consigne" }, `${c.prenom} avoue : le diamant est caché dans son casier, fermé par un cadenas à code. Dans sa poche, on trouve un papier : <em>« Code : mon numéro de badge, arrondi au centième. »</em><br>Le badge ${de(c.prenom)} porte le numéro <strong>${dFixe(b, 3)}</strong>.`)));
+      html("p", { class: "consigne rapport" }, `${c.prenom} avoue : le diamant est caché dans son casier, fermé par un cadenas à code. Dans sa poche, on trouve un papier : <em>« Code : mon numéro de badge, arrondi au centième. »</em><br>Le badge ${de(c.prenom)} porte le numéro <strong>${dFixe(b, 3)}</strong>.`)));
     poserEpreuve(zone, null, ok => {
       etat.notions.push({ salle: 6, act: "cadenas", ok });
       etat.phase = "fini"; etat.fin = Date.now(); enregistrer();
       fixerHasard("");
       afficher(); window.scrollTo(0, 0);
-    }, q, "Ouvrir le casier");
+    }, q, "Ouvrir le casier", "Clic ! Le cadenas s'ouvre… et voilà l'Étoile des sables !");
   }
 
   /* ---------- Une épreuve : rendu et correction, sur le modèle de moteur.js ----------
      Un essai, puis un deuxième avec l'indice ; ensuite la correction et une nouvelle épreuve du même type. */
-  function poserEpreuve(zone, actId, quandReussi, qFixe = null, texteValider = "Valider") {
+  function poserEpreuve(zone, actId, quandReussi, qFixe = null, texteValider = "Valider", voixJuste = null) {
     const cadre = el("div", { class: "epreuve" });
     zone.append(cadre);
     let premierEssaiRate = false;
@@ -592,9 +610,10 @@
         } else liste.push(el("button", { class: "btn principal", type: "button", onclick: valider }, texteValider));
         if (!indiceVu && essais === 0) liste.push(el("button", { class: "btn", type: "button", onclick: () => {
           indiceVu = true; etat.indices++; enregistrer();
-          message("correction", "Indice :", q.indice);
+          message("correction", "Coup de pouce :", q.indice);
+          parle(VIRGULE, REACTIONS.coupDePouce);
           boutons();
-        } }, "💡 Indice"));
+        } }, "💡 Demander à Virgule"));
         liste.push(el("button", { class: "btn discret", type: "button", onclick: () => { if (!finie) { etat.erreurs++; premierEssaiRate = true; enregistrer(); correction(); } } }, "Je ne sais pas"));
         actions.replaceChildren(...liste);
       }
@@ -608,6 +627,7 @@
           for (const c of saisie.cases) c.disabled = true;
           q.bloquer?.();
           message("juste", choisir(BRAVO), r.message);
+          parle(VIRGULE, voixJuste || choisir(REACTIONS.juste));
           const suite = el("button", { class: "btn principal", type: "button", onclick: () => quandReussi(!premierEssaiRate && essais === 1 && !indiceVu) }, "Continuer →");
           actions.replaceChildren(suite);
           suite.focus({ preventScroll: true });
@@ -617,6 +637,7 @@
         if (essais === 1) {
           if (q.solutions) saisie.marquer(q.solutions);
           message("faux", "Pas tout à fait…", r.message, q.indice);
+          parle(VIRGULE, choisir(REACTIONS.faux));
           boutons();
           (saisie.cases.find(c => c.value === "") || saisie.cases[0])?.focus({ preventScroll: true });
         } else {
@@ -628,6 +649,7 @@
       function correction() {
         finie = true;
         message("correction", "Correction :", q.correction);
+        parle(VIRGULE, REACTIONS.correction);
         q.surCorrection?.();
         montrerSolution(q, saisie, boutonsChoix, actions);
         for (const c of saisie.cases) c.disabled = true;
@@ -662,16 +684,21 @@
           : el("a", { class: "btn petit", href: EXO + "#" + (n.act === "cadenas" ? "arrondir" : n.act), target: "_blank", rel: "noopener" }, "S'entraîner")));
     }
     const aRevoir = etat.notions.filter(n => !n.ok).length;
-    app.append(el("section", { class: "dossier bilan-final" },
+    boite = SCENES.dialogue();
+    app.append(el("section", { class: "scene pas-imprime" },
+      el("div", { class: "scene-cadre" }, SCENES.salle(6, { perso: c, revele: true, tampon: "coupable", diamant: true })),
+      el("p", { class: "scene-titre" }, el("span", {}, "Affaire classée")), boite.el));
+    parle(VIRGULE, `Affaire classée ! L'Étoile des sables retrouve sa vitrine, et ${c.prenom} passera la nuit au commissariat. Beau travail, détective.`);
+    app.append(el("section", { class: "papier dossier bilan-final" },
       el("p", { class: "tampon-haut" }, "Affaire n° 22-14 · Résolue"),
       html("h2", {}, "Affaire résolue : le diamant est retrouvé !"),
-      el("div", { class: "coupable-final" }, html("div", {}, avatar(c, 96)),
+      el("div", { class: "coupable-final" }, html("div", {}, portrait(c, true, 96)),
         html("p", {}, `<strong>${c.nom}</strong>, ${c.role}, avait volé l'Étoile des sables et l'avait cachée dans son casier. La commissaire Virgule te félicite !`)),
       el("p", { class: "etoiles", "aria-label": `${etoiles} étoile${etoiles > 1 ? "s" : ""} sur 3` }, "★".repeat(etoiles) + "☆".repeat(3 - etoiles)),
       el("div", { class: "score" },
         el("span", { class: "pastille" }, "Durée : ", el("strong", {}, `${Math.floor(duree / 60)} min ${String(duree % 60).padStart(2, "0")} s`)),
         el("span", { class: "pastille" }, "Erreurs : ", el("strong", {}, String(erreurs))),
-        el("span", { class: "pastille" }, "Indices : ", el("strong", {}, String(etat.indices))),
+        el("span", { class: "pastille" }, "Coups de pouce : ", el("strong", {}, String(etat.indices))),
         etat.code ? el("span", { class: "pastille" }, "Partie ", el("strong", {}, etat.code)) : null),
       el("p", { class: "date-bilan" }, `Enquête terminée le ${date}`),
       html("h3", {}, "Ton bilan, notion par notion"),
