@@ -384,7 +384,7 @@
   /* ================= encadrer : la loupe ================= */
   (function () {
     const svg = $("#fig-loupe");
-    let v = 7384, niv = 0;
+    let v = 5267, niv = 0; // 7,384 est l’exemple à compléter : la figure ne le montre qu’après les réponses
     const PREC = ["à l’unité", "au dixième", "au centième"], Q = [1000, 100, 10];
     function dessiner() {
       svg.innerHTML = "";
@@ -400,6 +400,11 @@
     $("#lp-plus").addEventListener("click", () => { if (niv < 2) { niv++; dessiner(); } });
     $("#lp-moins").addEventListener("click", () => { if (niv > 0) { niv--; dessiner(); } });
     $("#lp-autre").addEventListener("click", () => { v = alea(1, 29) * 1000 + alea(1, 9) * 100 + alea(1, 9) * 10 + alea(1, 9); niv = 0; dessiner(); });
+    let montre = false;
+    Diapo.surEtape("s-encadrer", k => {
+      if ((k >= 3) === montre) return;
+      montre = k >= 3; v = montre ? 7384 : 5267; niv = 0; dessiner();
+    });
     dessiner();
   })();
 

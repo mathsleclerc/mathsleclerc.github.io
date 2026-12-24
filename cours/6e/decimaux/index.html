@@ -182,7 +182,7 @@
     </div>
     <div class="col">
       <div class="fig" style="height:330px"><svg id="fig-mixte" viewBox="0 0 620 400"></svg></div>
-      <div class="ctrl">Numérateur <button class="btn" id="mx-moins" aria-label="Diminuer le numérateur">−</button><input type="range" id="mx-n" min="1" max="11" value="5"><button class="btn" id="mx-plus" aria-label="Augmenter le numérateur">+</button><b id="mx-nv" style="min-width:36px;text-align:right">5</b></div>
+      <div class="ctrl">Numérateur <button class="btn" id="mx-moins" aria-label="Diminuer le numérateur">−</button><input type="range" id="mx-n" min="1" max="11" value="3"><button class="btn" id="mx-plus" aria-label="Augmenter le numérateur">+</button><b id="mx-nv" style="min-width:36px;text-align:right">3</b></div>
       <div class="ctrl">Dénominateur <span class="ligne-btn" id="mx-d"><button class="btn sel" data-d="2">2</button><button class="btn" data-d="4">4</button><button class="btn" data-d="5">5</button><button class="btn" data-d="10">10</button></span></div>
       <div class="lecture" id="mx-lec" style="font-size:26px"></div>
     </div>
@@ -320,8 +320,8 @@
   <div class="box ex" style="max-width:1170px"><span class="onglet">Exemple</span>
     <p>Entre 2,4 et 2,5, j’écris : 2,40 &lt; <input class="trou" data-rep="2,45" data-entre="2,4|2,5" data-rev="1"> &lt; 2,50</p>
     <p class="note" data-step="1">Autres réponses possibles : 2,41 ; 2,499… En ajoutant des zéros (2,40 et 2,50), on voit tout de suite la place.</p></div>
-  <div class="fig" style="height:200px;margin-top:16px"><svg id="fig-inter" viewBox="0 0 1180 200" style="touch-action:none"></svg></div>
-  <p class="note" style="text-align:center">Fais glisser le point entre 2,4 et 2,5 : il y a toujours un nombre décimal entre les deux.</p>
+  <div class="fig" style="height:200px;margin-top:16px" data-step="1"><svg id="fig-inter" viewBox="0 0 1180 200" style="touch-action:none"></svg></div>
+  <p class="note" style="text-align:center" data-step="1">Fais glisser le point entre 2,4 et 2,5 : il y a toujours un nombre décimal entre les deux.</p>
 </section>
 
 <!-- ============ ARRONDIR ============ -->
@@ -336,11 +336,11 @@
       <div class="box ex" data-step="1"><span class="onglet">Exemples</span>
         <p>Arrondi de 7,384 à l’unité : <input class="trou" data-rep="7" data-rev="2"> &nbsp; au dixième : <input class="trou" data-rep="7,4" data-rev="2"> &nbsp; au centième : <input class="trou" data-rep="7,38" data-rev="2"></p>
         <p class="ligne"><span class="frac"><span>1</span><span>3</span></span> = 0,3333… : son arrondi au centième est <input class="trou" data-rep="0,33" data-rev="3">.</p>
-        <p class="ligne">L’arrondi de 2,96 au dixième est <input class="trou" data-rep="3,0|3" data-rev="3"> : on peut écrire 3,0 ou 3.</p></div>
+        <p class="ligne">L’arrondi de 2,96 au dixième est <input class="trou" data-rep="3,0|3" data-rev="3"><span data-step="3"> : on peut écrire 3,0 ou 3.</span></p></div>
     </div>
     <div class="col">
-      <div class="fig" style="height:300px"><svg id="fig-arr" viewBox="0 0 620 300"></svg></div>
-      <p class="note" style="text-align:center">7,384 est plus proche de 7,4 que de 7,3 : son arrondi au dixième est 7,4.</p>
+      <div class="fig" style="height:300px" data-step="2"><svg id="fig-arr" viewBox="0 0 620 300"></svg></div>
+      <p class="note" style="text-align:center" data-step="2">7,384 est plus proche de 7,4 que de 7,3 : son arrondi au dixième est 7,4.</p>
     </div>
   </div>
 </section>
@@ -405,7 +405,7 @@
 </div></div>
 <div id="black"></div>
 
-<script src="../../moteur-cours.js?v=2026-11-26e"></script>
-<script src="decimaux.js?v=2026-11-26e"></script>
+<script src="../../moteur-cours.js?v=2026-12-24a"></script>
+<script src="decimaux.js?v=2026-12-24a"></script>
 </body>
 </html>

@@ -85,8 +85,8 @@
     b.addEventListener("click", () => { if (b.disabled) return; b.dataset.v = b.dataset.v === "∈" ? "∉" : "∈"; b.textContent = b.dataset.v; });
   });
   function revelerSym(id) {
-    Diapo.surEtape(id, k => document.querySelectorAll("#" + id + " button.sym[data-rep]").forEach(b => {
-      if (k >= +b.dataset.rev) {
+    Diapo.surEtape(id, (k, faite) => document.querySelectorAll("#" + id + " button.sym[data-rep]").forEach(b => {
+      if (faite(b)) {
         const ok = b.dataset.v === b.dataset.rep;
         b.disabled = true; b.textContent = b.dataset.rep; b.classList.toggle("juste", ok); b.classList.toggle("revele", !ok);
       } else { b.disabled = false; b.textContent = b.dataset.v || "…"; b.classList.remove("juste", "revele"); }

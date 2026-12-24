@@ -229,7 +229,9 @@
     S("line", { x1: u[0] - 14, y1: u[1] + 10, x2: u[0] + 14, y2: u[1] - 10, stroke: C.rouge, "stroke-width": 4 }, g4);
     const n2 = S("g", { "data-step": 2, "data-until": 3 }, svg);
     T(n2, 470, 30, "Le 0 du rapporteur est sur le côté [OA).", { class: "lab gras", fill: C.rouge, style: "font-size:17px" });
-    const n4 = S("g", { "data-step": 3 }, svg);
+    const n3 = S("g", { "data-step": 3, "data-until": 6 }, svg);
+    T(n3, 310, 30, "On lit sur la graduation qui part du 0 de [OA).", { class: "lab gras", fill: C.vert, style: "font-size:17px" });
+    const n4 = S("g", { "data-step": 6 }, svg);
     T(n4, 310, 30, "On lit 130° sur la graduation qui part du 0 de [OA), et non 50°.", { class: "lab gras", fill: C.vert, style: "font-size:17px" });
     let avant = -1;
     Diapo.surEtape("s-mesurer", k => {

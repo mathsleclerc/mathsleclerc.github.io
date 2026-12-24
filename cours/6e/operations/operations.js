@@ -591,9 +591,13 @@
   /* ================= jus d'orange ================= */
   (function () {
     const svg = $("#fig-jus");
-    schemaEG(svg, 40, 60, 520, { tout: "1,5 L = 150 cL", part: "?", n: 8 });
+    const dessin = k => {
+    svg.innerHTML = "";
+    schemaEG(svg, 40, 60, 520, { tout: k >= 2 ? "1,5 L = 150 cL" : "1,5 L", part: "?", n: 8 });
     T(svg, 300, 200, "8 verres : 8 parts égales", { class: "lab", fill: C.violet, style: "font-size:19px" });
     T(svg, 300, 250, "On cherche une part : division.", { class: "lab gras", fill: C.vert, style: "font-size:20px" });
+    };
+    Diapo.surEtape("s-probex", dessin); dessin(0);
   })();
 
   /* ================= À toi : quel schéma, quelle opération ? ================= */
@@ -670,10 +674,10 @@
     const svg = $("#fig-manq");
     T(svg, 270, 16, "15 − … = 8,4", { class: "lab gras", style: "font-size:20px" });
     schemaPT(svg, 50, 36, 440, { tout: "15", p1: "8,4", p2: "?", f: 0.56 });
-    T(svg, 270, 145, "On cherche une partie : 15 − 8,4 = 6,6", { class: "lab", fill: C.vert, style: "font-size:17px" });
+    T(svg, 270, 145, "On cherche une partie : 15 − 8,4 = 6,6", { "data-step": 4, class: "lab", fill: C.vert, style: "font-size:17px" });
     T(svg, 270, 180, "6 × … = 13,8", { class: "lab gras", style: "font-size:20px" });
     schemaEG(svg, 50, 200, 440, { tout: "13,8", part: "?", n: 6, toutes: true });
-    T(svg, 270, 310, "On cherche une part : 13,8 ÷ 6 = 2,3", { class: "lab", fill: C.vert, style: "font-size:17px" });
+    T(svg, 270, 310, "On cherche une part : 13,8 ÷ 6 = 2,3", { "data-step": 5, class: "lab", fill: C.vert, style: "font-size:17px" });
   })();
 
   /* ================= À toi : le nombre manquant ================= */

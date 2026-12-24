@@ -269,7 +269,7 @@
     const choix = [[.1, "0,1 h"], [.25, "0,25 h"], [.4, "0,4 h"], [.5, "0,5 h"], [.75, "0,75 h"]];
     function montre(f) { uneHeure(svg, 400, 470, f, `${fr(f)} h = ${fr(f)} × 60 min = ${arr(f * 60)} min`); }
     choix.forEach(([f, l]) => { const b = document.createElement("button"); b.className = "btn"; b.textContent = l; b.onclick = () => montre(f); zone.appendChild(b); });
-    montre(.5);
+    montre(.4);
   })();
 
   /* ================= À toi : écriture décimale ================= */

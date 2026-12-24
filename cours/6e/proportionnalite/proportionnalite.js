@@ -24,7 +24,7 @@
   (function () {
     const svg = $("#fig-tomates"), sl = $("#tom-m");
     const X = m => 60 + m * 100, Y1 = 140, Y2 = 280;
-    let m = 2;
+    let m = 1, etape = 0;
     function render() {
       svg.innerHTML = "";
       T(svg, 30, 70, "Masse de tomates (en kg)", { class: "lab gras", "text-anchor": "start", fill: C.bleu });
@@ -35,7 +35,7 @@
         const v = k / 2, x = X(v), grand = k % 2 === 0;
         S("line", { x1: x, y1: Y1 - (grand ? 9 : 5), x2: x, y2: Y1 + (grand ? 9 : 5), class: "ln" }, svg);
         S("line", { x1: x, y1: Y2 - (grand ? 9 : 5), x2: x, y2: Y2 + (grand ? 9 : 5), class: "ln" }, svg);
-        if (grand) { T(svg, x, Y1 - 26, nb(v), { fill: C.bleu }); T(svg, x, Y2 + 28, nb(3 * v), { fill: C.orange }); }
+        if (grand) { T(svg, x, Y1 - 26, nb(v), { fill: C.bleu }); if (etape >= (v === 5 ? 2 : v >= 2 ? 1 : 0)) T(svg, x, Y2 + 28, nb(3 * v), { fill: C.orange }); }
       }
       const x = X(m);
       S("line", { x1: x, y1: Y1, x2: x, y2: Y2, stroke: C.vert, "stroke-width": 3, "stroke-dasharray": "7 6" }, svg);
@@ -46,6 +46,8 @@
       sl.value = m;
     }
     sl.addEventListener("input", e => { m = +e.target.value; render(); });
+    // les prix demandés n’apparaissent sur la droite qu’après la réponse
+    Diapo.surEtape("s-def", k => { etape = k; render(); });
     let drag = false;
     function fromPt(ev) {
       const q = Diapo.point(svg, ev);
@@ -251,14 +253,14 @@
   (function () {
     const svg = $("#fig-tab");
     const cx = tableau(svg, { x: 40, y: 170, wl: 250, wc: 130, h: 64, lignes: ["Nombre de cahiers", "Prix (en €)"],
-      cols: [["4", "6", 0], ["12", "18", 1], ["2", "3", 2], ["14", "21", 3], ["1", "1,50", 4]] });
+      cols: [["4", "6", 0], ["12", "18", 1, 2], ["2", "3", 3, 4], ["14", "21", 5, 6], ["1", "1,50", 7, 8]] });
     fleche(svg, cx(0), cx(1), 170, -1, "× 3", C.bleu, { "data-step": 1 }, 40);
-    fleche(svg, cx(0), cx(2), 170, -1, "÷ 2", C.vert, { "data-step": 2 }, 78);
-    fleche(svg, cx(0), cx(4), 170, -1, "÷ 4", C.violet, { "data-step": 4 }, 118);
-    const n = S("g", { "data-step": 3 }, svg);
+    fleche(svg, cx(0), cx(2), 170, -1, "÷ 2", C.vert, { "data-step": 3 }, 78);
+    fleche(svg, cx(0), cx(4), 170, -1, "÷ 4", C.violet, { "data-step": 7 }, 118);
+    const n = S("g", { "data-step": 6 }, svg);
     T(n, cx(3), 345, "14 = 12 + 2 donc 21 = 18 + 3", { class: "lab gras", fill: C.orange });
     S("path", { d: `M${cx(3)},312 L${cx(3)},325`, class: "fl", stroke: C.orange }, n);
-    const d = S("g", { "data-step": 5 }, svg), xr = 40 + 250 + 5 * 130;
+    const d = S("g", { "data-step": 9 }, svg), xr = 40 + 250 + 5 * 130;
     S("path", { d: `M${xr + 6},202 C${xr + 60},202 ${xr + 60},266 ${xr + 6},266`, class: "fl draw", stroke: C.rouge, pathLength: 1 }, d);
     S("path", { d: `M${xr + 16},258 L${xr + 6},266 L${xr + 16},274`, class: "fl", stroke: C.rouge }, d);
     T(d, xr + 112, 222, "× 1,5", { class: "lab gras", fill: C.rouge, style: "font-size:24px" });
@@ -312,7 +314,7 @@
   /* ================= 12. carte ================= */
   (function () {
     const svg = $("#fig-carte"), u = 40, ox = 10, oy = 15, NX = 15, NY = 11;
-    const villes = [{ nom: "Montclair", x: 2, y: 6 }, { nom: "Rivebelle", x: 9.5, y: 6 }];
+    const villes = [{ nom: "Montclair", x: 2, y: 6 }, { nom: "Rivebelle", x: 8, y: 6 }];
     const P = v => [ox + v.x * u, oy + v.y * u];
     let drag = null;
     function render() {

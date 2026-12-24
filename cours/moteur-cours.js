@@ -6,7 +6,12 @@
    - <input class="trou" data-rep="6" data-rev="k"> : case à compléter.
        L'élève peut taper sa réponse (Entrée pour vérifier) ;
        à l'étape k, la bonne réponse s'affiche.
-   - Diapo.surEtape(idDiapo, fn) : fn(etape) est appelée à chaque changement.
+   - UNE RÉPONSE PAR CLIC : si plusieurs cases ont le même data-rev, elles se
+     dévoilent quand même une par une, dans l'ordre de lecture (voir « clics »).
+     Les éléments data-step="k" n'apparaissent qu'après les réponses de l'étape k.
+   - Diapo.surEtape(idDiapo, fn) : fn(etape, faite) est appelée à chaque changement.
+       etape : la dernière étape k entièrement dévoilée ;
+       faite(e) : vrai si la réponse de l'élément e (data-rev) est dévoilée.
    Clavier : → / Espace étape suivante, ← précédente, P stylo, X effacer,
              F plein écran, B écran noir, S sommaire, H aide.
    ===================================================================== */
@@ -61,23 +66,50 @@
   const hooks = {};
   let cur = 0, step = 0;
 
-  function maxStep(sl) {
-    let m = 0;
-    sl.querySelectorAll("[data-step]").forEach(e => m = Math.max(m, +e.dataset.step));
-    sl.querySelectorAll("[data-until]").forEach(e => m = Math.max(m, +e.dataset.until));
-    sl.querySelectorAll("[data-rev]").forEach(e => m = Math.max(m, +e.dataset.rev));
-    return m;
+  /* ---------- une réponse par clic ----------
+     Les étapes data-step / data-rev écrites dans la page sont découpées en clics :
+     à l'étape k, d'abord chaque réponse seule, puis les éléments data-step="k" ensemble,
+     puis chaque réponse placée à l'intérieur d'un de ces éléments. */
+  const plans = new Map();
+  function plan(sl) {
+    if (plans.has(sl)) return plans.get(sl);
+    const num = (e, a) => +(e.dataset[a] || 0);
+    const revs = [...sl.querySelectorAll("[data-rev]")];
+    const steps = [...sl.querySelectorAll("[data-step]")], untils = [...sl.querySelectorAll("[data-until]")];
+    const max = Math.max(0, ...revs.map(e => num(e, "rev")), ...steps.map(e => num(e, "step")), ...untils.map(e => num(e, "until")));
+    /* une réponse ne se dévoile jamais avant que son bloc soit visible */
+    const bloc = e => { let m = 0; for (let p = e; p && p !== sl; p = p.parentElement) m = Math.max(m, num(p, "step")); return m; };
+    const rang = revs.map(e => ({ e, b: bloc(e), k: Math.max(num(e, "rev"), bloc(e)) }));
+    const P = { clicRev: new Map(), clicStep: [0], fin: [0], total: 0 };
+    let c = 0;
+    for (let k = 1; k <= max; k++) {
+      const debut = c;
+      rang.filter(r => r.k === k && r.b < k).forEach(r => P.clicRev.set(r.e, ++c));
+      const dedans = rang.filter(r => r.k === k && r.b === k);
+      if (dedans.length || steps.some(e => num(e, "step") === k) || untils.some(e => num(e, "until") === k) || c === debut) c++;
+      P.clicStep[k] = c;
+      dedans.forEach(r => P.clicRev.set(r.e, ++c));
+      P.fin[k] = c;
+    }
+    P.total = c;
+    plans.set(sl, P);
+    return P;
   }
+  const maxStep = sl => plan(sl).total;
+  const clicDe = (P, k) => k <= 0 ? 0 : P.clicStep[k] ?? Infinity;
+  const etapeDe = (P, c) => { let k = 0; while (k + 1 < P.fin.length && P.fin[k + 1] <= c) k++; return k; };
+
   function applySteps(sl, k, anim) {
+    const P = plan(sl);
     sl.querySelectorAll("[data-step],[data-until]").forEach(e => {
-      const s = +(e.dataset.step || 0), u = e.dataset.until != null ? +e.dataset.until : Infinity;
+      const s = clicDe(P, +(e.dataset.step || 0)), u = e.dataset.until != null ? clicDe(P, +e.dataset.until) : Infinity;
       const vis = k >= s && k < u, was = e.classList.contains("on");
       e.classList.toggle("on", vis);
       if (vis && !was && anim && s === k) { e.classList.remove("enter"); void e.getBoundingClientRect(); e.classList.add("enter"); }
       if (!vis) e.classList.remove("enter");
     });
     sl.querySelectorAll("input.trou").forEach(i => {
-      const r = +i.dataset.rev;
+      const r = P.clicRev.get(i) ?? Infinity;
       if (k >= r) {
         if (!i.disabled) i.dataset.saisie = i.value;
         const juste = i.dataset.saisie && egal(i.dataset.saisie, i.dataset.rep, i.dataset.entre) && !doublon(i, i.dataset.saisie);
@@ -93,7 +125,7 @@
         if (i.value) verifier(i);
       }
     });
-    if (hooks[sl.id]) hooks[sl.id].forEach(f => f(k));
+    if (hooks[sl.id]) { const etape = etapeDe(P, k), faite = e => k >= (P.clicRev.get(e) ?? Infinity); hooks[sl.id].forEach(f => f(etape, faite)); }
   }
   function show(n, s, anim) {
     slides.forEach((sl, i) => sl.classList.toggle("active", i === n));
@@ -199,7 +231,7 @@
   window.Diapo = {
     S, T, nb, euros, fleche, point,
     surEtape(id, f) { (hooks[id] = hooks[id] || []).push(f); },
-    etape: () => step,
+    etape: () => etapeDe(plan(slides[cur]), step),
     demarrer() {
       fit();
       const h = parseInt(location.hash.slice(1), 10);

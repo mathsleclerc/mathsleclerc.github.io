@@ -240,11 +240,15 @@
       br.style.color = f.length ? C.rouge : C.vert;
     };
     const cam = $("#fig-cam");
+    let nb0 = 0; // nombre de barres corrigées : une par clic (étapes 2 à 5)
     Diapo.surEtape("s-diag", k => {
-      if (k >= 2) { B.fixer(eff, true); br.textContent = ""; } else if (k < 1) B.fixer([0, 0, 0, 0]);
+      const n = Math.max(0, Math.min(4, k - 1));
+      if (k < 1) B.fixer([0, 0, 0, 0]);
+      else if (n || nb0) { B.fixer(eff.map((v, i) => i < n ? v : i < nb0 ? 0 : B.st.vals[i]), n === 4); br.textContent = ""; }
+      nb0 = n;
       vider(cam);
       const parts = [{ ang: 135, nom: "Football", lab: "135°" }, { ang: 75, nom: "Basket", lab: "75°" }, { ang: 60, nom: "Natation", lab: "60°" }, { ang: 90, nom: "Danse", lab: "90°" }];
-      if (k >= 4) { camembert(cam, 100, 100, 92, parts); legende(cam, 230, 40, parts); }
+      if (k >= 7) { camembert(cam, 100, 100, 92, parts); legende(cam, 230, 40, parts); }
     });
   })();
 

@@ -179,7 +179,7 @@
       if (!dec) T(svg, 320, 388, "(valeur arrondie au centième : la division ne s’arrête pas)", { class: "lab petit" });
     }
     A = reglage("def-a", 3, () => 1, () => 8, () => B && dessin());
-    B = reglage("def-b", 4, () => 2, () => 10, dessin);
+    B = reglage("def-b", 5, () => 2, () => 10, dessin);
     dessin();
   })();
 
@@ -188,8 +188,8 @@
     const svg = $("#fig-decim");
     Diapo.surEtape("s-decim", k => {
       vider(svg);
-      if (k >= 1) { T(svg, 20, 30, "a. 7 ÷ 4", { class: "lab gras", "text-anchor": "start", fill: C.orange }); potence(svg, 40, 75, 7, 4, 4, { cw: 16, lh: 27, t: 23 }); }
-      if (k >= 3) { T(svg, 20, 300, "b. 2 ÷ 3", { class: "lab gras", "text-anchor": "start", fill: C.orange }); potence(svg, 40, 340, 2, 3, 3, { cw: 16, lh: 25, t: 23 }); }
+      if (k >= 2) { T(svg, 20, 30, "a. 7 ÷ 4", { class: "lab gras", "text-anchor": "start", fill: C.orange }); potence(svg, 40, 75, 7, 4, 4, { cw: 16, lh: 27, t: 23 }); }
+      if (k >= 4) { T(svg, 20, 300, "b. 2 ÷ 3", { class: "lab gras", "text-anchor": "start", fill: C.orange }); potence(svg, 40, 340, 2, 3, 3, { cw: 16, lh: 25, t: 23 }); }
     });
   })();
 
@@ -260,8 +260,8 @@
       ligneS(svg, 320, 50, [b + " × ", [a, b], " = " + a], { taille: 28, fill: C.bleu });
       T(svg, 320, 100, `Mis bout à bout, ${b} morceaux de longueur ${a}/${b} arrivent pile à ${a}.`, { class: "lab", style: "font-size:18px" });
     }
-    A = reglage("qu-a", 7, () => 1, () => 9, () => B && dessin());
-    B = reglage("qu-b", 5, () => 2, () => 9, dessin);
+    A = reglage("qu-a", 4, () => 1, () => 9, () => B && dessin());
+    B = reglage("qu-b", 3, () => 2, () => 9, dessin);
     dessin();
   })();
 
@@ -630,9 +630,9 @@
       const p = n * a, v = p / b;
       ligneS(svg, 280, Math.max(bas + 50, 370), [n + " × ", [a, b], " = ", [n + " × " + a, b], " = ", [p, b]].concat(Number.isInteger(v) ? [" = " + v] : []), { taille: 24, fill: C.bleu });
     }
-    Nn = reglage("mu-n", 3, () => 1, () => 6, () => B && dessin());
-    A = reglage("mu-a", 2, () => 1, () => (B ? B.get() : 9), () => B && dessin());
-    B = reglage("mu-b", 7, () => 2, () => 10, () => { if (A.get() > B.get()) A.set(B.get()); else dessin(); });
+    Nn = reglage("mu-n", 2, () => 1, () => 6, () => B && dessin());
+    A = reglage("mu-a", 3, () => 1, () => (B ? B.get() : 9), () => B && dessin());
+    B = reglage("mu-b", 8, () => 2, () => 10, () => { if (A.get() > B.get()) A.set(B.get()); else dessin(); });
     dessin();
   })();
 

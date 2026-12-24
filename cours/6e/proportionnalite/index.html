@@ -64,7 +64,7 @@
     </div>
     <div class="col">
       <div class="fig" style="height:400px"><svg id="fig-tomates" viewBox="0 0 620 400" style="touch-action:none"></svg></div>
-      <div class="ctrl">Masse de tomates <input type="range" id="tom-m" min="0" max="5" step="0.5" value="2"></div>
+      <div class="ctrl">Masse de tomates <input type="range" id="tom-m" min="0" max="5" step="0.5" value="1"></div>
       <div class="lecture" id="tom-lec"></div>
     </div>
   </div>
@@ -148,9 +148,9 @@
         <p>Si l’on multiplie (ou divise) une grandeur par un nombre, l’autre grandeur est multipliée (ou divisée) par <b>ce même nombre</b>.</p></div>
       <div class="box ex"><span class="onglet">Exemples</span>
         <p><b>Prix de 12 cahiers :</b></p>
-        <p>12 = <input class="trou" data-rep="3" data-rev="1"> × 4 : 3 fois plus de cahiers, donc 3 fois plus cher : 3 × 6 = <input class="trou" data-rep="18" data-rev="2"> €.</p>
+        <p>12 = <input class="trou" data-rep="3" data-rev="1"> × 4<span data-step="1"> : 3 fois plus de cahiers, donc 3 fois plus cher : 3 × 6 = <input class="trou" data-rep="18" data-rev="2"> €.</span></p>
         <p class="ligne" data-step="3"><b>Prix de 2 cahiers :</b></p>
-        <p data-step="3">2 = 4 ÷ <input class="trou" data-rep="2" data-rev="4"> : 2 fois moins de cahiers, donc 2 fois moins cher : 6 ÷ 2 = <input class="trou" data-rep="3" data-rev="5"> €.</p>
+        <p data-step="3">2 = 4 ÷ <input class="trou" data-rep="2" data-rev="4"><span data-step="4"> : 2 fois moins de cahiers, donc 2 fois moins cher : 6 ÷ 2 = <input class="trou" data-rep="3" data-rev="5"> €.</span></p>
       </div>
     </div>
     <div class="col">
@@ -193,7 +193,7 @@
       <div class="box ex"><span class="onglet">Exemple</span>
         <p><b>Prix de 7 cahiers</b> (4 cahiers coûtent 6 €) :</p>
         <p>1 cahier coûte 6 ÷ 4 = <input class="trou" data-rep="1,50" data-rev="1"> € (c’est le « prix par cahier »).</p>
-        <p class="ligne">7 cahiers coûtent 7 × 1,50 = <input class="trou" data-rep="10,50" data-rev="2"> €.</p>
+        <p class="ligne" data-step="1">7 cahiers coûtent 7 × 1,50 = <input class="trou" data-rep="10,50" data-rev="2"> €.</p>
       </div>
       <div class="box att" data-step="3"><span class="onglet">Attention</span>
         <p>Si la division ne tombe pas juste, on peut écrire le résultat sous forme de fraction. Par exemple, si 3 kg coûtent 7 €, alors 1 kg coûte 7 ÷ 3 = <span class="frac"><span>7</span><span>3</span></span> €.</p></div>
@@ -209,7 +209,7 @@
   <header><span class="chip violet">III · Représenter</span><h2>Tout ranger dans un tableau</h2></header>
   <p class="texte">On peut noter les correspondances avec des flèches : <b>4 cahiers → 6 €</b>, ou les ranger dans un <b>tableau</b>. On écrit à côté du tableau les calculs utilisés.</p>
   <div class="fig" style="height:420px;margin-top:16px"><svg id="fig-tab" viewBox="0 0 1180 420"></svg></div>
-  <p class="note" style="margin-top:10px" data-step="5">Le prix s’obtient toujours en multipliant le nombre de cahiers par 1,5 : c’est bien une situation de proportionnalité.</p>
+  <p class="note" style="margin-top:10px" data-step="9">Le prix s’obtient toujours en multipliant le nombre de cahiers par 1,5 : c’est bien une situation de proportionnalité.</p>
 </section>
 
 <!-- ============ 10. CHOISIR SA PROCÉDURE ============ -->
@@ -317,7 +317,7 @@
 </div></div>
 <div id="black"></div>
 
-<script src="../../moteur-cours.js?v=2026-11-26e"></script>
-<script src="proportionnalite.js?v=2026-11-26e"></script>
+<script src="../../moteur-cours.js?v=2026-12-24a"></script>
+<script src="proportionnalite.js?v=2026-12-24a"></script>
 </body>
 </html>

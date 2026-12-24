@@ -363,10 +363,10 @@
     function dessin() {
       vider(svg);
       const X = axe(svg, { x0, x1: x0 + 6 * u, y: 110, n: 6, lab: i => i });
-      T(svg, x0, 168, "origine", { class: "lab", fill: C.bleu, style: "font-size:17px" });
-      T(svg, x0 + 6 * u + 50, 82, "sens", { class: "lab", fill: C.bleu, style: "font-size:17px" });
+      if (kk >= 1) T(svg, x0, 168, "origine", { class: "lab", fill: C.bleu, style: "font-size:17px" });
+      if (kk >= 1) T(svg, x0 + 6 * u + 50, 82, "sens", { class: "lab", fill: C.bleu, style: "font-size:17px" });
       S("path", { d: `M${X(3)},88 L${X(3)},80 L${X(4)},80 L${X(4)},88`, fill: "none", stroke: C.bleu, "stroke-width": 2 }, svg);
-      T(svg, (X(3) + X(4)) / 2, 64, "unité", { class: "lab", fill: C.bleu, style: "font-size:17px" });
+      if (kk >= 1) T(svg, (X(3) + X(4)) / 2, 64, "unité", { class: "lab", fill: C.bleu, style: "font-size:17px" });
       point(svg, X(2), 110, "A", C.violet); point(svg, X(5), 110, "B", C.violet);
       if (P != null) { point(svg, X(P), 110, "", C.rouge); T(svg, X(P), 190, `P(${P})`, { class: "lab gras", fill: C.rouge, style: "font-size:20px" }); }
     }
@@ -451,7 +451,7 @@
   })();
 
   /* ================= V. Division posée de la fiche ================= */
-  Diapo.surEtape("s-division", k => { poser($("#fig-div"), 12589, 20, Math.max(0, Math.min(3, k - 2)), { x0: 60, y0: 40, cw: 28, rh: 34, W: 400, legende: "quotient 629, reste 9" }); });
+  Diapo.surEtape("s-division", k => { poser($("#fig-div"), 12589, 20, Math.max(0, Math.min(3, k - 2)), { x0: 60, y0: 40, cw: 28, rh: 34, W: 400, legende: k >= 6 ? "quotient 629, reste 9" : "" }); });
 
   /* ================= À toi : division euclidienne ================= */
   (function () {

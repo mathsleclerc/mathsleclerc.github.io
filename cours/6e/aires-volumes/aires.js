@@ -269,7 +269,7 @@
 
   /* ================= III. Rectangle manipulable ================= */
   (function () {
-    const svg = $("#fig-rect"); let L = 5, l = 3;
+    const svg = $("#fig-rect"); let L = 6, l = 2;
     function dessin() {
       vider(svg);
       const s = Math.min(400 / L, 290 / l, 60), w = L * s, h = l * s, x0 = (470 - w) / 2 + 10, y0 = 30 + (290 - h) / 2;

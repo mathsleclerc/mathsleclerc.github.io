@@ -71,10 +71,10 @@
   <header><span class="chip">Vocabulaire</span><h2>Le nom de chaque résultat</h2></header>
   <table class="donnees voc">
     <tr><th>Opération</th><th>Exemple</th><th>Le résultat est…</th><th>Les nombres sont…</th><th>On dit…</th></tr>
-    <tr><td><b>Addition</b></td><td>8 + 2 = 10</td><td>la <input class="trou" data-rep="somme" data-rev="1"></td><td>les <input class="trou" data-rep="termes" data-rev="1"></td><td>la somme de 8 et 2</td></tr>
-    <tr><td><b>Soustraction</b></td><td>8 − 2 = 6</td><td>la <input class="trou" data-rep="différence|difference" data-rev="2"></td><td>les <input class="trou" data-rep="termes" data-rev="2"></td><td>la différence de 8 et 2</td></tr>
-    <tr><td><b>Multiplication</b></td><td>8 × 2 = 16</td><td>le <input class="trou" data-rep="produit" data-rev="3"></td><td>les <input class="trou" data-rep="facteurs" data-rev="3"></td><td>le produit de 8 par 2</td></tr>
-    <tr><td><b>Division</b></td><td>8 ÷ 2 = 4</td><td>le <input class="trou" data-rep="quotient" data-rev="4"></td><td>le <input class="trou" data-rep="dividende" data-rev="4"> (8) et le <input class="trou" data-rep="diviseur" data-rev="4"> (2)</td><td>le quotient de 8 par 2</td></tr>
+    <tr><td><b>Addition</b></td><td>8 + 2 = 10</td><td>la <input class="trou" data-rep="somme" data-rev="1"></td><td>les <input class="trou" data-rep="termes" data-rev="1"></td><td><span data-step="1">la somme de 8 et 2</span></td></tr>
+    <tr><td><b>Soustraction</b></td><td>8 − 2 = 6</td><td>la <input class="trou" data-rep="différence|difference" data-rev="2"></td><td>les <input class="trou" data-rep="termes" data-rev="2"></td><td><span data-step="2">la différence de 8 et 2</span></td></tr>
+    <tr><td><b>Multiplication</b></td><td>8 × 2 = 16</td><td>le <input class="trou" data-rep="produit" data-rev="3"></td><td>les <input class="trou" data-rep="facteurs" data-rev="3"></td><td><span data-step="3">le produit de 8 par 2</span></td></tr>
+    <tr><td><b>Division</b></td><td>8 ÷ 2 = 4</td><td>le <input class="trou" data-rep="quotient" data-rev="4"></td><td>le <input class="trou" data-rep="dividende" data-rev="4"> (8) et le <input class="trou" data-rep="diviseur" data-rev="4"> (2)</td><td><span data-step="4">le quotient de 8 par 2</span></td></tr>
   </table>
   <div class="box att" data-step="5" style="margin-top:34px"><span class="onglet">Attention</span>
     <p>« Le produit de 8 par 2 », c’est 8 × 2 = 16 et pas 8 + 2. « Le quotient de 8 par 2 », c’est 8 ÷ 2 : le premier nombre cité est le dividende.</p></div>
@@ -166,11 +166,11 @@
       <div class="box prop" style="font-size:18px"><span class="onglet">Règle</span>
         <p>Multiplier par 0,1, c’est diviser par 10 (prendre le dixième). Multiplier par 0,01, c’est diviser par 100 ; multiplier par 0,001, c’est diviser par 1 000.</p>
         <p data-step="1" style="font-size:17px">À connaître :</p>
-        <p data-step="1" class="connaitre" style="font-size:17px;gap:4px 18px"><span>10 × 0,1 = 1</span><span>100 × 0,01 = 1</span><span>1 000 × 0,001 = 1</span><span>0,1 × 0,1 = 0,01</span><span>0,1 × 0,01 = 0,001</span></p></div>
-      <div class="box att" data-step="2" style="font-size:18px"><span class="onglet">Attention</span>
+        <p data-step="1" class="connaitre" style="font-size:17px;gap:4px 18px"><span>10 × 0,1 = 1</span><span data-step="2">100 × 0,01 = 1</span><span data-step="3">1 000 × 0,001 = 1</span><span data-step="4">0,1 × 0,1 = 0,01</span><span data-step="5">0,1 × 0,01 = 0,001</span></p></div>
+      <div class="box att" data-step="6" style="font-size:18px"><span class="onglet">Attention</span>
         <p>Multiplier par un nombre plus petit que 1 donne un résultat plus petit : 8 × 0,1 = 0,8 et 8 × 0,5 = 4.</p></div>
-      <div class="box ex" data-step="3" style="font-size:19px"><span class="onglet">Exemples — à compléter</span>
-        <p>45 × 0,1 = <input class="trou" data-rep="4,5" data-rev="4"> &nbsp; 3,2 × 0,01 = <input class="trou" data-rep="0,032" data-rev="4"> &nbsp; 0,001 × 527 = <input class="trou" data-rep="0,527" data-rev="4"></p></div>
+      <div class="box ex" data-step="7" style="font-size:19px"><span class="onglet">Exemples — à compléter</span>
+        <p>45 × 0,1 = <input class="trou" data-rep="4,5" data-rev="8"> &nbsp; 3,2 × 0,01 = <input class="trou" data-rep="0,032" data-rev="8"> &nbsp; 0,001 × 527 = <input class="trou" data-rep="0,527" data-rev="8"></p></div>
     </div>
     <div class="col">
       <div class="fig" style="height:470px"><svg id="fig-x01" viewBox="0 0 640 470"></svg></div>
@@ -444,12 +444,12 @@
     <div class="col">
       <div class="box ex" style="font-size:20px"><span class="onglet">Exemples — à compléter</span>
         <p style="line-height:2.05">
-        4,5 + <input class="trou" data-rep="7,5" data-rev="2"> = 12 car 12 − 4,5 = 7,5<br>
-        <input class="trou" data-rep="11,1" data-rev="3"> − 2,7 = 8,4 car 8,4 + 2,7 = 11,1<br>
-        15 − <input class="trou" data-rep="6,6" data-rev="4"> = 8,4 car 15 − 8,4 = 6,6<br>
-        6 × <input class="trou" data-rep="2,3" data-rev="5"> = 13,8 car 13,8 ÷ 6 = 2,3<br>
-        12,6 ÷ <input class="trou" data-rep="4,2" data-rev="6"> = 3 car 12,6 ÷ 3 = 4,2<br>
-        3 × <input class="trou" data-rep="10/3" data-rev="7"> = 10 car c’est le quotient de 10 par 3</p></div>
+        4,5 + <input class="trou" data-rep="7,5" data-rev="2"> = 12<span data-step="2"> car 12 − 4,5 = 7,5</span><br>
+        <input class="trou" data-rep="11,1" data-rev="3"> − 2,7 = 8,4<span data-step="3"> car 8,4 + 2,7 = 11,1</span><br>
+        15 − <input class="trou" data-rep="6,6" data-rev="4"> = 8,4<span data-step="4"> car 15 − 8,4 = 6,6</span><br>
+        6 × <input class="trou" data-rep="2,3" data-rev="5"> = 13,8<span data-step="5"> car 13,8 ÷ 6 = 2,3</span><br>
+        12,6 ÷ <input class="trou" data-rep="4,2" data-rev="6"> = 3<span data-step="6"> car 12,6 ÷ 3 = 4,2</span><br>
+        3 × <input class="trou" data-rep="10/3" data-rev="7"> = 10<span data-step="7"> car c’est le quotient de 10 par 3</span></p></div>
       <p class="note" data-step="7">10 ÷ 3 ne s’arrête jamais : la valeur exacte s’écrit avec la fraction <span class="frac"><span>10</span><span>3</span></span>.</p>
     </div>
   </div>
@@ -514,7 +514,7 @@
 </div></div>
 <div id="black"></div>
 
-<script src="../../moteur-cours.js?v=2026-11-26e"></script>
-<script src="operations.js?v=2026-12-04d"></script>
+<script src="../../moteur-cours.js?v=2026-12-24a"></script>
+<script src="operations.js?v=2026-12-24a"></script>
 </body>
 </html>

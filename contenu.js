@@ -132,7 +132,6 @@ const NIVEAUX = {
       },
       {
         titre: "Chapitre 5 — Angles",
-        enCours: true,
         ressources: [
           { type: "cours",     titre: "Cours interactif — Angles",                                lien: "cours/6e/angles/" },
           { type: "cours",     titre: "Cours — Angles",                                           fichier: "pdf/6e/ch5-cours.pdf", detail: "Le même cours en PDF, à imprimer" },
@@ -155,6 +154,7 @@ const NIVEAUX = {
       },
       {
         titre: "Chapitre 6 — Nombres décimaux",
+        enCours: true,
         ressources: [
           { type: "cours",     titre: "Cours interactif — Nombres décimaux",                      lien: "cours/6e/decimaux/" },
           { type: "cours",     titre: "Cours — Nombres décimaux",                                 fichier: "pdf/6e/ch6-cours.pdf", detail: "Le même cours en PDF, à imprimer" },
