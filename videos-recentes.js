@@ -6,13 +6,13 @@ const VIDEOS_RECENTES = [
     "date": "2026-12-22"
   },
   {
-    "titre": "Encadrer et arrondir un nombre décimal ⚔️ Quiz maths #shorts",
-    "lien": "https://www.youtube.com/watch?v=qwnOG34K3Lk",
-    "date": "2026-12-18"
+    "titre": "L'écriture décimale en 6 minutes : dixièmes, centièmes, millièmes (6e)",
+    "lien": "https://www.youtube.com/watch?v=s5rQVTrmXVI",
+    "date": "2026-12-13"
   },
   {
-    "titre": "4,5 ou 4,32 : lequel est le plus grand ? ⚔️ Quiz maths #shorts",
-    "lien": "https://www.youtube.com/watch?v=CLF3QsDNKl4",
-    "date": "2026-12-17"
+    "titre": "Ton Secret Santa est truqué (et personne ne le sait)",
+    "lien": "https://www.youtube.com/watch?v=gG4OClAlekc",
+    "date": "2026-12-09"
   }
 ];

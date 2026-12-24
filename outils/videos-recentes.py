@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Met à jour videos-recentes.js avec les 3 dernières vidéos de la chaîne YouTube.
+"""Met à jour videos-recentes.js avec les 3 dernières vidéos longues de la chaîne YouTube (sans les Shorts).
 
 Lancé automatiquement par GitHub (.github/workflows/videos-recentes.yml).
 Pour le lancer à la main :  python3 outils/videos-recentes.py
@@ -15,7 +15,8 @@ SORTIE = pathlib.Path(__file__).resolve().parent.parent / "videos-recentes.js"
 
 NS = {"a": "http://www.w3.org/2005/Atom", "yt": "http://www.youtube.com/xml/schemas/2015"}
 
-url = "https://www.youtube.com/feeds/videos.xml?channel_id=" + CHAINE
+# Liste automatique « UULF… » de YouTube : les vidéos longues de la chaîne, sans les Shorts ni les directs
+url = "https://www.youtube.com/feeds/videos.xml?playlist_id=UULF" + CHAINE.removeprefix("UC")
 with urllib.request.urlopen(url, timeout=30) as r:
     flux = ET.fromstring(r.read())
 
