@@ -59,7 +59,8 @@ const NIVEAUX = {
       { type: "activite", titre: "Résolution de problèmes — Équivalences", lien: "activites/6e/equivalences/" },
       { type: "activite", titre: "Les triominos des écritures décimales", lien: "activites/6e/triominos/" },
       { type: "activite", titre: "Enquête au musée : jeu d'évasion sur les nombres décimaux", lien: "activites/6e/musee-decimaux/" },
-      { type: "activite", titre: "L'île au trésor : jeu bilan sur les cercles et les disques", lien: "activites/6e/ile-au-tresor/" }
+      { type: "activite", titre: "L'île au trésor : jeu bilan sur les cercles et les disques", lien: "activites/6e/ile-au-tresor/" },
+      { type: "activite", titre: "Le food truck : jeu bilan sur les opérations", lien: "activites/6e/food-truck/" }
     ],
     chapitres: [
       {
@@ -206,6 +207,7 @@ const NIVEAUX = {
           { type: "exercices", titre: "Feuille d'exercices n°6 : Problèmes à étapes",             fichier: "pdf/6e/ch8-exercices-6.pdf" },
           { type: "exercices", titre: "Feuille d'exercices n°7 : Valeur manquante",               fichier: "pdf/6e/ch8-exercices-7.pdf" },
           { type: "exercices", titre: "Feuille d'exercices n°8 : Approfondissement",              fichier: "pdf/6e/ch8-exercices-8.pdf" },
+          { type: "activite", titre: "Le food truck : jeu bilan sur les opérations", lien: "activites/6e/food-truck/", detail: "Tiens la caisse d'un festival : achats, prix au kilo, partages et monnaie" },
           { type: "test", titre: "Je me teste — Opérations", lien: "exerciseurs/operations-6e/#je-me-teste", detail: "18 questions sur tout le chapitre, puis ton bilan" },
           { type: "exerciseur", titre: "Exerciseur — S'entraîner sur les opérations", lien: "exerciseurs/operations-6e/" }
         ]

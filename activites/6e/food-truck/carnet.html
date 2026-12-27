@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Le food truck — Carnet de caisse</title>
+  <link rel="stylesheet" href="../../../style.css">
+  <link rel="stylesheet" href="../../../exerciseurs/exerciseurs.css">
+  <link rel="stylesheet" href="camion.css">
+  <style>
+    @page { size: A4; margin: 0; }
+    body { background: #ddd; margin: 0; color: #1f2d3f; }
+    .feuille { width: 210mm; height: 297mm; box-sizing: border-box; padding: 11mm 13mm; margin: 0 auto 8mm; background: #fff; display: flex; flex-direction: column; gap: 4mm; font-size: 11pt; line-height: 1.35; break-after: page; }
+    .feuille:last-child { break-after: auto; }
+    .feuille header { border-top: 5mm solid #d7402f; border-image: repeating-linear-gradient(90deg, #d7402f 0 7mm, #fff6e3 7mm 14mm) 20; padding-top: 3mm; display: flex; justify-content: space-between; align-items: baseline; gap: 6mm; }
+    .feuille h1 { font-size: 20pt; margin: 0; } .feuille p { margin: 0; }
+    .cases { flex: 1; display: grid; grid-template-columns: 1fr 1fr; grid-auto-rows: 1fr; gap: 4mm; min-height: 0; }
+    .cadre { border: 1.2pt solid #1f3b57; border-radius: 2mm; display: flex; flex-direction: column; min-height: 0; }
+    .cadre h2 { font-size: 11.5pt; margin: 0; padding: 1mm 3mm; background: #1f3b57; color: #fff; }
+    .cadre .grille { flex: 1; background-image: linear-gradient(#cfdbe6 .5pt, #0000 .5pt), linear-gradient(90deg, #cfdbe6 .5pt, #0000 .5pt); background-size: 5mm 5mm; }
+    .cadre .bas { padding: 1.5mm 3mm; border-top: .8pt solid #1f3b57; font-size: 10pt; }
+    table { width: 100%; border-collapse: collapse; } th, td { border: .8pt solid #1f3b57; padding: 1.5mm 3mm; text-align: left; height: 8.4mm; box-sizing: border-box; } th { background: #e9eef3; } td:nth-child(n+2) { width: 34mm; }
+    .corrige { width: 210mm; box-sizing: border-box; margin: 0 auto; padding: 12mm 14mm; background: #fff; font-size: 10.5pt; line-height: 1.4; }
+    .corrige h1 { font-size: 18pt; margin: 0 0 2mm; } .corrige h2 { font-size: 12.5pt; margin: 5mm 0 1mm; color: #1f3b57; }
+    .corrige article { break-inside: avoid; border-top: .8pt solid #b9c4ce; padding: 2mm 0; } .corrige article p { margin: 0 0 1mm; } .corrige .rep { color: #1d6b41; }
+    .corrige .ticket, .corrige .ardoise { width: 78mm; margin: 1mm 0; padding: 2mm 4mm; font-size: 9.5pt; }
+    .outils { text-align: center; padding: 14px; }
+    @media print { body { background: #fff; } .feuille { margin: 0; } .outils { display: none; } * { print-color-adjust: exact; -webkit-print-color-adjust: exact; } .corrige { padding: 12mm 14mm; } }
+  </style>
+</head>
+<body>
+  <p class="outils"><button class="btn principal" type="button" onclick="window.print()">Imprimer</button></p>
+  <div id="pages"></div>
+  <script src="../../../contenu.js"></script>
+  <script src="../../../app.js"></script>
+  <script src="../../../exerciseurs/moteur.js"></script>
+  <script src="../../../exerciseurs/calculatrice.js"></script>
+  <script src="../../../exerciseurs/operations-6e/activites.js"></script>
+  <script src="epreuves.js"></script>
+  <script>
+    /* carnet.html : le carnet de l'élève (une feuille recto verso).
+       carnet.html?code=ABC&corrige=1 : le corrigé des épreuves de la partie ABC, pour le professeur. */
+    (() => {
+      const args = new URLSearchParams(location.search), code = (args.get("code") || "").trim().toUpperCase().slice(0, 12);
+      const pages = document.getElementById("pages");
+      const bloc = (tag, contenu, classe = "") => { const e = el(tag, { class: classe }); e.innerHTML = contenu; return e; };
+      if (args.has("corrige")) {
+        const c = el("section", { class: "corrige" }, bloc("h1", "Le food truck : corrigé"));
+        pages.append(c);
+        if (!code) { c.append(bloc("p", "Ajoute le code de la partie dans l'adresse : <strong>carnet.html?code=TONCODE&amp;corrige=1</strong>")); return; }
+        c.append(el("p", {}, "Partie ", el("strong", {}, code), ". Ce corrigé donne le premier tirage de chaque épreuve. Après deux erreurs, le jeu propose d'autres nombres : ils ne sont pas ici."));
+        hasard("carte|" + code);
+        const etat = { carte: PRIX_CARTE(), livre: [] };
+        MOMENTS.forEach((m, i) => {
+          c.append(bloc("h2", `${m.heure} : ${m.nom}`));
+          m.epreuves.forEach((liste, k) => {
+            hasard(`${code}|${i}|${k}`);
+            const id = choisir(liste), a = EPREUVES_CAMION.find(x => x.id === id) || ACTIVITES.find(x => x.id === id), art = el("article", {}, el("strong", {}, a.titre));
+            c.append(art);
+            if (a.serie) {
+              const t = ticketsCoupDeFeu(etat.carte);
+              art.append(bloc("p", t.map((x, n) => `${n + 1}. ${x.texte}. Affiché : ${euros(x.affiche)}. <span class="rep">${x.estFaux ? `Faux, le bon montant est ${euros(x.v)}` : "Juste"} (${x.estimation}).</span>`).join("<br>")));
+              etat.livre.push({ nom: "Service de midi", montant: sommeEuros(t.map(x => x.recette)) });
+              return;
+            }
+            if (id === "bilan-caisse") {
+              const dep = etat.livre.filter(l => l.montant < 0).map(l => -l.montant), rec = etat.livre.filter(l => l.montant > 0).map(l => l.montant);
+              art.append(bloc("p", `Version complète, sans nouveau tirage. Dépenses : ${dep.map(nb).join(" + ")} = <span class="rep">${euros(sommeEuros(dep))}</span>. Recettes avant les pourboires : ${euros(sommeEuros(rec))}. Les pourboires (2 € par épreuve réussie du premier coup) changent d'un groupe à l'autre, donc le bénéfice aussi : recettes affichées − dépenses.`));
+              return;
+            }
+            const q = a.generer(etat);
+            art.append(bloc("p", q.consigne));
+            for (const f of [].concat(q.figure || [])) if (f.matches?.(".ticket, .deux-tickets")) art.append(f);
+            if (q.ligne && !q.classeLigne) art.append(bloc("p", q.ligne.replace(/\[[a-z]\]/g, "……")));
+            art.append(bloc("p", q.correction, "rep"));
+            etat.livre.push(...(q.effet || []));
+          });
+        });
+        hasard("");
+        return;
+      }
+      const cadre = (titre, bas) => `<div class="cadre"><h2>${titre}</h2><div class="grille"></div><p class="bas">${bas}</p></div>`;
+      const tete = t => `<header><h1>${t}</h1><p>Prénoms : …………………………………………</p></header>`;
+      pages.append(
+        bloc("section", tete("Mon carnet de caisse") + `<p>Pose tes opérations dans les cadres. Avant de calculer, écris un <strong>ordre de grandeur</strong> ; après, compare avec ton résultat.</p><div class="cases">${MOMENTS.slice(0, 6).map(m => cadre(`${m.heure} : ${m.nom}`, m.nom === "La préparation" ? "Je vérifie avec une multiplication : ……………………" : "Ordre de grandeur : ……………………")).join("")}</div>`, "feuille"),
+        bloc("section", tete("La fin de la journée") + `<div class="cases">${MOMENTS.slice(6).map(m => cadre(`${m.heure} : ${m.nom}`, "Ordre de grandeur : ……………………")).join("")}</div><table><thead><tr><th>Mon livre de caisse</th><th>Dépense</th><th>Recette</th></tr></thead><tbody>${"<tr><td></td><td></td><td></td></tr>".repeat(9)}<tr><th>Total</th><td></td><td></td></tr></tbody></table><p><strong>Bénéfice</strong> = recettes − dépenses = ……………… − ……………… = ……………… €</p>`, "feuille"));
+    })();
+  </script>
+</body>
+</html>

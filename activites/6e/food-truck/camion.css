@@ -1,0 +1,104 @@
+/* Le food truck : fond moutarde, cartes blanches, store rayé rouge et crème.
+   Les cartes restent claires même en thème sombre : les opérations posées y sont lisibles. */
+body.page-camion {
+  --fond: #fdf3dc; --carte: #ffffff; --texte: #1f2d3f; --texte-doux: #56657a; --bord: #dcd3bf;
+  --bleu-clair: #e3f0ee; --cours: #1f6f67; --corrige: #23774a; --video: #c23423; --exercices: #b85f0e; --lien: #6b5bb5;
+  color-scheme: light; color: var(--texte); background: #f6bd3b;
+}
+.page-camion #pied, .page-camion #pied a { color: #1f2d3f; }
+.camion { --rouge: #c23423; --nuit: #1f3b57; max-width: 1140px; margin: 0 auto; padding: 18px 16px 48px; }
+.camion .btn.principal { background: var(--rouge); border-color: var(--rouge); color: #fff; }
+.camion .btn.principal:hover { background: #9f281a; }
+.camion :focus-visible { outline: 3px solid var(--nuit); outline-offset: 2px; }
+
+/* L'affiche : un store rayé, le décor, puis la carte */
+.affiche { border-radius: 14px; background: #fff; min-width: 0; overflow: clip; }
+.affiche::before { content: ""; display: block; height: 20px; background: repeating-linear-gradient(90deg, #d7402f 0 28px, #fff6e3 28px 56px); }
+.decor { display: block; width: 100%; height: auto; aspect-ratio: 960 / 340; }
+.scene { position: relative; }
+.scene h2 { position: absolute; left: 18px; top: 14px; margin: 0; padding: 5px 16px; border-radius: 8px; background: var(--nuit); color: #fff; font-size: clamp(1.1rem, 3vw, 1.6rem); line-height: 1.25; }
+.ampoule { animation: ampoule 2.4s ease-in-out infinite alternate; } .ampoule:nth-of-type(4n) { animation-delay: -1.2s; }
+@keyframes ampoule { to { opacity: .55; } }
+.vapeur { opacity: .75; animation: vapeur 3s ease-in-out infinite alternate; }
+@keyframes vapeur { to { opacity: .25; transform: translateY(-10px); } }
+.projo { animation: ampoule 1.8s ease-in-out infinite alternate; }
+.feu { transform-box: fill-box; transform-origin: center; animation: feu 1.6s ease-out infinite; }
+.feu:nth-of-type(2n) { animation-delay: -.8s; }
+@keyframes feu { from { transform: scale(.3); opacity: 1; } to { transform: scale(1.25); opacity: 0; } }
+
+.carte-jeu { padding: 24px 28px 28px; }
+.accueil-camion h2, .bilan-camion h2 { font-size: clamp(1.5rem, 4.2vw, 2.1rem); line-height: 1.2; margin: 0 0 12px; }
+.accueil-camion > p { font-size: 1.1rem; max-width: 62ch; }
+.accueil-camion .materiel { font-size: 1rem; color: var(--texte-doux); }
+.accueil-camion .actions { justify-content: flex-start; margin: 20px 0; }
+.accueil-camion a.btn { display: inline-flex; align-items: center; }
+.btn.gros { font-size: 1.15rem; padding: 12px 26px; } .btn.petit { padding: 4px 12px; font-size: .9rem; }
+.reprendre { background: var(--fond); border-radius: 10px; padding: 12px 16px; margin: 16px 0; } .reprendre p { margin: 0 0 10px; }
+.options summary { cursor: pointer; font-weight: 500; padding: 6px 0; }
+.option { display: flex; flex-wrap: wrap; gap: 6px 12px; align-items: center; margin: 12px 0; } .option label { font-weight: 500; }
+.option small { flex-basis: 100%; color: var(--texte-doux); font-size: .92rem; }
+.option .case { width: 9em; text-align: left; padding: 6px 10px; text-transform: uppercase; }
+.option select { font: inherit; padding: 6px 8px; border-radius: 8px; border: 1px solid var(--bord); background: #fff; color: var(--texte); }
+
+/* Barre d'état et programme de la journée */
+.barre-camion { display: flex; flex-wrap: wrap; gap: 4px 22px; align-items: center; margin-bottom: 12px; } .barre-camion strong { font-variant-numeric: tabular-nums; }
+.quitter { margin-left: auto; font: inherit; color: var(--nuit); background: none; border: 1.5px solid var(--nuit); border-radius: 8px; padding: 4px 14px; cursor: pointer; } .quitter:hover { background: #ffd673; }
+.programme { list-style: none; display: grid; grid-template-columns: repeat(8, 1fr); gap: 6px; margin: 0 0 14px; padding: 0; }
+.programme li { padding: 6px 6px 7px; border-radius: 8px; background: #ffd673; text-align: center; font-size: .86rem; line-height: 1.2; display: flex; flex-direction: column; gap: 2px; }
+.programme .heure { font-weight: 700; font-size: 1rem; }
+.programme .fait { background: #1f6f67; color: #fff; } .programme .fait .heure::after { content: " ✓"; }
+.programme .ici { background: var(--nuit); color: #fff; }
+
+/* Plan de travail : l'épreuve et, à droite, le livre de caisse */
+.plan-travail { display: grid; grid-template-columns: minmax(0, 1fr) 250px; gap: 18px; align-items: start; }
+.livre { position: sticky; top: 12px; background: #fffdf6; padding: 16px 16px 20px; font-size: .95rem; font-variant-numeric: tabular-nums;
+  -webkit-mask: conic-gradient(from -45deg at bottom, #0000, #000 1deg 89deg, #0000 90deg) 50% / 18px 100%; mask: conic-gradient(from -45deg at bottom, #0000, #000 1deg 89deg, #0000 90deg) 50% / 18px 100%; }
+.livre h3 { margin: 0 0 8px; text-align: center; font-size: 1.05rem; }
+.livre p { display: flex; justify-content: space-between; gap: 10px; margin: 0; padding: 4px 0; line-height: 1.3; } .livre p span:last-child { white-space: nowrap; }
+.livre .total { border-top: 2px dashed #9aa3ad; margin-top: 6px; padding-top: 8px; font-weight: 700; font-size: 1.12rem; }
+.livre.change .total { animation: caisse .7s ease-out; }
+@keyframes caisse { 40% { background: #ffe08a; } }
+
+.kenza-dit { display: flex; gap: 14px; align-items: center; padding: 12px 24px; background: var(--fond); scroll-margin-top: 10px; }
+.kenza { width: 66px; height: 66px; flex: none; } .kenza-dit strong { color: var(--rouge); } .kenza-dit p { margin: 0; line-height: 1.4; font-size: 1.05rem; }
+.etape-fiche { display: flex; flex-wrap: wrap; gap: 2px 14px; align-items: baseline; margin: 0 0 12px; font-weight: 700; font-size: 1.3rem; } .etape-fiche span { font-weight: 400; font-size: 1rem; color: var(--texte-doux); }
+.camion .figure { max-width: 100%; }
+
+/* Tickets, ardoise, balance, tiroir-caisse */
+.ticket { width: min(320px, 100%); margin: 0 auto; background: #fffdf6; border: 1px solid #d6cfbd; border-top: 6px solid var(--nuit); padding: 14px 18px 16px; text-align: left; font-variant-numeric: tabular-nums; }
+.ticket > strong { display: block; text-align: center; margin-bottom: 8px; }
+.ticket > span { display: flex; justify-content: space-between; gap: 16px; padding: 3px 0; line-height: 1.35; } .ticket > span > span:last-child { white-space: nowrap; }
+.ticket .total { border-top: 2px dashed #9aa3ad; margin-top: 8px; padding-top: 8px; font-weight: 700; font-size: 1.25rem; }
+.tache { display: inline-block; width: 3.4em; height: 1.35em; vertical-align: middle; background: #b52a4b; border-radius: 48% 52% 60% 40% / 55% 45% 58% 42%; }
+.deux-tickets { display: flex; flex-wrap: wrap; gap: 16px; justify-content: center; } .deux-tickets .ticket { width: 230px; margin: 0; }
+.ardoise { background: #26332f; color: #f3f7f2; border: 8px solid #a86c3f; border-radius: 8px; padding: 12px 20px 14px; width: min(320px, 100%); margin: 0 auto; }
+.ardoise strong { display: block; text-align: center; color: #ffd673; font-size: 1.1rem; } .ardoise dl { margin: 6px 0 0; } .ardoise dl div { display: flex; justify-content: space-between; padding: 2px 0; } .ardoise dd { margin: 0; font-variant-numeric: tabular-nums; }
+.balance text { font: 700 24px "Fira Sans", sans-serif; text-anchor: middle; fill: #1f3b57; }
+.tiroir { width: 100%; max-width: 560px; margin: 0 auto; }
+.reserve, .plateau { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; justify-content: center; padding: 12px; border-radius: 10px; }
+.reserve { background: var(--nuit); } .plateau { margin-top: 8px; min-height: 74px; background: var(--fond); border: 2px dashed #b9a987; color: var(--texte-doux); }
+.billet, .piece { font: 700 .98rem "Fira Sans", sans-serif; border: 0; cursor: pointer; color: #1f2d3f; } .billet { width: 74px; height: 44px; border-radius: 4px; } .piece { width: 48px; height: 48px; border-radius: 50%; }
+.b20 { background: #9cc3e6; } .b10 { background: #eba594; } .b5 { background: #c9ccc6; }
+.p2 { background: #f1cf62; box-shadow: inset 0 0 0 7px #cfd3d6; } .p1 { background: #dfe2e4; box-shadow: inset 0 0 0 7px #e2bb47; } .p0-5, .p0-2, .p0-1 { background: #e9c04f; font-size: .85rem; }
+.billet:hover, .piece:hover { filter: brightness(1.08); }
+
+/* Coup de feu */
+.file-tickets { list-style: none; display: flex; gap: 8px; justify-content: center; padding: 0; margin: 12px 0 16px; }
+.file-tickets li { width: 26px; height: 34px; border-radius: 3px; background: #e9e2d0; display: grid; place-items: center; font-weight: 700; color: #fff; }
+.file-tickets .ici { background: var(--nuit); } .file-tickets .ok { background: var(--corrige); } .file-tickets .ok::before { content: "✓"; } .file-tickets .ko { background: var(--video); } .file-tickets .ko::before { content: "✗"; }
+.poste .ticket { font-size: 1.1rem; } .poste .actions { margin-top: 16px; justify-content: center; } .question-ticket { flex-basis: 100%; text-align: center; margin: 0; font-weight: 500; }
+
+/* Bilan */
+.etoiles { font-size: 2.4rem; line-height: 1; color: #c98500; margin: 0 0 10px; }
+.bilan-camion h3 { font-size: 1.2rem; margin: 0 0 6px; } .bilan-colonnes { display: grid; grid-template-columns: minmax(0, 1fr) 260px; gap: 28px; align-items: start; margin: 22px 0; } .bilan-colonnes .livre { position: static; background: var(--fond); }
+.bilan-liste { list-style: none; padding: 0; margin: 10px 0; } .bilan-liste li { display: flex; align-items: center; gap: 12px; padding: 8px 2px; border-bottom: 1px solid var(--bord); }
+.bilan-liste .marque { font-weight: 700; color: var(--corrige); } .bilan-liste .ko .marque { color: var(--video); } .bilan-liste .comp { flex: 1; line-height: 1.35; } .bilan-liste small { display: block; color: var(--texte-doux); font-size: .9rem; } .ok-texte { color: var(--corrige); font-size: .92rem; }
+.grand-ecran .camion { max-width: 1380px; font-size: 1.2rem; }
+
+@media (max-width: 860px) {
+  .plan-travail, .bilan-colonnes { grid-template-columns: minmax(0, 1fr); } .livre { position: static; width: min(340px, 100%); box-sizing: border-box; margin: 0 auto; }
+  .programme { gap: 4px; } .programme .nom-moment { display: none; } .programme .heure { font-size: .85rem; } .programme .fait .heure::after { content: ""; }
+}
+@media (max-width: 640px) { .camion { padding: 12px 8px 32px; } .carte-jeu { padding: 18px 14px 22px; } .kenza-dit { padding: 10px 14px; } .kenza { width: 52px; height: 52px; } .scene h2 { left: 8px; top: 8px; padding: 2px 10px; } }
+@media (prefers-reduced-motion: reduce) { .decor *, .livre.change .total { animation: none !important; } }
+@media print { body.page-camion { background: #fff; } .pas-imprime, .kenza-dit, #pied, .affiche::before, .bilan-camion .btn { display: none !important; } .carte-jeu { padding: 0; } .bilan-liste li { break-inside: avoid; } .livre { -webkit-mask: none; mask: none; border: 1px solid #999; } }
