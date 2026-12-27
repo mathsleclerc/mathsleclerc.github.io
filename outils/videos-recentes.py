@@ -9,7 +9,7 @@ import pathlib
 import urllib.request
 import xml.etree.ElementTree as ET
 
-CHAINE = "UCpjH541nGeRSmlRfy4xvbgQ"  # Maths avec M. LECLERC (@mathsavecm.leclerc)
+CHAINE = "UCpjH541nGeRSmlRfy4xvbgQ"  # Maths avec M. LECLERC (@maths-leclerc)
 NOMBRE = 3
 SORTIE = pathlib.Path(__file__).resolve().parent.parent / "videos-recentes.js"
 

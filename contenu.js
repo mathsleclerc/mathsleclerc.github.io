@@ -48,7 +48,7 @@ const SITE = {
   // Phrase de contact du pied de page (laisser "" pour ne rien afficher)
   contact: "",
   // Chaîne YouTube : bouton « S'abonner » et dernières vidéos sur l'accueil (laisser "" pour masquer)
-  youtube: "https://www.youtube.com/@mathsavecm.leclerc"
+  youtube: "https://www.youtube.com/@maths-leclerc"
 };
 
 const NIVEAUX = {
@@ -84,6 +84,7 @@ const NIVEAUX = {
           { type: "exercices", titre: "Feuille d'exercices n°4 : La symétrie axiale",               fichier: "pdf/6e/ch2-exercices-4.pdf" },
           { type: "video",     titre: "Vidéo — Construire des perpendiculaires et des parallèles",  lien: "https://youtu.be/wzWZq0QiLlU" },
           { type: "video",     titre: "Vidéo — La symétrie axiale",                                 lien: "https://www.youtube.com/watch?v=comZ5rHHkS0" },
+          { type: "video",     titre: "Vidéo — Construire le symétrique d'un point et d'une figure", lien: "https://youtu.be/QL04Oyp-z5o" },
           { type: "exerciseur", titre: "Exerciseur — S'entraîner sur les droites et la symétrie",    lien: "exerciseurs/droites-symetrie-6e/" }
         ]
       },
@@ -99,6 +100,7 @@ const NIVEAUX = {
           { type: "exercices", titre: "Feuille d'exercices n°6 : Fractions sur une demi-droite graduée", fichier: "pdf/6e/ch3-exercices-6.pdf" },
           { type: "exercices", titre: "Feuille d'exercices n°7 : Additionner et soustraire des fractions", fichier: "pdf/6e/ch3-exercices-7.pdf" },
           { type: "exercices", titre: "Feuille d'exercices n°8 : Problèmes de fraction restante",   fichier: "pdf/6e/ch3-exercices-8.pdf" },
+          { type: "exercices", titre: "Feuille d'exercices n°9 : Fraction et pourcentage d'une quantité", fichier: "pdf/6e/ch3-exercices-9.pdf" },
           { type: "video",     titre: "Vidéo — Comprendre une fraction",                             lien: "https://www.youtube.com/watch?v=SdMpLup_zgk" },
           { type: "video",     titre: "Vidéo — Fraction d'une grandeur",                             lien: "https://www.youtube.com/watch?v=8mmIgYtxUCY" },
           { type: "video",     titre: "Vidéo — Calculer une fraction d'une quantité",         lien: "https://youtu.be/67Iea4-SZh4" },
@@ -121,6 +123,7 @@ const NIVEAUX = {
           { type: "exercices", titre: "Feuille d'exercices n°3 : Le retour à l'unité",            fichier: "pdf/6e/ch4-exercices-3.pdf" },
           { type: "exercices", titre: "Feuille d'exercices n°4 : Résoudre des problèmes",         fichier: "pdf/6e/ch4-exercices-4.pdf" },
           { type: "exercices", titre: "Feuille d'exercices n°5 : Les échelles",                   fichier: "pdf/6e/ch4-exercices-5.pdf" },
+          { type: "exercices", titre: "Fiche de soutien : La proportionnalité", fichier: "pdf/6e/ch4-soutien.pdf" },
           { type: "video",     titre: "Vidéo — Proportionnel ou pas ?",                              lien: "https://youtu.be/rlHaCAOmqCM" },
           { type: "video",     titre: "Vidéo — Le retour à l'unité",                                  lien: "https://youtu.be/554dkUc4UOc" },
           { type: "video",     titre: "Vidéo — Résoudre un problème de proportionnalité",             lien: "https://youtu.be/VdI1Sx5m8fM" },
@@ -165,6 +168,8 @@ const NIVEAUX = {
           { type: "exercices", titre: "Feuille d'exercices n°5 : Comparer, ranger, encadrer, intercaler", fichier: "pdf/6e/ch6-exercices-5.pdf" },
           { type: "exercices", titre: "Feuille d'exercices n°6 : Arrondir un nombre décimal",     fichier: "pdf/6e/ch6-exercices-6.pdf" },
           { type: "exercices", titre: "Feuille d'exercices n°7 : Problèmes bilan",                fichier: "pdf/6e/ch6-exercices-7.pdf" },
+          { type: "video",     titre: "Vidéo — L'écriture décimale : dixièmes, centièmes, millièmes", lien: "https://youtu.be/s5rQVTrmXVI" },
+          { type: "video",     titre: "Vidéo — Fraction décimale, nombre mixte et pourcentage", lien: "https://youtu.be/1zRl9AMUZ3Y" },
           { type: "activite", titre: "Enquête au musée : jeu d'évasion sur les nombres décimaux", lien: "activites/6e/musee-decimaux/", detail: "Révise tout le chapitre en résolvant une enquête" },
           { type: "test", titre: "Je me teste — Nombres décimaux", lien: "exerciseurs/decimaux-6e/#je-me-teste", detail: "16 questions sur tout le chapitre, puis ton bilan" },
           { type: "exerciseur", titre: "Exerciseur — S'entraîner sur les nombres décimaux", lien: "exerciseurs/decimaux-6e/" }
@@ -182,6 +187,7 @@ const NIVEAUX = {
           { type: "exercices", titre: "Feuille d'exercices n°5 : Médiatrice d'un segment",        fichier: "pdf/6e/ch7-exercices-5.pdf" },
           { type: "exercices", titre: "Feuille d'exercices n°6 : Symétrique et bissectrice",      fichier: "pdf/6e/ch7-exercices-6.pdf" },
           { type: "exercices", titre: "Feuille d'exercices n°7 : Distances et régionnement",      fichier: "pdf/6e/ch7-exercices-7.pdf" },
+          { type: "video",     titre: "Vidéo — Périmètre et aire d'un disque : d'où viennent les formules ?", lien: "https://youtu.be/P6P8AI9Andc" },
           { type: "exerciseur", titre: "Exerciseur — S'entraîner sur les cercles et les disques", lien: "exerciseurs/cercles-disques-6e/" }
         ]
       },
@@ -332,6 +338,10 @@ const NIVEAUX = {
           { type: "exercices", titre: "Feuille d'exercices n°5 : Comparer des fractions", fichier: "pdf/5e/ch3-exercices-5.pdf" },
           { type: "exercices", titre: "Feuille d'exercices n°6 : Additionner et soustraire des fractions", fichier: "pdf/5e/ch3-exercices-6.pdf" },
           { type: "exercices", titre: "Feuille d'exercices n°7 : Résoudre des problèmes", fichier: "pdf/5e/ch3-exercices-7.pdf" },
+          { type: "video",     titre: "Vidéo — Critères de divisibilité", lien: "https://youtu.be/RYB7hW8vg0Y" },
+          { type: "video",     titre: "Vidéo — Simplifier une fraction", lien: "https://youtu.be/SD24LkJ2IrE" },
+          { type: "video",     titre: "Vidéo — Comparer des fractions", lien: "https://youtu.be/kf0c4ARqogw" },
+          { type: "video",     titre: "Vidéo — Additionner et soustraire des fractions", lien: "https://youtu.be/T8i1w_SIxQI" },
           { type: "test", titre: "Je me teste — Fractions et divisibilité", lien: "exerciseurs/fractions-5e/#je-me-teste", detail: "14 questions sur tout le chapitre, puis ton bilan" },
           { type: "exerciseur", titre: "Exerciseur — S'entraîner : fractions et divisibilité", lien: "exerciseurs/fractions-5e/" }
         ]
@@ -361,6 +371,7 @@ const NIVEAUX = {
           { type: "exercices", titre: "Feuille d'exercices n°5 : Additionner des relatifs", fichier: "pdf/5e/ch5-exercices-5.pdf" },
           { type: "exercices", titre: "Feuille d'exercices n°6 : Soustraire des relatifs", fichier: "pdf/5e/ch5-exercices-6.pdf" },
           { type: "exercices", titre: "Feuille d'exercices n°7 : Enchaîner les calculs, problèmes", fichier: "pdf/5e/ch5-exercices-7.pdf" },
+          { type: "video",     titre: "Vidéo — Lire et placer un nombre relatif sur une droite graduée", lien: "https://youtu.be/ZeSzCGjYKyE" },
           { type: "test", titre: "Je me teste — Nombres relatifs et repérage", lien: "exerciseurs/relatifs-5e/#je-me-teste", detail: "14 questions sur tout le chapitre, puis ton bilan" },
           { type: "exerciseur", titre: "Exerciseur — S'entraîner : nombres relatifs et repérage", lien: "exerciseurs/relatifs-5e/" }
         ]
@@ -537,6 +548,8 @@ const NIVEAUX = {
           { type: "exercices", titre: "Feuille d'exercices n°4 : Le triangle est-il rectangle ?", fichier: "pdf/4e/ch3-exercices-4.pdf" },
           { type: "exercices", titre: "Feuille d'exercices n°5 : Triangle rectangle et cercle circonscrit", fichier: "pdf/4e/ch3-exercices-5.pdf" },
           { type: "exercices", titre: "Feuille d'exercices n°6 : Résoudre des problèmes", fichier: "pdf/4e/ch3-exercices-6.pdf" },
+          { type: "video",     titre: "Vidéo — Appliquer le théorème de Pythagore", lien: "https://youtu.be/gB7x1AV6C1Y" },
+          { type: "video",     titre: "Vidéo — Réciproque et contraposée de Pythagore", lien: "https://youtu.be/Z0X1A6l4Fsw" },
           { type: "test", titre: "Je me teste — Racine carrée et théorème de Pythagore", lien: "exerciseurs/pythagore-4e/#je-me-teste", detail: "12 questions sur tout le chapitre, puis ton bilan" },
           { type: "exerciseur", titre: "Exerciseur — S'entraîner : racine carrée et théorème de Pythagore", lien: "exerciseurs/pythagore-4e/" }
         ]
@@ -727,6 +740,8 @@ const NIVEAUX = {
           { type: "exercices", titre: "Feuille d'exercices n°4 : Valeurs exactes, aires et périmètres", fichier: "pdf/3e/ch3-exercices-4.pdf" },
           { type: "exercices", titre: "Feuille d'exercices n°5 : Pythagore dans l'espace", fichier: "pdf/3e/ch3-exercices-5.pdf" },
           { type: "exercices", titre: "Feuille d'exercices n°6 : Problèmes type brevet", fichier: "pdf/3e/ch3-exercices-6.pdf" },
+          { type: "video",     titre: "Vidéo — Appliquer le théorème de Pythagore", lien: "https://youtu.be/gB7x1AV6C1Y" },
+          { type: "video",     titre: "Vidéo — Réciproque et contraposée de Pythagore", lien: "https://youtu.be/Z0X1A6l4Fsw" },
           { type: "test", titre: "Je me teste — Théorème de Pythagore et réciproque", lien: "exerciseurs/pythagore-3e/#je-me-teste", detail: "12 questions sur tout le chapitre, puis ton bilan" },
           { type: "exerciseur", titre: "Exerciseur — S'entraîner : théorème de Pythagore et réciproque", lien: "exerciseurs/pythagore-3e/" }
         ]
