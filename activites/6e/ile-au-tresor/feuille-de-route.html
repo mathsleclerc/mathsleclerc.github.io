@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>L'île au trésor — Feuille de route à imprimer</title>
+  <link rel="stylesheet" href="../../../style.css">
+  <link rel="stylesheet" href="ile.css">
+  <style>
+    /* Une page A4. Le dessin fait 640 × 420 pour 42 par centimètre : 15,238 cm × 10 cm, donc 1 km = 1 cm sur le papier. */
+    @page { size: A4 portrait; margin: 10mm 12mm; }
+    body.feuille { background: #fff; color: #1c2430; max-width: 18.6cm; margin: 0 auto; padding: 12px 0; font-size: 11pt; line-height: 1.3; }
+    .aide-impression { background: #f7ecd2; border-radius: 8px; padding: 12px 18px; margin-bottom: 18px; }
+    .aide-impression p { margin: 0 0 8px; }
+    .tete { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; }
+    .tete h1 { font: 700 19pt/1.2 "Playfair Display", Georgia, serif; margin: 0; }
+    .noms { margin: 5mm 0 3mm; }
+    .regle { margin: 0 0 2mm; }
+    .feuille .carte-ile { width: 15.238cm; height: 10cm; max-width: none; margin: 0 auto; border: 1px solid #17363c; box-sizing: content-box; }
+    .feuille .ile-mer { fill: #e4f1f2; } .feuille .ile-terre { fill: #fffdf6; stroke: #6d5a38; } .feuille .ile-deco { stroke: #d8cbb0; }
+    .cadre { overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; margin-top: 4mm; }
+    th, td { border: 1px solid #8b97a6; padding: 1mm 2mm; text-align: left; }
+    td { height: 12mm; } th { background: #e6eef2; font-weight: 700; }
+    td:first-child { width: 3.8cm; font-weight: 500; white-space: nowrap; } .fin { margin: 4mm 0 0; }
+    @media print { .aide-impression { display: none; } body.feuille { padding: 0; max-width: none; } * { -webkit-print-color-adjust: exact; print-color-adjust: exact; } .cadre { overflow: visible; } }
+  </style>
+</head>
+<body class="feuille">
+  <div class="aide-impression">
+    <p><strong>Imprime à 100 % (taille réelle)</strong>, sans « ajuster à la page ». Vérifie avec ta règle : le trait « 1 km » doit mesurer 1 cm.</p>
+    <button class="btn" type="button" onclick="window.print()">Imprimer</button>
+  </div>
+  <div id="feuille"></div>
+
+  <script src="../../../exerciseurs/moteur.js"></script>
+  <script src="../../../exerciseurs/geometrie.js"></script>
+  <script src="carte.js"></script>
+  <script>
+    /* Avec ?code=… : l'île de ce code. Sinon : l'île de la partie en cours sur cet appareil.
+       Pour le professeur : ajouter &corrige=1 à l'adresse pour obtenir les indices, les tracés et le trésor. */
+    (() => {
+      const params = new URLSearchParams(location.search), corrige = params.has("corrige");
+      let code = (params.get("code") || "").trim().toUpperCase(), ile = null;
+      if (code) ile = ileDuCode(code);
+      else try { const e = JSON.parse(localStorage.getItem("maths-leclerc:activites/6e/ile-au-tresor")); ile = e.ile; code = e.code; } catch (e) { /* pas de partie en cours */ }
+      const zone = document.getElementById("feuille");
+      if (!ile) { zone.textContent = "Commence d'abord une partie, ou choisis un code dans les options du jeu : la feuille de route s'affichera ici."; return; }
+      const s = CARTE.dessiner(ile);
+      if (corrige) {
+        CARTE.montrerIndices(s, ile, ile.indices);
+        const X = ile.tresor;
+        s.append(svg("path", { d: `M${X.x - 9},${X.y - 9} l18,18 m0,-18 l-18,18`, class: "croix-tresor" }));
+      }
+      const lieux = ["La plage", "Le campement", "Le moulin", "L'épave", "Les deux phares", "Le temple", "La grotte"];
+      zone.innerHTML = `<div class="tete"><h1>L'île au trésor${corrige ? " : corrigé" : ""}</h1><span>${code ? "Code de partie : <strong></strong>" : ""}</span></div>
+        ${corrige ? "" : `<p class="noms">Prénoms : ……………………………………………………………………………………………………</p>`}
+        <p class="regle">Sur la carte, 1 cm représente 1 km.${corrige ? "" : " Trace chaque indice, puis hachure la zone éliminée."}</p>
+        <div class="cadre"></div>
+        <table><thead><tr><th>Lieu</th><th>Le trésor est…</th><th>Figure à tracer</th></tr></thead><tbody>${lieux.map((l, i) => `<tr><td>${i + 1}. ${l}</td><td>${corrige ? CARTE.phrase(ile.indices[i]) : ""}</td><td>${corrige ? CARTE.figureNom(ile.indices[i]) : ""}</td></tr>`).join("")}</tbody></table>
+        ${corrige ? "" : `<p class="fin">Marque l'emplacement du trésor par une croix rouge.</p>`}`;
+      if (code) zone.querySelector(".tete strong").textContent = code;
+      zone.querySelector(".cadre").append(s);
+      if (corrige) document.title = "L'île au trésor — Corrigé";
+    })();
+  </script>
+</body>
+</html>

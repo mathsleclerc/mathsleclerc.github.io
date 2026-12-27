@@ -1,0 +1,148 @@
+/* L'île au trésor : une page couleur lagon, des feuilles couleur parchemin.
+   Les fiches gardent des couleurs claires même en thème sombre : les figures y restent lisibles. */
+@font-face { font-family: "Playfair Display"; font-style: normal; font-weight: 400 900; font-display: swap;
+  src: url("../../../polices/playfair-display-latin.woff2") format("woff2"); }
+
+body.page-ile, .parchemin, .pi-dit, .page-ile .calculatrice {
+  --fond: #f7ecd2; --carte: #fffaf0; --texte: #2b2118; --texte-doux: #6a5844; --bord: #d9c49a;
+  --bleu-clair: #e6eef2; --cours: #1f5fa8; --corrige: #2a7a4c; --video: #b3372a; --exercices: #c06a14; --lien: #6b5bb5;
+  color-scheme: light; color: var(--texte);
+}
+body.page-ile { background: #125561; }
+.page-ile #pied, .page-ile #pied a, .page-ile #pied strong { color: #d5e8e6; }
+.page-ile:not(.en-jeu) .calculatrice { display: none; }
+.ile { --titre: "Playfair Display", Georgia, serif; --rouge: #b3372a; --laiton: #e7bd62; max-width: 960px; margin: 0 auto; padding: 20px 16px 72px; }
+.ile .btn.principal { background: var(--rouge); border-color: var(--rouge); color: #fff; }
+.ile .btn.principal:hover { background: #922b20; }
+.ile :focus-visible { outline: 3px solid var(--laiton); outline-offset: 2px; }
+
+/* Décors */
+.tableau { position: relative; border-radius: 10px 10px 0 0; overflow: hidden; background: #2f7c86; }
+.decor { display: block; width: 100%; height: auto; aspect-ratio: 960 / 380; }
+.tableau h2 { position: absolute; left: 20px; top: 14px; margin: 0; padding: 2px 16px 6px; background: #f7ecd2; color: #2b2118; font: 700 clamp(1.15rem, 3vw, 1.7rem)/1.3 var(--titre); border-radius: 3px; }
+.ailes { animation: tourne 14s linear infinite; }
+@keyframes tourne { to { transform: rotate(360deg); } }
+.tangue { animation: tangue 5s ease-in-out infinite alternate; }
+@keyframes tangue { from { transform: rotate(-1.6deg); } to { transform: rotate(1.6deg); } }
+.houle { animation: houle 6s ease-in-out infinite alternate; }
+@keyframes houle { to { transform: translateX(22px); } }
+.flamme { transform-box: fill-box; transform-origin: 50% 100%; animation: flamme .7s ease-in-out infinite alternate; }
+@keyframes flamme { to { transform: scale(.92, 1.08); } }
+.faisceau, .lueur { animation: lueur 3s ease-in-out infinite alternate; }
+@keyframes lueur { to { opacity: .72; } }
+.faisceau { animation-name: faisceau; }
+@keyframes faisceau { to { opacity: .18; } }
+
+/* Parchemins */
+.parchemin { background: #f7ecd2; border-radius: 0 0 10px 10px; padding: 24px 28px 28px; }
+.accueil-ile h2, .bilan-ile h2 { font: 700 clamp(1.6rem, 4.5vw, 2.3rem)/1.2 var(--titre); margin: 0 0 14px; }
+.accueil-ile > p { font-size: 1.1rem; max-width: 62ch; }
+.accueil-ile .materiel { font-size: 1rem; color: var(--texte-doux); }
+.accueil-ile .actions { justify-content: flex-start; margin: 20px 0; }
+.btn.gros { font-size: 1.15rem; padding: 12px 26px; }
+.btn.petit { padding: 4px 12px; font-size: .9rem; }
+.reprendre { background: var(--carte); border: 1px solid var(--bord); border-radius: 8px; padding: 12px 16px; margin: 16px 0; }
+.reprendre p { margin: 0 0 10px; }
+.options summary, .voir-carte summary { cursor: pointer; font-weight: 500; padding: 6px 0; }
+.option { display: flex; flex-wrap: wrap; gap: 6px 12px; align-items: center; margin: 12px 0; }
+.option label { font-weight: 500; }
+.option small { flex-basis: 100%; color: var(--texte-doux); font-size: .92rem; }
+.option .case { width: 9em; text-align: left; padding: 6px 10px; text-transform: uppercase; }
+.option select { font: inherit; padding: 6px 8px; border-radius: 8px; border: 1px solid var(--bord); background: var(--carte); color: var(--texte); }
+
+/* Barre d'état et chemin */
+.barre-ile { display: flex; flex-wrap: wrap; gap: 4px 22px; align-items: center; color: #cfe5e2; font-size: .98rem; margin-bottom: 12px; }
+.barre-ile strong { color: #fff; font-variant-numeric: tabular-nums; }
+.quitter { margin-left: auto; font: inherit; color: #fff; background: none; border: 1px solid #6fa3a6; border-radius: 6px; padding: 4px 14px; cursor: pointer; }
+.quitter:hover { background: #1b6873; }
+.chemin { list-style: none; display: grid; grid-template-columns: repeat(7, 1fr); margin: 0 0 14px; padding: 0; }
+.chemin li { position: relative; display: flex; flex-direction: column; align-items: center; gap: 4px; color: #a9cbca; font-size: .86rem; text-align: center; line-height: 1.2; }
+.chemin li + li::before { content: ""; position: absolute; top: 14px; right: calc(50% + 19px); width: calc(100% - 38px); border-top: 3px dotted #5d9599; }
+.chemin li.fait + li::before { border-color: var(--laiton); }
+.jalon { display: grid; place-items: center; width: 30px; height: 30px; border-radius: 50%; border: 2px solid #5d9599; font-weight: 700; }
+.chemin .fait .jalon { background: var(--laiton); border-color: var(--laiton); color: #2b2118; }
+.chemin .ici { color: #fff; font-weight: 700; }
+.chemin .ici .jalon { background: var(--rouge); border-color: #fff; color: #fff; }
+
+/* Pi */
+.pi-dit { display: flex; gap: 14px; align-items: center; background: #fffaf0; padding: 12px 24px; border-bottom: 2px dashed #d9c49a; scroll-margin-top: 12px; }
+.pi { width: 68px; height: 68px; flex: none; }
+.pi-dit strong { color: #b3372a; }
+.pi-dit p { margin: 0; font-size: 1.05rem; line-height: 1.4; }
+
+/* Fiche */
+.fiche { scroll-margin-top: 12px; }
+.etape-fiche { display: flex; flex-wrap: wrap; gap: 2px 14px; align-items: baseline; margin: 0 0 14px; font: 700 1.35rem/1.3 var(--titre); }
+.etape-fiche span { font: 400 1rem "Fira Sans", sans-serif; color: var(--texte-doux); }
+.fiche .figure .geo { max-width: 100%; height: auto; }
+.fiche .consigne strong { font-weight: 700; }
+.message-capitaine { font: italic 500 clamp(1.25rem, 3.4vw, 1.7rem)/1.4 var(--titre); text-align: center; margin: 8px auto 20px; padding: 16px 20px; max-width: 30em; background: #fffaf0; border: 1px solid var(--bord); font-variant-numeric: lining-nums; }
+.message-capitaine strong { font-weight: 800; }
+.traductions { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 12px 0; }
+.btn.traduction { text-align: left; white-space: normal; line-height: 1.35; padding: 12px 16px; font-weight: 500; }
+.btn.traduction:disabled { opacity: .5; text-decoration: line-through; }
+
+/* La carte. Le compas dépasse en haut : la marge lui laisse la place de tourner. */
+.carte-ile { display: block; width: 100%; height: auto; }
+.voir-carte .carte-ile, .bilan-ile .carte-ile { max-width: 640px !important; margin: 8px auto; border-radius: 6px; }
+.figure.carte-jeu { display: block; padding: 0; margin: 14px 0 8px; }
+.carte-jeu .carte-ile { overflow: visible; margin-top: clamp(50px, 13vw, 118px); cursor: crosshair; }
+.ile-mer { fill: #6fb9bd; }
+.ile-terre { fill: #f1dfae; stroke: #a9834a; stroke-width: 2; }
+.ile-deco { fill: none; stroke: #b99a5d; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+.ile-voile { fill: #4b3a2a; opacity: .5; }
+.ile-limite { fill: none; stroke: #b3372a; stroke-width: 1.4; stroke-dasharray: 6 5; }
+.ile-ligne { fill: none; stroke: #b3372a; stroke-width: 2.6; }
+.ile-point { fill: #1d3f77; stroke: #fff; stroke-width: 1.4; }
+.geo.carte-ile .ile-nom { font: 700 16px "Fira Sans", sans-serif; text-anchor: middle; fill: #1d3f77; stroke: #fff8e6; stroke-width: 4; paint-order: stroke; stroke-linejoin: round; }
+.ile-echelle { fill: none; stroke: #17363c; stroke-width: 2.2; }
+.geo.carte-ile .ile-echelle-nom { font: 500 13px "Fira Sans", sans-serif; text-anchor: middle; fill: #17363c; }
+.carte-jeu .compas-arc, .carte-jeu .geo-trace { stroke: #1d3f77; stroke-width: 2.2; }
+.repere { fill: #fff; fill-opacity: .5; stroke: #1d3f77; stroke-width: 2; }
+.repere.choisi { fill: #1d3f77; fill-opacity: 1; }
+.drapeau { pointer-events: none; }
+.croix-tresor { stroke: #b3372a; stroke-width: 6; stroke-linecap: round; fill: none; }
+.aide-outils { text-align: center; color: var(--texte-doux); margin: 8px 0; }
+.outils-carte { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; margin-bottom: 16px; }
+.outils-carte .btn { padding: 6px 14px; font-size: .95rem; }
+.outils-carte .btn.actif { background: #1d3f77; border-color: #1d3f77; color: #fff; }
+.indices-obtenus { margin: 6px 0 12px; padding-left: 1.6em; line-height: 1.6; }
+.voir-carte { margin-top: 20px; border-top: 1px solid var(--bord); padding-top: 8px; }
+.lien-feuille { text-align: center; margin: 16px 0 0; }
+
+/* Bilan */
+.etoiles { font-size: 2.4rem; line-height: 1; color: #b97a10; margin: 0 0 10px; }
+.bilan-ile h3 { font: 700 1.35rem var(--titre); margin: 24px 0 4px; }
+.bilan-liste { list-style: none; padding: 0; margin: 10px 0 20px; }
+.bilan-liste li { display: flex; align-items: center; gap: 12px; padding: 9px 4px; border-bottom: 1px solid var(--bord); }
+.bilan-liste .marque { font-weight: 700; width: 1.2em; text-align: center; color: var(--corrige); }
+.bilan-liste .ko .marque { color: var(--video); }
+.bilan-liste .comp { flex: 1; line-height: 1.35; }
+.bilan-liste small { display: block; color: var(--texte-doux); font-size: .9rem; }
+.ok-texte { color: var(--corrige); font-size: .92rem; }
+
+.grand-ecran .ile { max-width: 1240px; font-size: 1.2rem; }
+
+@media (max-width: 640px) {
+  .ile { padding: 12px 8px 84px; }
+  .parchemin { padding: 18px 14px 22px; }
+  .pi-dit { padding: 10px 14px; }
+  .pi { width: 52px; height: 52px; }
+  .chemin li:not(.ici) .nom-lieu { display: none; }
+  .chemin .nom-lieu { white-space: nowrap; }
+  .traductions { grid-template-columns: 1fr; }
+  .tableau h2 { left: 10px; top: 8px; padding: 0 10px 3px; }
+}
+@media (prefers-reduced-motion: reduce) { .decor * { animation: none !important; } }
+@media print {
+  body.page-ile { background: #fff; }
+  .pas-imprime, .pi-dit, #pied { display: none !important; }
+  .parchemin { background: none; padding: 0; }
+  .bilan-ile .btn { display: none; }
+  .bilan-liste li { break-inside: avoid; }
+  .bilan-ile .carte-ile { max-width: 11cm !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+}
+.etape-fiche, .tableau h2, .bilan-ile h2 { font-variant-numeric: lining-nums; }
+.figure.carte-jeu { max-width: 800px; margin-left: auto; margin-right: auto; }
+.grand-ecran .figure.carte-jeu { max-width: none; }
+.fiche { overflow-x: clip; }

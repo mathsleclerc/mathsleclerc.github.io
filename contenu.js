@@ -58,7 +58,8 @@ const NIVEAUX = {
     activites: [
       { type: "activite", titre: "Résolution de problèmes — Équivalences", lien: "activites/6e/equivalences/" },
       { type: "activite", titre: "Les triominos des écritures décimales", lien: "activites/6e/triominos/" },
-      { type: "activite", titre: "Enquête au musée : jeu d'évasion sur les nombres décimaux", lien: "activites/6e/musee-decimaux/" }
+      { type: "activite", titre: "Enquête au musée : jeu d'évasion sur les nombres décimaux", lien: "activites/6e/musee-decimaux/" },
+      { type: "activite", titre: "L'île au trésor : jeu bilan sur les cercles et les disques", lien: "activites/6e/ile-au-tresor/" }
     ],
     chapitres: [
       {
@@ -188,6 +189,7 @@ const NIVEAUX = {
           { type: "exercices", titre: "Feuille d'exercices n°6 : Symétrique et bissectrice",      fichier: "pdf/6e/ch7-exercices-6.pdf" },
           { type: "exercices", titre: "Feuille d'exercices n°7 : Distances et régionnement",      fichier: "pdf/6e/ch7-exercices-7.pdf" },
           { type: "video",     titre: "Vidéo — Périmètre et aire d'un disque : d'où viennent les formules ?", lien: "https://youtu.be/P6P8AI9Andc" },
+          { type: "activite", titre: "L'île au trésor : jeu bilan sur les cercles et les disques", lien: "activites/6e/ile-au-tresor/", detail: "Révise tout le chapitre en cherchant un trésor au compas" },
           { type: "exerciseur", titre: "Exerciseur — S'entraîner sur les cercles et les disques", lien: "exerciseurs/cercles-disques-6e/" }
         ]
       },
