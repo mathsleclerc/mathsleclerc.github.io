@@ -1,0 +1,75 @@
+/* Le vitrail brisé : nuit bleue autour, pierre claire et verres colorés dans le décor.
+   Les cartes restent claires même en thème sombre : les constructions y sont lisibles. */
+body.page-vitrail {
+  --fond: #eef2fa; --carte: #ffffff; --texte: #1d2440; --texte-doux: #56607c; --bord: #cfd6e6;
+  --bleu-clair: #e2eafb; --cours: #2457c5; --corrige: #23774a; --video: #b8233a; --exercices: #b3560b; --lien: #7440b3;
+  color-scheme: light; color: var(--texte); background: #1d2648;
+}
+.page-vitrail #pied, .page-vitrail #pied a { color: #dfe6fa; } .page-vitrail #pied strong { color: #fff; }
+.vitrail { --bleu: #2457c5; max-width: 1000px; margin: 0 auto; padding: 18px 16px 48px; }
+.vitrail .btn.principal { background: var(--bleu); border-color: var(--bleu); color: #fff; } .vitrail .btn.principal:hover { background: #173a8c; }
+.vitrail :focus-visible { outline: 3px solid #eda01f; outline-offset: 2px; }
+.affiche { border-radius: 14px; background: #fff; overflow: clip; }
+.decor { display: block; width: 100%; height: auto; aspect-ratio: 960 / 380; } .scene { position: relative; }
+.scene h2 { position: absolute; left: 18px; top: 16px; margin: 0; padding: 5px 16px; border-radius: 8px; background: #1d2648; color: #fff; font-size: clamp(1.05rem, 2.6vw, 1.45rem); line-height: 1.25; }
+.vise { animation: vise 1.3s ease-in-out infinite alternate; } @keyframes vise { to { fill: #6d7fb8; } }
+.flamme { animation: flamme .7s ease-in-out infinite alternate; transform-box: fill-box; transform-origin: 50% 100%; } @keyframes flamme { to { transform: scale(.88, 1.14); } }
+.rayons { animation: rayons 5s ease-in-out infinite alternate; } @keyframes rayons { to { opacity: .1; } }
+
+.carte-jeu { padding: 24px 28px 28px; }
+.accueil-vitrail h2, .bilan-vitrail h2 { font-size: clamp(1.5rem, 4.2vw, 2.1rem); line-height: 1.2; margin: 0 0 12px; }
+.accueil-vitrail > p { font-size: 1.1rem; max-width: 62ch; }
+.accueil-vitrail .materiel { font-size: 1rem; color: var(--texte-doux); }
+.accueil-vitrail .actions { justify-content: flex-start; margin: 20px 0; }
+.accueil-vitrail a.btn { display: inline-flex; align-items: center; }
+.btn.gros { font-size: 1.15rem; padding: 12px 26px; } .btn.petit { padding: 4px 12px; font-size: .9rem; }
+.reprendre { background: var(--fond); border-radius: 10px; padding: 12px 16px; margin: 16px 0; } .reprendre p { margin: 0 0 10px; }
+.options summary { cursor: pointer; font-weight: 500; padding: 6px 0; }
+.option { display: flex; flex-wrap: wrap; gap: 6px 12px; align-items: center; margin: 12px 0; } .option label { font-weight: 500; }
+.option small { flex-basis: 100%; color: var(--texte-doux); font-size: .92rem; }
+.option .case { width: 9em; text-align: left; padding: 6px 10px; text-transform: uppercase; }
+.option select { font: inherit; padding: 6px 8px; border-radius: 8px; border: 1px solid var(--bord); background: #fff; color: var(--texte); }
+
+/* Barre d'état et étapes */
+.barre-atelier { display: flex; flex-wrap: wrap; gap: 4px 22px; align-items: center; margin-bottom: 12px; color: #fff; } .barre-atelier strong { font-variant-numeric: tabular-nums; }
+.quitter { margin-left: auto; font: inherit; color: #fff; background: none; border: 1.5px solid #aebbe6; border-radius: 8px; padding: 4px 14px; cursor: pointer; } .quitter:hover { background: #34406e; }
+.chemin { list-style: none; display: grid; grid-template-columns: repeat(8, 1fr); gap: 6px; margin: 0 0 14px; padding: 0; }
+.chemin li { padding: 6px; border-radius: 8px; background: #34406e; color: #e4eafc; text-align: center; font-size: .84rem; line-height: 1.2; display: flex; flex-direction: column; gap: 2px; }
+.chemin .num { font-weight: 700; font-size: 1rem; } .chemin .fait { background: #116b47; color: #fff; } .chemin .fait .num::after { content: " ✓"; } .chemin .ici { background: #ffd05c; color: #1d2440; }
+.maitre-dit { display: flex; gap: 14px; align-items: center; padding: 12px 24px; background: var(--fond); scroll-margin-top: 10px; } .portrait { width: 66px; height: 66px; flex: none; }
+.maitre-dit strong { color: var(--bleu); } .maitre-dit p { margin: 0; line-height: 1.4; font-size: 1.05rem; }
+.etape-fiche { display: flex; flex-wrap: wrap; gap: 2px 14px; align-items: baseline; margin: 0 0 12px; font-weight: 700; font-size: 1.3rem; } .etape-fiche span { font-weight: 400; font-size: 1rem; color: var(--texte-doux); }
+.vitrail .figure { max-width: 100%; } .vitrail .figure svg { max-width: 100%; height: auto; }
+
+/* Verres dans les figures, essai de la pièce, choix de la couleur */
+.verre { stroke: none; } .v1 { fill: #cfe0ff; } .v2 { fill: #ffe6b3; } .v3 { fill: #d3f0e2; }
+.essai-bloc { text-align: center; margin-top: 14px; } .essai { max-width: 100%; height: auto; background: #f5f7fc; border-radius: 10px; } .essai-texte { margin: 6px 0 0; }
+.essai-trou { fill: #cdd4e4; } .essai-verre { fill: #2457c5; fill-opacity: .5; stroke: #173a8c; stroke-width: 2; stroke-linejoin: round; } .essai-bord { fill: none; stroke: #1d2440; stroke-width: 2.4; stroke-dasharray: 7 5; stroke-linejoin: round; }
+.liste-phrases .etiquettes { display: grid; gap: 8px; justify-items: stretch; max-width: 460px; margin: 0 auto; }
+.pose-verre { display: flex; flex-wrap: wrap; gap: 14px 28px; align-items: center; justify-content: center; margin-top: 16px; } .pose-verre p { margin: 0 0 10px; }
+.rosace { display: block; width: 100%; height: auto; } .vue-rosace { width: 210px; }
+.couleurs { display: flex; flex-wrap: wrap; gap: 10px; } .couleur { width: 44px; height: 44px; border-radius: 10px; border: 3px solid #fff; box-shadow: 0 0 0 1.5px #aab3c8; cursor: pointer; } .couleur[aria-pressed="true"] { box-shadow: 0 0 0 3.5px #1d2440; }
+
+/* Séries : le tri et les commandes */
+.etiquette-verre { background: #fff; border: 2px solid #1d2440; border-radius: 6px; padding: 14px 22px; max-width: 460px; margin: 0 auto; text-align: center; font-size: 1.1rem; } .etiquette-verre p { margin: 6px 0 0; line-height: 1.6; }
+.commande { border-width: 0 0 0 8px; border-color: #c4263f; background: var(--fond); border-radius: 0 8px 8px 0; }
+.file-cartes { list-style: none; display: flex; gap: 8px; justify-content: center; padding: 0; margin: 12px 0 16px; }
+.file-cartes li { width: 30px; height: 28px; clip-path: polygon(50% 0, 100% 100%, 0 100%); background: #cfd6e6; display: grid; place-items: end center; font-weight: 700; font-size: .85rem; line-height: 1.3; color: #fff; }
+.file-cartes .ici { background: #eda01f; } .file-cartes .ok { background: var(--corrige); } .file-cartes .ok::before { content: "✓"; } .file-cartes .ko { background: var(--video); } .file-cartes .ko::before { content: "✗"; }
+.poste .actions { margin-top: 14px; justify-content: center; } .question-carte { text-align: center; margin: 12px 0 0; font-weight: 500; } .question-carte:empty { display: none; }
+
+/* Bilan */
+.bilan-vitrail { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 20px 32px; align-items: center; } .oeuvre { width: 100%; max-width: 440px; margin: 0 auto; } .detail-bilan { grid-column: 1 / -1; } .detail-bilan h3 { font-size: 1.2rem; margin: 0 0 6px; }
+.etoiles { font-size: 2.4rem; line-height: 1; color: #c98500; margin: 0 0 10px; } .resultat .actions { justify-content: flex-start; } .signe { text-align: center; font-size: 1.2rem; font-weight: 500; margin: 8px 0 0; } .bilan-vitrail .option .case { text-transform: none; width: 12em; }
+.bilan-liste { list-style: none; padding: 0; margin: 10px 0; } .bilan-liste li { display: flex; align-items: center; gap: 12px; padding: 8px 2px; border-bottom: 1px solid var(--bord); }
+.bilan-liste .marque { font-weight: 700; color: var(--corrige); } .bilan-liste .ko .marque { color: var(--video); } .bilan-liste .comp { flex: 1; line-height: 1.35; } .bilan-liste small { display: block; color: var(--texte-doux); font-size: .9rem; } .ok-texte { color: var(--corrige); font-size: .92rem; }
+.grand-ecran .vitrail { max-width: 1240px; font-size: 1.2rem; }
+
+@media (max-width: 860px) { .chemin { gap: 4px; } .chemin .nom-etape { display: none; } .chemin .fait .num::after { content: ""; } .bilan-vitrail { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 640px) { .vitrail { padding: 12px 8px 32px; } .carte-jeu { padding: 18px 12px 22px; } .maitre-dit { padding: 10px 14px; } .portrait { width: 52px; height: 52px; } .scene h2 { left: 6px; top: 6px; padding: 2px 9px; font-size: .92rem; } }
+@media (prefers-reduced-motion: reduce) { .decor * { animation: none !important; } }
+@media print { @page { size: A4; margin: 12mm; } body.page-vitrail { background: #fff; } * { print-color-adjust: exact; -webkit-print-color-adjust: exact; } .pas-imprime, .bandeau, .maitre-dit, #pied, .detail-bilan { display: none !important; } .vitrail, .carte-jeu { padding: 0; } .bilan-vitrail { display: block; text-align: center; } .oeuvre { width: 170mm; max-width: none; margin: 14mm auto 8mm; } .signe { font-size: 20pt; } }
+
+/* Le compas dépasse au-dessus de la figure : on lui laisse la place (sinon sa poignée ↻ est coupée) */
+.fiche .construction { overflow: visible; } .fiche .construction:has(.compas) { margin-top: clamp(36px, 9vw, 92px); } .fiche { overflow-x: clip; }
+@media print { .fiche { overflow: visible; } }

@@ -60,7 +60,8 @@ const NIVEAUX = {
       { type: "activite", titre: "Les triominos des écritures décimales", lien: "activites/6e/triominos/" },
       { type: "activite", titre: "Enquête au musée : jeu d'évasion sur les nombres décimaux", lien: "activites/6e/musee-decimaux/" },
       { type: "activite", titre: "L'île au trésor : jeu bilan sur les cercles et les disques", lien: "activites/6e/ile-au-tresor/" },
-      { type: "activite", titre: "Le food truck : jeu bilan sur les opérations", lien: "activites/6e/food-truck/" }
+      { type: "activite", titre: "Le food truck : jeu bilan sur les opérations", lien: "activites/6e/food-truck/" },
+      { type: "activite", titre: "Le vitrail brisé : jeu bilan sur les triangles", lien: "activites/6e/vitrail/" }
     ],
     chapitres: [
       {
@@ -225,6 +226,7 @@ const NIVEAUX = {
           { type: "exercices", titre: "Feuille d'exercices n°6 : Somme des angles : construire et raisonner", fichier: "pdf/6e/ch9-exercices-6.pdf" },
           { type: "exercices", titre: "Feuille d'exercices n°7 : Médiatrices et cercle circonscrit", fichier: "pdf/6e/ch9-exercices-7.pdf" },
           { type: "exercices", titre: "Feuille d'exercices n°8 : Bilan : triangles",           fichier: "pdf/6e/ch9-exercices-8.pdf" },
+          { type: "activite", titre: "Le vitrail brisé : jeu bilan sur les triangles", lien: "activites/6e/vitrail/", detail: "Répare la rosace d'un château : constructions, angles et cercle circonscrit" },
           { type: "test", titre: "Je me teste — Triangles", lien: "exerciseurs/triangles-6e/#je-me-teste", detail: "12 questions sur tout le chapitre, puis ton bilan" },
           { type: "exerciseur", titre: "Exerciseur — S'entraîner sur les triangles", lien: "exerciseurs/triangles-6e/" }
         ]
