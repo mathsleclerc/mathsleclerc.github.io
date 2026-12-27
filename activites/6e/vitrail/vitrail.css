@@ -10,11 +10,9 @@ body.page-vitrail {
 .vitrail .btn.principal { background: var(--bleu); border-color: var(--bleu); color: #fff; } .vitrail .btn.principal:hover { background: #173a8c; }
 .vitrail :focus-visible { outline: 3px solid #eda01f; outline-offset: 2px; }
 .affiche { border-radius: 14px; background: #fff; overflow: clip; }
-.decor { display: block; width: 100%; height: auto; aspect-ratio: 960 / 380; } .scene { position: relative; }
+.decor { display: block; width: 100%; height: auto; aspect-ratio: 1280 / 570; background: #6d7488; } .taches { mix-blend-mode: screen; filter: blur(9px); } .halo { mix-blend-mode: screen; animation: halo 5s ease-in-out infinite alternate; } @keyframes halo { to { opacity: .6; } } .scene { position: relative; }
 .scene h2 { position: absolute; left: 18px; top: 16px; margin: 0; padding: 5px 16px; border-radius: 8px; background: #1d2648; color: #fff; font-size: clamp(1.05rem, 2.6vw, 1.45rem); line-height: 1.25; }
 .vise { animation: vise 1.3s ease-in-out infinite alternate; } @keyframes vise { to { fill: #6d7fb8; } }
-.flamme { animation: flamme .7s ease-in-out infinite alternate; transform-box: fill-box; transform-origin: 50% 100%; } @keyframes flamme { to { transform: scale(.88, 1.14); } }
-.rayons { animation: rayons 5s ease-in-out infinite alternate; } @keyframes rayons { to { opacity: .1; } }
 
 .carte-jeu { padding: 24px 28px 28px; }
 .accueil-vitrail h2, .bilan-vitrail h2 { font-size: clamp(1.5rem, 4.2vw, 2.1rem); line-height: 1.2; margin: 0 0 12px; }
@@ -73,3 +71,10 @@ body.page-vitrail {
 /* Le compas dépasse au-dessus de la figure : on lui laisse la place (sinon sa poignée ↻ est coupée) */
 .fiche .construction { overflow: visible; } .fiche .construction:has(.compas) { margin-top: clamp(36px, 9vw, 92px); } .fiche { overflow-x: clip; }
 @media print { .fiche { overflow: visible; } }
+
+/* Écran de fin : .resultat et .option existent aussi dans exerciseurs.css, on annule leur mise en page ici */
+.bilan-vitrail .resultat { display: block; }
+.bilan-vitrail .resultat .option { display: block; margin: 0 0 16px; padding: 12px 14px; cursor: default; }
+.bilan-vitrail .resultat .option::before { content: none; }
+.bilan-vitrail .resultat .option label { display: block; margin-bottom: 6px; }
+.bilan-vitrail .resultat .option .case { max-width: 100%; box-sizing: border-box; }
