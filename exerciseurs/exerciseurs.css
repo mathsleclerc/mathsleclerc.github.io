@@ -459,6 +459,8 @@ body.integre main { padding-top: 16px; }
 .outil-poignee { cursor: alias; }
 .outil-poignee circle { fill: var(--cours); }
 .outil-poignee text { font: 700 16px "Fira Sans", sans-serif; text-anchor: middle; fill: #fff; pointer-events: none; }
+/* Le compas dépasse au-dessus de la figure : on lui laisse la place (sinon sa poignée ↻ est coupée) */
+.construction:has(.compas) { overflow: visible; margin-top: clamp(34px, 10vw, 76px); }
 .construction .geo-trace { stroke: var(--exercices); stroke-width: 2; }
 .construction .geo-point-eleve line { stroke: var(--exercices); stroke-width: 2.5; }
 .construction .geo-point-eleve text { fill: var(--exercices); font-weight: 700; }
