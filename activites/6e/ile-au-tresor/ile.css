@@ -20,14 +20,10 @@ body.page-ile { background: #125561; }
 .tableau { position: relative; border-radius: 10px 10px 0 0; overflow: hidden; background: #2f7c86; }
 .decor { display: block; width: 100%; height: auto; aspect-ratio: 960 / 380; }
 .tableau h2 { position: absolute; left: 20px; top: 14px; margin: 0; padding: 2px 16px 6px; background: #f7ecd2; color: #2b2118; font: 700 clamp(1.15rem, 3vw, 1.7rem)/1.3 var(--titre); border-radius: 3px; }
+/* Le titre se place entre les deux phares, sans en cacher un */
+.tableau.titre-centre h2 { left: 50%; transform: translateX(-50%); white-space: nowrap; }
 .ailes { animation: tourne 14s linear infinite; }
 @keyframes tourne { to { transform: rotate(360deg); } }
-.tangue { animation: tangue 5s ease-in-out infinite alternate; }
-@keyframes tangue { from { transform: rotate(-1.6deg); } to { transform: rotate(1.6deg); } }
-.houle { animation: houle 6s ease-in-out infinite alternate; }
-@keyframes houle { to { transform: translateX(22px); } }
-.flamme { transform-box: fill-box; transform-origin: 50% 100%; animation: flamme .7s ease-in-out infinite alternate; }
-@keyframes flamme { to { transform: scale(.92, 1.08); } }
 .faisceau, .lueur { animation: lueur 3s ease-in-out infinite alternate; }
 @keyframes lueur { to { opacity: .72; } }
 .faisceau { animation-name: faisceau; }
@@ -65,8 +61,8 @@ body.page-ile { background: #125561; }
 .chemin .ici .jalon { background: var(--rouge); border-color: #fff; color: #fff; }
 
 /* Pi */
-.pi-dit { display: flex; gap: 14px; align-items: center; background: #fffaf0; padding: 12px 24px; border-bottom: 2px dashed #d9c49a; scroll-margin-top: 12px; }
-.pi { width: 68px; height: 68px; flex: none; }
+.pi-dit { display: flex; gap: 14px; align-items: center; background: #fffaf0; padding: 8px 24px; border-bottom: 2px dashed #d9c49a; scroll-margin-top: 12px; }
+.pi { width: 96px; height: 96px; flex: none; }
 .pi-dit strong { color: #b3372a; }
 .pi-dit p { margin: 0; font-size: 1.05rem; line-height: 1.4; }
 
@@ -127,7 +123,7 @@ body.page-ile { background: #125561; }
   .ile { padding: 12px 8px 84px; }
   .parchemin { padding: 18px 14px 22px; }
   .pi-dit { padding: 10px 14px; }
-  .pi { width: 52px; height: 52px; }
+  .pi { width: 68px; height: 68px; }
   .chemin li:not(.ici) .nom-lieu { display: none; }
   .chemin .nom-lieu { white-space: nowrap; }
   .traductions { grid-template-columns: 1fr; }

@@ -79,7 +79,7 @@
       intro: "Regarde ces ailes tourner… Calcule bien : ici, c'est mon nombre préféré qui commande !" },
     { nom: "L'épave", vers: "l'épave", feuille: 4, epreuves: [["tonneau"], ["figures-composees"]],
       intro: "Le navire du capitaine ! Il ne reste que des tonneaux… et ils roulent bien droit." },
-    { nom: "Les deux phares", vers: "les deux phares", feuille: 5, epreuves: [["est-ce-la-mediatrice", "proprietes-mediatrice"], ["mediatrice-compas", "cercle-circonscrit"]],
+    { nom: "Les deux phares", vers: "les deux phares", feuille: 5, titreCentre: true, epreuves: [["est-ce-la-mediatrice", "proprietes-mediatrice"], ["mediatrice-compas", "cercle-circonscrit"]],
       intro: "Deux phares, et un chemin secret entre les deux. Ni plus près de l'un, ni plus près de l'autre." },
     { nom: "Le temple", vers: "le temple", feuille: 6, epreuves: [["symetrique-compas"], ["bissectrice-calcul", "bissectrice-compas"]],
       intro: "Tout est symétrique dans ce temple, et chaque angle y est partagé en deux. Garde ton compas en main." },
@@ -177,7 +177,8 @@
   }
   function pi() {
     const texte = el("p", { "aria-live": "polite" });
-    return { noeud: el("div", { class: "pi-dit" }, DECORS.perroquet(), el("div", {}, el("strong", {}, "Pi"), texte)), dire: t => { texte.innerHTML = t; } };
+    const oiseau = DECORS.perroquet();
+    return { noeud: el("div", { class: "pi-dit" }, oiseau, el("div", {}, el("strong", {}, "Pi"), texte)), dire: (t, humeur = "calme") => { texte.innerHTML = t; oiseau.humeur(humeur); } };
   }
   const listeIndices = n => el("ol", { class: "indices-obtenus" }, ...etat.ile.indices.slice(0, n).map(i => html("li", {}, "Le trésor est " + CARTE.phrase(i) + ".")));
 
@@ -187,7 +188,7 @@
     bulle = pi();
     const fiche = el("section", { class: "parchemin fiche" });
     app.append(barre(), chemin(),
-      el("section", { class: "tableau" }, DECORS.scene(etat.lieu + 1, lieu.nom), el("h2", {}, lieu.nom)),
+      el("section", { class: "tableau" + (lieu.titreCentre ? " titre-centre" : "") }, DECORS.scene(etat.lieu + 1, lieu.nom), el("h2", {}, lieu.nom)),
       bulle.noeud, fiche);
     if (etat.phase === "epreuve") phaseEpreuve(lieu, fiche); else phaseIndice(lieu, fiche);
   }
@@ -248,7 +249,7 @@
     const { juste, options, aide } = choixFigures(ind);
     const retour = el("div", { class: "retour-eleve", "aria-live": "polite" });
     const boutons = melanger(options.slice()).map(o => el("button", { class: "btn traduction", type: "button", onclick: e => {
-      if (o === juste) { bulle.dire("C'est ça ! Maintenant, trace-le sur la carte."); tracer(); return; }
+      if (o === juste) { bulle.dire("C'est ça ! Maintenant, trace-le sur la carte.", "joie"); tracer(); return; }
       erreur();
       e.currentTarget.disabled = true;
       retour.replaceChildren(html("div", { class: "message faux" }, `<strong class="titre">Pas cette figure.</strong> ${aide[o]}`));
@@ -349,7 +350,7 @@
       }
       function rate(texte) {
         essais++; erreur();
-        bulle.dire(choisir(["Hum… vérifie encore.", "Aïe, pas ici !", "Relis bien tous les indices."]));
+        bulle.dire(choisir(["Hum… vérifie encore.", "Aïe, pas ici !", "Relis bien tous les indices."]), "doute");
         if (essais >= 2 && !montre) { montrerFigure(); texte += ` Regarde la carte : en rouge, ${juste}.`; }
         dire("faux", "Pas ici.", texte);
       }
@@ -381,7 +382,7 @@
         enregistrer();
         const bilanZone = ind.type === "cercle" ? "Le cercle et la médiatrice se coupent en deux points : il ne reste que deux endroits possibles." : ind.type === "mediatrice" ? "Le trésor est sur cette droite, dans la zone claire." : dernier ? "Des deux points possibles, un seul vérifie le dernier indice." : "La zone sombre est éliminée : le trésor est dans la zone claire.";
         dire("juste", dernier ? "Toc ! Ta pelle a touché du bois." : choisir(BRAVO), bilanZone);
-        bulle.dire(dernier ? "Un coffre ! On l'a trouvé !" : choisir(REPLIQUES.juste));
+        bulle.dire(dernier ? "Un coffre ! On l'a trouvé !" : choisir(REPLIQUES.juste), "joie");
         const suite = el("button", { class: "btn principal", type: "button", onclick: () => { afficher(); versHaut(); } }, dernier ? "Ouvrir le coffre" : `En route vers ${LIEUX[k + 1].vers}`);
         actions.replaceChildren(suite);
         suite.focus({ preventScroll: true });
@@ -437,7 +438,7 @@
           for (const c of saisie.cases) c.disabled = true;
           q.bloquer?.();
           message("juste", choisir(BRAVO), r.message);
-          bulle.dire(choisir(REPLIQUES.juste));
+          bulle.dire(choisir(REPLIQUES.juste), "joie");
           const ok = sansFaute;
           const suite = el("button", { class: "btn principal", type: "button", onclick: () => quandReussi(ok) }, "Continuer");
           actions.replaceChildren(suite);
@@ -448,7 +449,7 @@
         if (essais > 1) return correction();
         if (q.solutions) saisie.marquer(q.solutions);
         message("faux", "Pas tout à fait…", r.message, q.indice);
-        bulle.dire(choisir(REPLIQUES.faux));
+        bulle.dire(choisir(REPLIQUES.faux), "doute");
         boutons();
         (saisie.cases.find(c => c.value === "") || saisie.cases[0])?.focus({ preventScroll: true });
       }
@@ -475,7 +476,7 @@
     CARTE.montrerIndices(s, etat.ile, etat.ile.indices);
     s.append(svg("path", { d: `M${X.x - 9},${X.y - 9} l18,18 m0,-18 l-18,18`, class: "croix-tresor" }));
     bulle = pi();
-    bulle.dire("Le trésor du capitaine ! Tu vois, il suffisait de savoir tourner en rond.");
+    bulle.dire("Le trésor du capitaine ! Tu vois, il suffisait de savoir tourner en rond.", "joie");
     app.append(
       el("section", { class: "tableau pas-imprime" }, DECORS.scene(8, "Le coffre ouvert, rempli de pièces d'or"), el("h2", {}, "Le trésor")),
       bulle.noeud,
