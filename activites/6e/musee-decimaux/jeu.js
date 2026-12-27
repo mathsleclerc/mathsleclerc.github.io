@@ -20,13 +20,13 @@
 
   /* ---------- Les suspects ---------- */
   const SUSPECTS = [
-    { id: "A", prenom: "Ana", nom: "Ana Ferreira", role: "restauratrice", fem: true, replique: "Enfin ! J'ai un tableau à finir de restaurer, moi.", fond: "#f6e3dc", habit: "#b4533c", peau: "#e9bb9b", cheveux: "long", teinte: "#4a2b1d" },
-    { id: "B", prenom: "Bastien", nom: "Bastien Morel", role: "gardien de nuit", replique: "Je vous l'avais dit : je fais ma ronde, moi, je ne vole pas !", fond: "#dde6f3", habit: "#27466e", peau: "#f1c9a8", cheveux: "casquette", teinte: "#1d2c44" },
-    { id: "C", prenom: "Chloé", nom: "Chloé Martin", role: "guide du musée", fem: true, replique: "Merci ! Quelle histoire je vais raconter à mes visiteurs…", fond: "#e6f1e4", habit: "#3f7f4a", peau: "#f3cfb3", cheveux: "chignon", teinte: "#b06a2c", lunettes: true },
-    { id: "D", prenom: "Driss", nom: "Driss Benali", role: "électricien", replique: "Ouf ! Je retourne réparer les plombs du deuxième étage.", fond: "#fbecd3", habit: "#d08a1e", peau: "#c98f63", cheveux: "court", teinte: "#1b1410" },
-    { id: "E", prenom: "Élise", nom: "Élise Chen", role: "conservatrice", fem: true, replique: "Évidemment ! Je protège ce diamant depuis dix ans.", fond: "#ece3f4", habit: "#6b4b9a", peau: "#f0d2b6", cheveux: "carre", teinte: "#151515", lunettes: true },
-    { id: "F", prenom: "Félix", nom: "Félix Durand", role: "livreur", replique: "Parfait, il me reste trois colis à livrer, moi !", fond: "#dff1f1", habit: "#0f7b7b", peau: "#8d5a3b", cheveux: "boucles", teinte: "#1a0f0a" },
-    { id: "G", prenom: "Gabin", nom: "Gabin Roux", role: "photographe", replique: "Clic ! Je garde une photo de ce grand moment.", fond: "#f3e7d9", habit: "#5c5048", peau: "#f4d3bd", cheveux: "chauve", teinte: "#8a6a50", lunettes: true }
+    { id: "A", prenom: "Ana", nom: "Ana Ferreira", role: "restauratrice", fem: true, replique: "Enfin ! J'ai un tableau à finir de restaurer, moi.", fond: "#f6e3dc" },
+    { id: "B", prenom: "Bastien", nom: "Bastien Morel", role: "gardien de nuit", replique: "Je vous l'avais dit : je fais ma ronde, moi, je ne vole pas !", fond: "#dde6f3" },
+    { id: "C", prenom: "Chloé", nom: "Chloé Martin", role: "guide du musée", fem: true, replique: "Merci ! Quelle histoire je vais raconter à mes visiteurs…", fond: "#e6f1e4" },
+    { id: "D", prenom: "Driss", nom: "Driss Benali", role: "électricien", replique: "Ouf ! Je retourne réparer les plombs du deuxième étage.", fond: "#fbecd3" },
+    { id: "E", prenom: "Élise", nom: "Élise Chen", role: "conservatrice", fem: true, replique: "Évidemment ! Je protège ce diamant depuis dix ans.", fond: "#ece3f4" },
+    { id: "F", prenom: "Félix", nom: "Félix Durand", role: "livreur", replique: "Parfait, il me reste trois colis à livrer, moi !", fond: "#dff1f1" },
+    { id: "G", prenom: "Gabin", nom: "Gabin Roux", role: "photographe", replique: "Clic ! Je garde une photo de ce grand moment.", fond: "#f3e7d9" }
   ];
   const suspect = id => SUSPECTS.find(s => s.id === id);
 

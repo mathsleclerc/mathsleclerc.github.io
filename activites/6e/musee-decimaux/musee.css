@@ -80,8 +80,6 @@ body.page-musee {
 .gyro-b, .gyro-r { animation: gyro 1s ease-in-out infinite; }
 .gyro-r { animation-delay: -.5s; }
 @keyframes gyro { 50% { opacity: .15; } }
-.balayage { animation: balayage 2.6s linear infinite; }
-@keyframes balayage { to { transform: translateY(108px); } }
 
 /* ----- Accueil ----- */
 .ecran-titre { margin-bottom: 24px; }
@@ -95,7 +93,7 @@ body.page-musee {
 .titre-suspects { font-family: var(--titre); font-size: 1.2rem; margin: 20px 0 8px; color: #241a10; }
 .galerie-suspects { display: grid; grid-template-columns: repeat(7, 1fr); gap: 10px; margin: 6px 0 18px; }
 .mini-suspect { margin: 0; text-align: center; }
-.mini-suspect .portrait { width: 100%; height: auto; max-width: 92px; }
+.mini-suspect .portrait { width: 100%; height: auto; max-width: 92px; margin: 0 auto; box-sizing: border-box; }
 .mini-suspect figcaption { font-weight: 700; font-size: .9rem; line-height: 1.2; margin-top: 4px; }
 .mini-suspect small { display: block; font-weight: 400; color: var(--texte-doux); font-size: .75rem; }
 .reprendre { background: var(--carte); border: 1px solid var(--bord); border-radius: 10px; padding: 12px 16px; margin: 14px 0; text-align: center; }
@@ -210,7 +208,7 @@ body.page-musee {
   .dossier h2 { font-size: 1.45rem; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .secoue, .pluie line, .poussiere circle, .clignote, .respire, .eclaire, .tampon-scene, .gyro-b, .gyro-r, .balayage, .dialogue-suite { animation: none !important; }
+  .secoue, .pluie line, .poussiere circle, .clignote, .respire, .eclaire, .tampon-scene, .gyro-b, .gyro-r, .dialogue-suite { animation: none !important; }
 }
 
 @media print {
